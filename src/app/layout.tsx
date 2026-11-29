@@ -4,9 +4,9 @@ import { type Metadata } from "next";
 import { Geist } from "next/font/google";
 
 export const metadata: Metadata = {
-  title: "Ishaara AI — Voice-First Hospital Counter",
+  title: "Ishaara AI — Voice to ASL",
   description:
-    "Real-time voice-to-Indian Sign Language hospital OPD and pharmacy counter assistant.",
+    "Turn speech and text into animated American Sign Language with Ishaara AI.",
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 
@@ -20,7 +20,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geist.variable}`}>
-      <body className="bg-slate-100 font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

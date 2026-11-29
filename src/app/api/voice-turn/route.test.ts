@@ -1,373 +1,204 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { POST } from "./route";
-import { EMPTY_OPD_RECORD, VoiceTurnResponseSchema } from "@/lib/clinic/schema";
+import { GET, POST } from "./route";
+import { TranslationResultSchema } from "@/lib/translation/schema";
 
-describe("POST /api/voice-turn", () => {
-  const originalGroqKey = process.env.GROQ_API_KEY;
-  const originalGeminiKey = process.env.GEMINI_API_KEY;
+function request(body: unknown) {
+  return new Request("http://localhost/api/voice-turn", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+const groqResult = (words = ["HELLO", "FS:RAMESH"]) =>
+  Response.json({
+    choices: [
+      {
+        message: {
+          content: JSON.stringify({ glossWords: words, unsupportedText: [] }),
+        },
+      },
+    ],
+  });
 
+describe("voice to ASL API", () => {
   beforeEach(() => {
-    delete process.env.GROQ_API_KEY;
-    delete process.env.GEMINI_API_KEY;
+    vi.stubEnv("GROQ_API_KEY", "");
+    vi.stubEnv("GEMINI_API_KEY", "");
   });
-
   afterEach(() => {
-    if (originalGroqKey === undefined) {
-      delete process.env.GROQ_API_KEY;
-    } else {
-      process.env.GROQ_API_KEY = originalGroqKey;
-    }
-    if (originalGeminiKey === undefined) {
-      delete process.env.GEMINI_API_KEY;
-    } else {
-      process.env.GEMINI_API_KEY = originalGeminiKey;
-    }
-    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
-  it("returns valid VoiceTurnResponse in local fallback mode without API keys", async () => {
-    const req = new Request("http://localhost:3000/api/voice-turn", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        transcript: "Patient Anita Sharma, age 28, ENT Room 2, kal subah khali pet aana",
-        mode: "registration",
-        phase: "IDLE",
-        currentRecord: EMPTY_OPD_RECORD,
-      }),
-    });
+  it("reports cloud availability without exposing keys", async () => {
+    expect(await GET().json()).toEqual({ cloudAudioAvailable: false });
+    vi.stubEnv("GROQ_API_KEY", "secret");
+    expect(await GET().json()).toEqual({ cloudAudioAvailable: true });
+  });
 
-    const res = await POST(req);
+  it("returns generic local output and preserves unsupported scripts", async () => {
+    const res = await POST(request({ transcript: "Hello こんにちは" }));
     expect(res.status).toBe(200);
-    const json = VoiceTurnResponseSchema.parse(await res.json());
-    expect(json.source).toBe("local-fallback");
-    expect(json.formUpdates.patientName).toBe("Anita Sharma");
-    expect(json.formUpdates.room).toBe("2");
-    expect(json.islGloss.length).toBeGreaterThan(0);
+    const result = TranslationResultSchema.parse(await res.json());
+    expect(result.transcript).toBe("Hello こんにちは");
+    expect(result.unsupportedText).toEqual(["こんにちは"]);
+    expect(result.source).toBe("local-fallback");
+    expect(result).not.toHaveProperty("formUpdates");
   });
 
-  it("returns 400 when neither transcript nor audioBase64 is provided", async () => {
-    const req = new Request("http://localhost:3000/api/voice-turn", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode: "registration", phase: "IDLE", currentRecord: EMPTY_OPD_RECORD }),
-    });
-    const res = await POST(req);
+  it("rejects missing, blank, oversized, and malformed input", async () => {
+    for (const input of [
+      {},
+      { transcript: "  " },
+      { transcript: "a".repeat(6001) },
+      { transcript: 12 },
+    ]) {
+      expect((await POST(request(input))).status).toBe(400);
+    }
+    expect(
+      (
+        await POST(
+          new Request("http://localhost", { method: "POST", body: "{" }),
+        )
+      ).status,
+    ).toBe(400);
+  });
+
+  it("explains audio mode without keys", async () => {
+    const res = await POST(request({ audioBase64: "QUJD" }));
     expect(res.status).toBe(400);
+    expect(JSON.stringify(await res.json())).toContain("GROQ_API_KEY");
   });
 
-  it("returns 400 when request body is invalid JSON", async () => {
-    const req = new Request("http://localhost:3000/api/voice-turn", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: "{not-valid-json",
-    });
-    const res = await POST(req);
-    expect(res.status).toBe(400);
+  it("asks Groq for ASL glosses without hospital extraction and preserves source transcript", async () => {
+    vi.stubEnv("GROQ_API_KEY", "key");
+    const fetchMock = vi.fn().mockResolvedValue(groqResult());
+    vi.stubGlobal("fetch", fetchMock);
+    const res = await POST(request({ transcript: "नमस्ते Ramesh" }));
+    const result = TranslationResultSchema.parse(await res.json());
+    expect(result.transcript).toBe("नमस्ते Ramesh");
+    expect(result.gloss.map((t) => t.gloss)).toEqual(["HELLO", "FS:RAMESH"]);
+    expect(result.source).toBe("groq");
+    const init = fetchMock.mock.calls[0]![1] as RequestInit;
+    expect(init.body).toContain("ASL");
+    expect(init.body).not.toContain("OPD");
+    expect(init.body).not.toContain("formUpdates");
+    expect(init.signal).toBeInstanceOf(AbortSignal);
   });
 
-  it("returns 400 when transcript is whitespace-only and audioBase64 is absent", async () => {
-    const req = new Request("http://localhost:3000/api/voice-turn", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        transcript: "   \n\t ",
-        mode: "registration",
-        phase: "IDLE",
-        currentRecord: EMPTY_OPD_RECORD,
-      }),
-    });
-    const res = await POST(req);
-    expect(res.status).toBe(400);
+  it("transcribes cloud audio with automatic language detection before translating", async () => {
+    vi.stubEnv("GROQ_API_KEY", "key");
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({ text: "नमस्ते" }))
+      .mockResolvedValueOnce(groqResult(["HELLO"]));
+    vi.stubGlobal("fetch", fetchMock);
+    const result = TranslationResultSchema.parse(
+      await (
+        await POST(
+          request({
+            audioBase64: "data:audio/webm;base64,QUJD",
+            mimeType: "audio/webm",
+          }),
+        )
+      ).json(),
+    );
+    expect(result.transcript).toBe("नमस्ते");
+    const init = fetchMock.mock.calls[0]![1] as RequestInit;
+    const form = init.body as FormData;
+    expect(form.get("model")).toBe("whisper-large-v3-turbo");
+    expect(form.has("language")).toBe(false);
+    expect(await (form.get("file") as Blob).text()).toBe("ABC");
   });
 
-  it("returns 400 with helpful guidance when audioBase64 is sent without cloud STT keys", async () => {
-    const req = new Request("http://localhost:3000/api/voice-turn", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        audioBase64: Buffer.from("fake-audio").toString("base64"),
-        mimeType: "audio/webm",
-        mode: "registration",
-        phase: "IDLE",
-        currentRecord: EMPTY_OPD_RECORD,
-      }),
-    });
-    const res = await POST(req);
-    expect(res.status).toBe(400);
-    const body = (await res.json()) as { error?: string };
-    expect(body.error).toMatch(/GROQ_API_KEY|GEMINI_API_KEY/i);
-    expect(body.error).toMatch(/browser|speech|text/i);
-  });
-
-  it("uses Groq NLU when GROQ_API_KEY is configured and maps islGlossWords", async () => {
-    process.env.GROQ_API_KEY = "test-groq-key";
-    const fetchMock = vi.fn(async () => {
-      return new Response(
-        JSON.stringify({
-          choices: [
+  it("uses Gemini audio and translation when Groq is unavailable", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "key");
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        Response.json({
+          candidates: [{ content: { parts: [{ text: "hello" }] } }],
+        }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          candidates: [
             {
-              message: {
-                content: JSON.stringify({
-                  formUpdates: { patientName: "Anita Sharma", room: "2", department: "ENT" },
-                  islGlossWords: ["TOMORROW", "MORNING", "EMPTY-STOMACH", "COME"],
-                  captionEn: "Come tomorrow morning on an empty stomach to ENT Room 2.",
-                  captionHi: "Kal subah khali pet ENT Room 2 mein aana.",
-                  visualTags: [
-                    { icon: "morning", label: "Morning" },
-                    { icon: "empty-stomach", label: "Empty Stomach" },
-                    { icon: "room", label: "Room 2" },
-                  ],
-                  intent: "utterance",
-                }),
+              content: {
+                parts: [{ text: '```json\n{"glossWords":["HELLO"]}\n```' }],
               },
             },
           ],
         }),
-        { status: 200, headers: { "Content-Type": "application/json" } },
       );
-    });
     vi.stubGlobal("fetch", fetchMock);
-
-    const req = new Request("http://localhost:3000/api/voice-turn", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        transcript: "Patient Anita Sharma ENT Room 2 kal subah khali pet aana",
-        mode: "registration",
-        phase: "IDLE",
-        currentRecord: EMPTY_OPD_RECORD,
-      }),
-    });
-
-    const res = await POST(req);
-    expect(res.status).toBe(200);
-    const json = VoiceTurnResponseSchema.parse(await res.json());
-    expect(json.source).toBe("groq");
-    expect(json.formUpdates.patientName).toBe("Anita Sharma");
-    expect(json.islGloss.map((t) => t.gloss)).toEqual([
-      "TOMORROW",
-      "MORNING",
-      "EMPTY-STOMACH",
-      "COME",
-    ]);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const result = TranslationResultSchema.parse(
+      await (await POST(request({ audioBase64: "QUJD" }))).json(),
+    );
+    expect(result.source).toBe("gemini");
+    expect(result.gloss[0]?.gloss).toBe("HELLO");
+    expect(fetchMock.mock.calls[0]![0]).toContain("gemini-2.5-flash");
   });
 
-  it("transcribes audioBase64 via Groq whisper-large-v3-turbo when GROQ_API_KEY is set", async () => {
-    process.env.GROQ_API_KEY = "test-groq-key";
+  it("falls through Groq to Gemini and then local rules when providers fail", async () => {
+    vi.stubEnv("GROQ_API_KEY", "key");
+    vi.stubEnv("GEMINI_API_KEY", "key");
     const fetchMock = vi
       .fn()
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify({ text: "Paracetamol 500mg raat khane ke baad" }), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        }),
-      )
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            choices: [
-              {
-                message: {
-                  content: JSON.stringify({
-                    formUpdates: { medicine: "Paracetamol 500mg", dosageTiming: "Night · After food" },
-                    islGlossWords: ["MEDICINE", "NIGHT", "AFTER-FOOD"],
-                    captionEn: "Take Paracetamol 500mg at night after food.",
-                    captionHi: "Paracetamol 500mg raat ko khane ke baad lein.",
-                    visualTags: [
-                      { icon: "medicine", label: "Paracetamol 500mg" },
-                      { icon: "night", label: "Night" },
-                      { icon: "after-food", label: "After Food" },
-                    ],
-                    intent: "utterance",
-                  }),
-                },
-              },
-            ],
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } },
-        ),
-      );
+      .mockResolvedValue(Response.json({ error: "down" }, { status: 503 }));
     vi.stubGlobal("fetch", fetchMock);
-
-    const req = new Request("http://localhost:3000/api/voice-turn", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        audioBase64: Buffer.from("fake-webm").toString("base64"),
-        mimeType: "audio/webm",
-        mode: "pharmacy",
-        phase: "LISTENING_STAFF",
-        currentRecord: EMPTY_OPD_RECORD,
-      }),
-    });
-
-    const res = await POST(req);
-    expect(res.status).toBe(200);
-    const json = VoiceTurnResponseSchema.parse(await res.json());
-    expect(json.source).toBe("groq");
-    expect(json.transcript).toBe("Paracetamol 500mg raat khane ke baad");
-    expect(json.formUpdates.medicine).toBe("Paracetamol 500mg");
+    const result = TranslationResultSchema.parse(
+      await (await POST(request({ transcript: "hello" }))).json(),
+    );
+    expect(result.source).toBe("local-fallback");
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(String(fetchMock.mock.calls[0]?.[0])).toContain("/openai/v1/audio/transcriptions");
   });
 
-  it("uses Gemini when only GEMINI_API_KEY is set for audioBase64", async () => {
-    process.env.GEMINI_API_KEY = "test-gemini-key";
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            candidates: [
-              { content: { parts: [{ text: "Patient Ramesh, General Medicine Room 4" }] } },
-            ],
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } },
-        ),
-      )
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            candidates: [
-              {
-                content: {
-                  parts: [
-                    {
-                      text: JSON.stringify({
-                        formUpdates: { patientName: "Ramesh", department: "General Medicine", room: "4" },
-                        islGlossWords: ["YOUR", "NAME", "RAMESH", "ROOM", "4"],
-                        captionEn: "Patient Ramesh, go to General Medicine Room 4.",
-                        captionHi: "Mareez Ramesh, General Medicine Room 4 mein jaaiye.",
-                        visualTags: [
-                          { icon: "department", label: "General Medicine" },
-                          { icon: "room", label: "Room 4" },
-                        ],
-                        intent: "utterance",
-                      }),
-                    },
-                  ],
-                },
-              },
-            ],
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } },
-        ),
-      );
-    vi.stubGlobal("fetch", fetchMock);
-
-    const req = new Request("http://localhost:3000/api/voice-turn", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        audioBase64: Buffer.from("fake-audio").toString("base64"),
-        mimeType: "audio/webm",
-        mode: "registration",
-        phase: "IDLE",
-        currentRecord: EMPTY_OPD_RECORD,
-      }),
-    });
-
-    const res = await POST(req);
-    expect(res.status).toBe(200);
-    const json = VoiceTurnResponseSchema.parse(await res.json());
-    expect(json.source).toBe("gemini");
-    expect(json.formUpdates.patientName).toBe("Ramesh");
-    expect(String(fetchMock.mock.calls[0]?.[0])).toContain("generativelanguage.googleapis.com");
-    expect(String(fetchMock.mock.calls[0]?.[0])).toContain("gemini-2.5-flash");
+  it("returns 502 on transcription failure rather than inventing a transcript", async () => {
+    vi.stubEnv("GROQ_API_KEY", "key");
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
+    expect((await POST(request({ audioBase64: "QUJD" }))).status).toBe(502);
   });
 
-  it("falls back to local-fallback with HTTP 200 when cloud NLU provider fails", async () => {
-    process.env.GROQ_API_KEY = "test-groq-key";
+  it("preserves unsupported provider glosses for diagnostics", async () => {
+    vi.stubEnv("GROQ_API_KEY", "key");
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () => new Response("Internal Server Error", { status: 500 })),
+      vi.fn().mockResolvedValue(groqResult(["HELLO", "नमस्ते"])),
     );
-
-    const req = new Request("http://localhost:3000/api/voice-turn", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        transcript: "Patient Anita Sharma, age 28, ENT Room 2, kal subah khali pet aana",
-        mode: "registration",
-        phase: "IDLE",
-        currentRecord: EMPTY_OPD_RECORD,
-      }),
-    });
-
-    const res = await POST(req);
-    expect(res.status).toBe(200);
-    const json = VoiceTurnResponseSchema.parse(await res.json());
-    expect(json.source).toBe("local-fallback");
-    expect(json.formUpdates.patientName).toBe("Anita Sharma");
+    const result = TranslationResultSchema.parse(
+      await (await POST(request({ transcript: "hello नमस्ते" }))).json(),
+    );
+    expect(result.unsupportedText).toEqual(["नमस्ते"]);
+    expect(result.gloss).toHaveLength(1);
   });
-
-  it("strips data:audio/webm;codecs=opus;base64, prefix cleanly and sets fetch timeout signals", async () => {
-    process.env.GEMINI_API_KEY = "test-gemini-key";
-    const rawBase64 = Buffer.from("opus-audio-bytes").toString("base64");
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            candidates: [{ content: { parts: [{ text: "Paani ke saath lena" }] } }],
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } },
-        ),
-      )
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            candidates: [
-              {
-                content: {
-                  parts: [
-                    {
-                      text: JSON.stringify({
-                        formUpdates: { instructions: "Take with water" },
-                        islGlossWords: ["WATER", "MEDICINE"],
-                        captionEn: "Take with water.",
-                        captionHi: "Paani ke saath lena.",
-                        visualTags: [{ icon: "water", label: "Water" }],
-                        intent: "utterance",
-                      }),
-                    },
-                  ],
-                },
-              },
-            ],
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } },
-        ),
-      );
-    vi.stubGlobal("fetch", fetchMock);
-
-    const req = new Request("http://localhost:3000/api/voice-turn", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        audioBase64: `data:audio/webm;codecs=opus;base64,${rawBase64}`,
-        mimeType: "audio/webm;codecs=opus",
-        mode: "pharmacy",
-        phase: "IDLE",
-        currentRecord: EMPTY_OPD_RECORD,
-      }),
+  it("cancels upstream provider work and avoids fallback after a client abort", async () => {
+    vi.stubEnv("GROQ_API_KEY", "key");
+    vi.stubEnv("GEMINI_API_KEY", "key");
+    const controller = new AbortController();
+    let providerSignal: AbortSignal | undefined;
+    const fetchMock = vi.fn((_url: unknown, init: RequestInit) => {
+      providerSignal = init.signal!;
+      return new Promise<Response>((_resolve, reject) => {
+        providerSignal!.addEventListener(
+          "abort",
+          () => reject(new DOMException("Aborted", "AbortError")),
+          { once: true },
+        );
+      });
     });
-
-    const res = await POST(req);
-    expect(res.status).toBe(200);
-    const firstInit = fetchMock.mock.calls[0]?.[1] as RequestInit;
-    const secondInit = fetchMock.mock.calls[1]?.[1] as RequestInit;
-    expect(firstInit.signal).toBeInstanceOf(AbortSignal);
-    expect(secondInit.signal).toBeInstanceOf(AbortSignal);
-
-    const sttBody = JSON.parse(
-      typeof firstInit.body === "string" ? firstInit.body : "",
-    ) as {
-      contents: Array<{ parts: Array<{ inlineData?: { data: string } }> }>;
-    };
-    expect(sttBody.contents[0]?.parts[1]?.inlineData?.data).toBe(rawBase64);
+    vi.stubGlobal("fetch", fetchMock);
+    const req = new Request("http://localhost/api/voice-turn", {
+      method: "POST",
+      body: JSON.stringify({ transcript: "hello" }),
+      signal: controller.signal,
+    });
+    const responsePromise = POST(req);
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    controller.abort();
+    expect(providerSignal?.aborted).toBe(true);
+    expect((await responsePromise).status).toBe(499);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

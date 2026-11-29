@@ -1,5 +1,5 @@
-import { CounterWorkspace } from "@/components/CounterWorkspace";
+import { SigningWorkspace } from "@/components/SigningWorkspace";
 
 export default function HomePage() {
-  return <CounterWorkspace />;
+  return <SigningWorkspace />;
 }

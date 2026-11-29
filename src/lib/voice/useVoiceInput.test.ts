@@ -123,6 +123,37 @@ describe("useVoiceInput helpers and capture controller", () => {
     vi.restoreAllMocks();
   });
 
+  it("uses the selected browser language on each new recording", () => {
+    vi.stubGlobal("window", { SpeechRecognition: MockSpeechRecognition });
+    let language = "hi-IN";
+    const { controller } = makeControllerHarness({
+      getLanguage: () => language,
+    });
+    controller.start();
+    expect(MockSpeechRecognition.instances.at(-1)?.lang).toBe("hi-IN");
+    language = "en-IN";
+    controller.start();
+    expect(MockSpeechRecognition.instances.at(-1)?.lang).toBe("en-IN");
+  });
+
+  it("cancellation suppresses final speech results after clearing a session", () => {
+    vi.stubGlobal("window", { SpeechRecognition: MockSpeechRecognition });
+    const onTranscript = vi.fn();
+    const { controller } = makeControllerHarness({
+      getOnTranscript: () => onTranscript,
+    });
+    controller.start();
+    const recognition = MockSpeechRecognition.instances.at(-1)!;
+    controller.stop(true);
+    recognition.onresult?.({
+      resultIndex: 0,
+      results: [
+        { isFinal: true, length: 1, 0: { transcript: "stale", confidence: 1 } },
+      ],
+    });
+    expect(onTranscript).not.toHaveBeenCalled();
+  });
+
   describe("shouldIgnoreSpaceShortcut", () => {
     it("ignores editable elements, buttons, links, summaries, and role=button controls", () => {
       expect(shouldIgnoreSpaceShortcut(null)).toBe(false);

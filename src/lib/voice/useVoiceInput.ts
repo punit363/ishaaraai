@@ -70,7 +70,7 @@ interface WindowWithSpeechRecognition extends Window {
 export interface UseVoiceInputOptions {
   onTranscript: (text: string) => void;
   onAudioCaptured?: (audioBase64: string, mimeType: string) => void;
-  autoListen?: boolean;
+  language?: string;
 }
 
 export interface UseVoiceInputResult {
@@ -80,12 +80,14 @@ export interface UseVoiceInputResult {
   setDraftText: (text: string) => void;
   startListening: () => void;
   stopListening: () => void;
+  cancel: () => void;
   submitText: (text?: string) => void;
   inputRef: RefObject<HTMLInputElement | null>;
   error: string | null;
 }
 
 export interface VoiceCaptureControllerOptions {
+  getLanguage?: () => string;
   getOnTranscript: () => (text: string) => void;
   getOnAudioCaptured: () =>
     ((audioBase64: string, mimeType: string) => void) | undefined;
@@ -330,7 +332,7 @@ export function createVoiceCaptureController(
     try {
       const sessionId = ++recognitionSessionId;
       const recognition = new SpeechCtor();
-      recognition.lang = "en-IN";
+      recognition.lang = opts.getLanguage?.() ?? "en-IN";
       recognition.continuous = false;
       recognition.interimResults = true;
       recognition.maxAlternatives = 1;
@@ -590,11 +592,10 @@ export function createVoiceCaptureController(
 export function useVoiceInput(
   options: UseVoiceInputOptions,
 ): UseVoiceInputResult {
-  const { onTranscript, onAudioCaptured, autoListen = false } = options;
+  const { onTranscript, onAudioCaptured, language = "en-IN" } = options;
 
   const [isListening, setIsListening] = useState(false);
   const [supportsSpeechApi, setSupportsSpeechApi] = useState(false);
-  const [speechApiChecked, setSpeechApiChecked] = useState(false);
   const [draftText, setDraftTextState] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -606,7 +607,8 @@ export function useVoiceInput(
   onAudioCapturedRef.current = onAudioCaptured;
 
   const spaceHoldActiveRef = useRef(false);
-  const prevAutoListenRef = useRef(false);
+  const languageRef = useRef(language);
+  languageRef.current = language;
 
   const setDraftText = useCallback((text: string) => {
     draftTextRef.current = text;
@@ -617,6 +619,7 @@ export function useVoiceInput(
   const getController = useCallback((): VoiceCaptureController => {
     controllerRef.current ??= createVoiceCaptureController({
       getOnTranscript: () => onTranscriptRef.current,
+      getLanguage: () => languageRef.current,
       getOnAudioCaptured: () => onAudioCapturedRef.current,
       onListeningChange: setIsListening,
       onDraftChange: setDraftText,
@@ -636,6 +639,13 @@ export function useVoiceInput(
     controllerRef.current?.stop(false);
   }, []);
 
+  const cancel = useCallback(() => {
+    spaceHoldActiveRef.current = false;
+    controllerRef.current?.stop(true);
+    setDraftText("");
+    setError(null);
+  }, [setDraftText]);
+
   const submitText = useCallback((overrideText?: string) => {
     const candidate = (overrideText ?? draftTextRef.current).trim();
     if (candidate.length === 0) {
@@ -650,7 +660,6 @@ export function useVoiceInput(
   useEffect(() => {
     const supported = getSpeechRecognitionConstructor() !== null;
     setSupportsSpeechApi(supported);
-    setSpeechApiChecked(true);
     inputRef.current?.focus({ preventScroll: true });
 
     const controller = getController();
@@ -661,24 +670,6 @@ export function useVoiceInput(
       }
     };
   }, [getController]);
-
-  useEffect(() => {
-    if (!speechApiChecked) {
-      return;
-    }
-    if (!autoListen) {
-      prevAutoListenRef.current = false;
-      return;
-    }
-    if (!prevAutoListenRef.current) {
-      prevAutoListenRef.current = true;
-      if (supportsSpeechApi) {
-        startListening();
-      } else {
-        inputRef.current?.focus({ preventScroll: true });
-      }
-    }
-  }, [autoListen, speechApiChecked, startListening, supportsSpeechApi]);
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -746,6 +737,7 @@ export function useVoiceInput(
     setDraftText,
     startListening,
     stopListening,
+    cancel,
     submitText,
     inputRef,
     error,
