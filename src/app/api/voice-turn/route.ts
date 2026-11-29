@@ -45,7 +45,7 @@ function buildPrompt(transcript: string): string {
     `Available sign labels: ${knownSigns().join(", ")}`,
     "Use exact available labels including multiword labels. For names or unknown English words use FS:WORD with Latin letters. Transliterate non-Latin names to Latin letters for fingerspelling.",
     "If anything cannot be represented, include its original text in unsupportedText. Do not silently drop it.",
-    'Return only JSON: {"glossWords":["HELLO","FS:RAMESH"],"unsupportedText":[]}.',
+    'Return only JSON: {"glossWords":["HELLO","FS:ISHARAA"],"unsupportedText":[]}.',
     `Transcript: ${JSON.stringify(transcript)}`,
   ].join("\n");
 }
