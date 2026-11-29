@@ -1,45 +1,71 @@
 # Ishaara AI
 
-Voice-first hospital OPD registration and pharmacy counter assistant for Deaf patient communication.
+A voice and text to American Sign Language (ASL) signing studio. Speak, type, or
+use OS dictation such as Wispr Flow. Transcripts play sequentially through a
+procedural avatar with live sign captions and progress across the active row.
 
-Staff speak or dictate in English, Hindi, or Hinglish; **Ishaara AI** extracts structured OPD slip fields, translates instructions into Indian Sign Language (ISL) glosses rendered by a real-time procedural signing avatar (WebGL2 with an animated 2D canvas fallback), and captures patient sign replies via MediaPipe webcam detection or quick-tap cards.
-
-## Local Setup
-
-1. Install dependencies:
-
-   ```bash
-   pnpm install
-   ```
-
-2. (Optional) Configure cloud STT/NLU keys in `.env.local`:
-
-   ```bash
-   # Optional — if omitted, the app runs locally using browser speech/text input
-   # and the built-in Hinglish fallback parser.
-   GROQ_API_KEY=your_groq_api_key
-   GEMINI_API_KEY=your_gemini_api_key
-   ```
-
-3. Start the development server:
-
-   ```bash
-   pnpm dev
-   ```
-
-   Open [http://localhost:3000](http://localhost:3000).
-
-## Running Tests & Checks
+## Local setup
 
 ```bash
-pnpm test              # Vitest unit & route tests
-pnpm exec tsc --noEmit # TypeScript typecheck
-pnpm lint              # ESLint
-pnpm build             # Production Next.js build
+pnpm install
+pnpm dev
 ```
 
-## Voice Input & Wispr Flow Compatibility
+Open [localhost:3000](http://localhost:3000).
 
-- **Browser Speech / Local Fallback:** Works out of the box without API keys using the Web Speech API (when supported by the browser) or typed/dictated text paired with the local Hinglish parser.
-- **Cloud Audio Mode:** When `GROQ_API_KEY` or `GEMINI_API_KEY` is set in `.env.local`, enabling Cloud Audio in the staff console records audio and transcribes + parses it via `/api/voice-turn`.
-- **Wispr Flow Compatible:** The staff transcript field is a standard focusable text input that automatically receives focus if browser speech capture is unavailable, allowing **Wispr Flow** (or any OS-level dictation tool) to dictate directly into the input box and submit with `Enter`.
+Optional cloud configuration in `.env.local`:
+
+```dotenv
+GROQ_API_KEY=your_groq_api_key
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+With either key configured, microphone input defaults to cloud audio with automatic
+language detection. English, Hindi, and Hinglish are the initial target input
+languages; other languages depend on the provider. You can select browser speech
+instead, with an English/Hindi language selector. Without keys, use browser speech,
+text, or OS dictation and the built-in rule-based gloss mapper. Browser speech
+availability and network requirements depend on the browser.
+
+## Playback
+
+- Translations play in submission order, including when cloud results arrive out of order.
+- Skip stops the current transcript and advances. An empty queue stops playback.
+- Replay appends a completed or skipped transcript; Retry appends a failed request.
+- Unknown Latin words fingerspell; captions show `R-A-M-E-S-H`.
+- Original transcripts remain visible. During testing, unsupported text is marked
+  `Not signed` rather than silently discarded.
+- Clear session stops recording/playback and clears requests, queue, and history.
+- Avatar selection and 2D/3D controls preserve the current playback position.
+- History and recordings stay in memory and disappear on refresh or Clear session.
+
+## How it works
+
+`useVoiceInput` uses browser SpeechRecognition or records audio with MediaRecorder.
+`/api/voice-turn` tries Groq (Whisper transcription and Llama ASL gloss translation),
+then Gemini, then local phrase rules when a transcript is available. Cloud requests
+send audio or transcript text to the configured providers.
+
+`src/lib/translation` contains the generic schemas, gloss mapping, FIFO queue,
+and playback captions. `src/lib/avatar` resolves sign labels and fingerspelling
+into hand poses, interpolates a timeline, and renders via WebGL2 or Canvas 2D.
+
+The local mapper handles a bounded vocabulary of everyday Hindi in Devanagari,
+existing Romanized Hinglish phrases, and English signs. Unknown Hindi words and
+names use approximate Romanized fingerspelling; this represents their spelling,
+not an English translation. Hindi numerals are converted to numeric signs.
+The local mapper does not provide full sentence translation or ASL grammar. The avatar uses a finite,
+procedural vocabulary and simplified poses; linguistic accuracy requires validation.
+Output targets ASL now; ISL is future work.
+
+## Checks
+
+```bash
+pnpm test
+pnpm typecheck
+pnpm lint
+pnpm build
+```
+
+Unit and route tests cover queue ordering and cancellation, glosses and captions,
+provider fallbacks, speech capture, and avatar timelines/rendering fallback.

@@ -7,3 +7,5 @@ next-env.d.ts
 *.tsbuildinfo
 reference/
 .superpowers/
+.pnpm-store/
+.taste-skill/
