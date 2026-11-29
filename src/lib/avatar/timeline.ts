@@ -1,8 +1,8 @@
-import type { GlossToken } from "../clinic/schema";
-import { registerHospitalIslLexicon } from "./isl-lexicon";
+import type { GlossToken } from "../translation/schema";
+import { registerSignLexicon } from "./lexicon";
 import { ASL, HN, JOYW, L_LOW, LEXM, NEUTRAL, RREST, SIGNS, qFrom, qRot, signOf, slerp } from "./rig";
 
-registerHospitalIslLexicon();
+registerSignLexicon();
 
 const lookupSign = signOf as (word: string) => string | undefined;
 

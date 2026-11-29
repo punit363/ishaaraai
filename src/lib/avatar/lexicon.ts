@@ -1,6 +1,6 @@
 import { GLOSS, LEXM, SIGNS, compile, signOf } from "./rig";
 
-const HOSPITAL_ISL_LEXM: Record<string, string> = {
+const ADDITIONAL_SIGNS: Record<string, string> = {
   FEVER: "FLAT FH:th U.B T1",
   ALLERGY: "FIVE NS:th F.M >FIVE Out",
   STOMACH: "FLAT ST:th U.M C",
@@ -13,7 +13,7 @@ const HOSPITAL_ISL_LEXM: Record<string, string> = {
   NIGHT: "BENT N F.D Dn | b:FLAT:M.D",
 };
 
-const HOSPITAL_GLOSS_ALIASES: Record<string, string> = {
+const HINGLISH_ALIASES: Record<string, string> = {
   BUKHAR: "FEVER",
   DARD: "PAIN",
   DAWAI: "MEDICINE",
@@ -27,22 +27,22 @@ const HOSPITAL_GLOSS_ALIASES: Record<string, string> = {
 
 let registered = false;
 
-/** Registers Indian hospital ISL pose definitions and Hinglish aliases into the avatar rig lexicon. */
-export function registerHospitalIslLexicon(): void {
+/** Registers additional vocabulary and existing Hinglish aliases into the sign lexicon. */
+export function registerSignLexicon(): void {
   if (registered) return;
   registered = true;
-  Object.assign(LEXM, HOSPITAL_ISL_LEXM);
-  Object.assign(GLOSS, HOSPITAL_GLOSS_ALIASES);
+  Object.assign(LEXM, ADDITIONAL_SIGNS);
+  Object.assign(GLOSS, HINGLISH_ALIASES);
   const signsMap = SIGNS as unknown as Record<string, unknown>;
-  for (const [key, spec] of Object.entries(HOSPITAL_ISL_LEXM)) {
+  for (const [key, spec] of Object.entries(ADDITIONAL_SIGNS)) {
     signsMap[key] = compile(spec);
   }
 }
 
 const lookupSign = signOf as (word: string) => string | undefined;
 
-/** Resolves a hospital gloss or Hinglish alias to its compiled sign key, if available. */
-export function resolveHospitalSign(gloss: string): string | undefined {
-  registerHospitalIslLexicon();
+/** Resolves a gloss or Hinglish alias to its compiled sign key, if available. */
+export function resolveSign(gloss: string): string | undefined {
+  registerSignLexicon();
   return lookupSign(gloss);
 }

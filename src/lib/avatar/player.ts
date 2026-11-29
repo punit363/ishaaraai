@@ -1,4 +1,4 @@
-import type { GlossToken } from "../clinic/schema";
+import type { GlossToken } from "../translation/schema";
 import { avatarIndex } from "./avatars";
 import { CAM, FACE, HN, add, bound, buildHand, coef, cross, norm, sub } from "./rig";
 import { FS } from "./shader";

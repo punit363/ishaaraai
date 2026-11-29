@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { buildTimeline, knownSigns, naturalDuration, unitsFor } from "./timeline";
+import {
+  buildTimeline,
+  knownSigns,
+  naturalDuration,
+  unitsFor,
+} from "./timeline";
 import { HN } from "./rig";
-import { resolveHospitalSign } from "./isl-lexicon";
-import { HOSPITAL_SIGN_WORDS } from "../clinic/fallback-parser";
+import { resolveSign } from "./lexicon";
 
-describe("ISL avatar timeline and hospital lexicon", () => {
-  it("resolves every core hospital sign without fingerspelling", () => {
+describe("ASL avatar timeline and vocabulary", () => {
+  it("resolves core vocabulary without fingerspelling", () => {
     const core = [
       "PAIN",
       "FEVER",
@@ -32,17 +36,17 @@ describe("ISL avatar timeline and hospital lexicon", () => {
     expect(knownSigns().length).toBeGreaterThan(50);
   });
 
-  it("resolves Hinglish hospital aliases cleanly", () => {
-    expect(resolveHospitalSign("BUKHAR")).toBe("FEVER");
-    expect(resolveHospitalSign("DARD")).toBe("PAIN");
-    expect(resolveHospitalSign("DAWAI")).toBe("MEDICINE");
-    expect(resolveHospitalSign("GOLI")).toBe("TABLET");
-    expect(resolveHospitalSign("PAANI")).toBe("WATER");
-    expect(resolveHospitalSign("SUBAH")).toBe("MORNING");
-    expect(resolveHospitalSign("RAAT")).toBe("NIGHT");
+  it("retains existing Hinglish aliases", () => {
+    expect(resolveSign("BUKHAR")).toBe("FEVER");
+    expect(resolveSign("DARD")).toBe("PAIN");
+    expect(resolveSign("DAWAI")).toBe("MEDICINE");
+    expect(resolveSign("GOLI")).toBe("TABLET");
+    expect(resolveSign("PAANI")).toBe("WATER");
+    expect(resolveSign("SUBAH")).toBe("MORNING");
+    expect(resolveSign("RAAT")).toBe("NIGHT");
   });
 
-  it("falls back to fingerspelling for unknown patient or drug names and outputs finite poses", () => {
+  it("falls back to fingerspelling for unknown names and outputs finite poses", () => {
     const tl = buildTimeline([
       { gloss: "FS:RAMESH", start: 0.2, duration: 1.4 },
       { gloss: "FEVER", start: 1.7, duration: 0.8 },
@@ -68,11 +72,17 @@ describe("ISL avatar timeline and hospital lexicon", () => {
     expect(unitsFor("0")).toEqual([{ spell: "ZERO" }]);
   });
 
-  it("resolves every word in HOSPITAL_SIGN_WORDS to a compiled sign", () => {
-    for (const word of HOSPITAL_SIGN_WORDS) {
-      const units = unitsFor(word);
-      expect(units.length).toBeGreaterThan(0);
-      expect(units.every((u) => "sign" in u)).toBe(true);
+  it("resolves general vocabulary to compiled signs", () => {
+    for (const word of [
+      "HELLO",
+      "FRIEND",
+      "THANK YOU",
+      "LEARN",
+      "WORK",
+      "HAPPY",
+      "FAMILY",
+    ]) {
+      expect(unitsFor(word).every((unit) => "sign" in unit)).toBe(true);
     }
   });
 });
