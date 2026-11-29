@@ -2,7 +2,7 @@ import type { GlossToken } from "../translation/schema";
 import { avatarIndex } from "./avatars";
 import { CAM, FACE, HN, add, bound, buildHand, coef, cross, norm, sub } from "./rig";
 import { FS } from "./shader";
-import { buildTimeline, naturalDuration, type Pose, type Timeline } from "./timeline";
+import { buildTimeline, type Pose, type Timeline } from "./timeline";
 
 const vAdd = (a: readonly number[], b: readonly number[]): [number, number, number] => [
   a[0]! + b[0]!,
@@ -30,28 +30,17 @@ const toVec3 = (v: unknown): [number, number, number] => {
 const FACE_ORIGIN = toVec3(FACE);
 
 export { AVATARS, DEFAULT_AVATAR, avatarIndex } from "./avatars";
-export { buildTimeline, knownSigns, naturalDuration, unitsFor } from "./timeline";
-export type { Pose, Timeline, Unit } from "./timeline";
 
 export interface AvatarPlayer {
   load(signs: GlossToken[]): void;
   /** Host calls this every animation frame with the track's current time (seconds). */
   tick(currentTimeSec: number): void;
-  /** Preview speed only: track playback follows `tick` time and is never rescaled. */
-  setSpeed(rate: number): void;
   play(): void;
   pause(): void;
-  /** Standalone preview. The next `tick` returns to the track. */
-  playSign(gloss: string): void;
   destroy(): void;
 }
 
 export interface AvatarPlayerOptions {
-  lang?: string;
-  /** Unused: the avatar is procedural and needs no asset files. */
-  assetsBaseUrl?: string;
-  /** Show the current gloss under the avatar. */
-  showGloss?: boolean;
   /** Which painted avatar to draw: an index into `AVATARS`. Optional; defaults to Sara. */
   avatar?: number;
   /** Renderer mode: "auto" uses HiDPI WebGL2 with 2D fallback; "2d" forces the crisp vector 2D renderer. */
@@ -606,10 +595,8 @@ const noop = (): void => undefined;
 const noopPlayer: AvatarPlayer = {
   load: noop,
   tick: noop,
-  setSpeed: noop,
   play: noop,
   pause: noop,
-  playSign: noop,
   destroy: noop,
 };
 
@@ -619,18 +606,10 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
   const canvas = document.createElement("canvas");
   canvas.style.cssText = "display:block;width:100%;height:100%";
   container.append(canvas);
-  const label = opts.showGloss ? document.createElement("div") : null;
-  if (label) {
-    label.style.cssText =
-      "position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:2px 10px;border-radius:999px;background:rgba(15,23,42,0.72);color:#f8fafc;text-align:center;font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.08em;pointer-events:none;white-space:nowrap";
-    container.append(label);
-  }
-
   const gl = opts.renderMode === "2d" ? null : canvas.getContext("webgl2", { antialias: true, alpha: false });
   const ctx2d = gl ? null : canvas.getContext("2d");
   const fail = (msg: string) => {
     canvas.remove();
-    label?.remove();
     const p = document.createElement("p");
     p.textContent = msg;
     p.style.cssText = "margin:auto;padding:24px;text-align:center;font:14px/1.4 system-ui,sans-serif";
@@ -698,19 +677,16 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
   };
 
   let timeline = buildTimeline([]);
-  let preview: { tl: Timeline; t: number } | null = null;
   let mediaT = 0;
   let lastTick: number | undefined;
   let prevClock = 0;
   let snap = true;
   let playing = true;
   let life = 1; // idle sway + camera drift; fades out while paused so the hands hold still
-  let rate = 1;
   let sim = 0;
   let scale = 1;
   let visible = true;
   let destroyed = false;
-  let shownGloss: string | undefined;
 
   const getDpr = () =>
     typeof window !== "undefined" ? Math.min(Math.max(window.devicePixelRatio || 1, 1), 2) : 1;
@@ -755,12 +731,8 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
       }
     }
 
-    if (preview) {
-      preview.t += dt * rate;
-      if (preview.t > preview.tl.end + 0.4) preview = null;
-    }
-    const tl = preview ? preview.tl : timeline;
-    const clock = preview ? preview.t : mediaT;
+    const tl = timeline;
+    const clock = mediaT;
     if (snap) {
       fillTargets(tl, clock);
       for (let i = 0; i < N; i++) {
@@ -786,7 +758,7 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
       }
     }
     prevClock = clock;
-    life += ((playing || preview ? 1 : 0) - life) * Math.min(1, dt * 3);
+    life += ((playing ? 1 : 0) - life) * Math.min(1, dt * 3);
 
     const P = Array.from(Y);
     for (let hi = 0; hi < 2; hi++) {
@@ -854,14 +826,7 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
       );
     }
 
-    if (label) {
-      const g = tl.glossAt(clock);
-      if (g !== shownGloss) {
-        shownGloss = g;
-        label.textContent = g ?? "";
-      }
-      label.style.opacity = shownGloss ? "1" : "0";
-    }
+
   }
 
   return {
@@ -871,27 +836,14 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
     },
     tick(t) {
       if (destroyed || !Number.isFinite(t)) return;
-      if (preview) {
-        preview = null;
-        snap = true;
-      }
       if (lastTick === undefined || t < lastTick - 0.05 || t - lastTick > SEEK_JUMP) snap = true;
       lastTick = mediaT = t;
-    },
-    setSpeed(r) {
-      if (r > 0 && Number.isFinite(r)) rate = r;
     },
     play() {
       playing = true;
     },
     pause() {
       playing = false;
-    },
-    playSign(gloss) {
-      if (destroyed) return;
-      const d = Math.max(0.4, naturalDuration(gloss));
-      const tl = buildTimeline([{ gloss, start: 0.2, duration: d }]);
-      preview = { tl, t: 0 };
     },
     destroy() {
       if (destroyed) return;
@@ -904,7 +856,6 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
         gl.getExtension("WEBGL_lose_context")?.loseContext();
       }
       canvas.remove();
-      label?.remove();
-    },
+      },
   };
 }

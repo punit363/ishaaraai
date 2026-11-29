@@ -113,8 +113,8 @@ describe("createAvatarPlayer 2D canvas fallback", () => {
   it("falls back to animated 2D canvas rendering when WebGL2 is unavailable", () => {
     const { container, children, rafCallbacks, ctx2dMock } = setupDomHarness({ has2d: true });
 
-    const player = createAvatarPlayer(container, { showGloss: true, avatar: 1 });
-    expect(children.map((c) => c.tagName)).toEqual(["CANVAS", "DIV"]);
+    const player = createAvatarPlayer(container, { avatar: 1 });
+    expect(children.map((c) => c.tagName)).toEqual(["CANVAS"]);
     expect(rafCallbacks.length).toBeGreaterThan(0);
 
     player.load([{ gloss: "THANK-YOU", start: 0.2, duration: 1.0 }]);
@@ -124,7 +124,6 @@ describe("createAvatarPlayer 2D canvas fallback", () => {
 
     expect(ctx2dMock.fillRect).toHaveBeenCalled();
     expect(ctx2dMock.arc).toHaveBeenCalled();
-    expect(children[1]?.textContent).toBe("THANK-YOU");
 
     player.destroy();
     expect(children).toHaveLength(0);
@@ -133,21 +132,20 @@ describe("createAvatarPlayer 2D canvas fallback", () => {
   it("uses crisp 2D renderer directly when renderMode is '2d'", () => {
     const { container, children, rafCallbacks, ctx2dMock } = setupDomHarness({ has2d: true });
 
-    const player = createAvatarPlayer(container, { showGloss: true, avatar: 1, renderMode: "2d" });
-    expect(children.map((c) => c.tagName)).toEqual(["CANVAS", "DIV"]);
+    const player = createAvatarPlayer(container, { avatar: 1, renderMode: "2d" });
+    expect(children.map((c) => c.tagName)).toEqual(["CANVAS"]);
     player.load([{ gloss: "FEVER", start: 0.1, duration: 0.8 }]);
     player.tick(0.3);
     rafCallbacks[0]!(performance.now() + 20);
 
     expect(ctx2dMock.fillRect).toHaveBeenCalled();
-    expect(children[1]?.textContent).toBe("FEVER");
     player.destroy();
   });
 
-  it("removes both canvas and label when both WebGL2 and 2D contexts fail", () => {
+  it("replaces the canvas with an actionable message when both renderers fail", () => {
     const { container, children } = setupDomHarness({ has2d: false });
 
-    const player = createAvatarPlayer(container, { showGloss: true });
+    const player = createAvatarPlayer(container, {});
     expect(children).toHaveLength(1);
     expect(children[0]?.tagName).toBe("P");
 
