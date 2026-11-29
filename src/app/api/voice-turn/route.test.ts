@@ -201,4 +201,17 @@ describe("voice to ASL API", () => {
     expect((await responsePromise).status).toBe(499);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+  it("returns playable ASL for a browser-recognized Hindi transcript without cloud keys", async () => {
+    const response = await POST(request({ transcript: "नमस्ते मेरा नाम रमेश है" }));
+    expect(response.status).toBe(200);
+    const result = TranslationResultSchema.parse(await response.json());
+    expect(result.source).toBe("local-fallback");
+    expect(result.gloss.map((token) => token.gloss)).toEqual([
+      "HELLO",
+      "MY",
+      "NAME",
+      "FS:RAMESH",
+    ]);
+    expect(result.unsupportedText).toEqual([]);
+  });
 });

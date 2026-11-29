@@ -1,3 +1,4 @@
+import { prepareHindi } from "./hindi";
 import { GLOSS, signOf } from "../avatar/rig";
 import { registerSignLexicon } from "../avatar/lexicon";
 import { knownSigns, naturalDuration } from "../avatar/timeline";
@@ -110,7 +111,8 @@ export function translateLocally(transcript: string): TranslationResult {
   for (const [pattern, replacements] of HINGLISH_PHRASE_MAP) {
     normalized = normalized.replace(pattern, ` ${replacements.join(" ")} `);
   }
-  const tokens = normalized
+  const prepared = prepareHindi(normalized);
+  const tokens = prepared
     .toUpperCase()
     .replace(/[^A-Z0-9:\s-]/g, " ")
     .split(/\s+/)
@@ -133,7 +135,7 @@ export function translateLocally(transcript: string): TranslationResult {
   return {
     transcript: transcript.trim(),
     gloss: glossWordsToTrack(words),
-    unsupportedText: unsupportedWords(transcript),
+    unsupportedText: unsupportedWords(prepared),
     source: "local-fallback",
   };
 }
