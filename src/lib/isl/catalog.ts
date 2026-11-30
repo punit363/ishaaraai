@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { conversationSigns } from "./conversation";
 import { motionDuration, motionFrames } from "./motions";
 import saved from "./decisions.json";
 import { receptionDemo, type ReceptionDemo } from "./demo";
@@ -241,7 +242,7 @@ export function trackFor(
       cue,
       caption: id.startsWith("LETTER-")
         ? spellingCaption(spelling) || id.slice(7)
-        : (sources[id]?.[0] ?? id),
+        : (conversationSigns[id]?.caption ?? sources[id]?.[0] ?? id),
     };
     time += duration;
     return token;
@@ -299,18 +300,22 @@ export const targets: Record<string, Target> = Object.fromEntries(
     ...Object.keys(motionFrames).map((id) => {
       const letter = id.startsWith("LETTER-");
       const entry = sources[id];
-      if (!letter && !entry) throw new Error("Missing ISL reference for " + id);
+      const expanded = conversationSigns[id];
+      if (!letter && !entry && !expanded)
+        throw new Error("Missing ISL reference for " + id);
       return target(
         id,
-        letter ? "Letter " + id.slice(7) : entry![0],
-        letter
-          ? alphabetSource
-          : "https://www.youtube.com/watch?v=" + entry![1],
-        letter
-          ? "ISLRTC English alphabet chart"
-          : "ISLRTC “" +
+        letter ? "Letter " + id.slice(7) : (expanded?.caption ?? entry![0]),
+        expanded?.reference ??
+          (letter
+            ? alphabetSource
+            : "https://www.youtube.com/watch?v=" + entry![1]),
+        expanded?.variant ??
+          (letter
+            ? "ISLRTC English alphabet chart"
+            : "ISLRTC “" +
               entry![2] +
-              "”, linked performance. Region unspecified.",
+              "”, linked performance. Region unspecified."),
         trackFor([id]),
       );
     }),
@@ -347,6 +352,7 @@ export const decisionSchema = z
       "user verified sign",
       "user verified phrase",
       "phrase review skipped",
+      "enabled without review",
     ]),
     source: z.string().url().startsWith("https://").max(1500),
     variant: z.string().trim().min(1).max(250),
@@ -365,7 +371,8 @@ export function eligibleForPlayback(
   return (
     !!t &&
     !!d &&
-    (d.status === "reference checked" ||
+    (d.status === "enabled without review" ||
+      d.status === "reference checked" ||
       (id.startsWith("phrase/")
         ? d.status === "phrase review skipped" ||
           d.status === "user verified phrase"

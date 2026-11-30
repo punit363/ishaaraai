@@ -845,5 +845,1195 @@
     "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
     "variant": "Proposed demo interpretation using linked ISLRTC variants. Requires sequence review.",
     "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "WHO": {
+    "revision": "783a0edb",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=O8jMsqDMiRE",
+    "variant": "ISLRTC “Who, whom”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WHERE": {
+    "revision": "462829cb",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=8wgrPnyzpMw",
+    "variant": "ISLRTC “Where”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WHY": {
+    "revision": "669d31e6",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=m4fQZijBvjo",
+    "variant": "ISLRTC “Why (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WHICH": {
+    "revision": "aa3244c1",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=H0G_jCcuCWU",
+    "variant": "ISLRTC “Which”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HOW-MANY": {
+    "revision": "68a27027",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=kjbYH9I5O4U",
+    "variant": "ISLRTC “How many”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HOW-MUCH": {
+    "revision": "bd04cbaa",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=3fh4S64bvM4",
+    "variant": "ISLRTC “How much meaning”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WE": {
+    "revision": "4e6f03ed",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=hNkBC1bIFz8",
+    "variant": "ISLRTC “We”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "THEY": {
+    "revision": "40aadb38",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=7qLPwuH3tVw",
+    "variant": "ISLRTC “They”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HERE": {
+    "revision": "7e8b2aec",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=qpUbTS4pCWU",
+    "variant": "ISLRTC “Here”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "THERE": {
+    "revision": "72deff17",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=ZIKWlQUff9c",
+    "variant": "ISLRTC “There”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "THIS": {
+    "revision": "3e456ba0",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=hnIlCRz665c",
+    "variant": "ISLRTC “This”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "THAT": {
+    "revision": "e5d00a29",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=AEfFAtmkt6o",
+    "variant": "ISLRTC “That”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HAVE": {
+    "revision": "823e3a56",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=hDsmZPfUGzc",
+    "variant": "ISLRTC “Have”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "CAN": {
+    "revision": "2cabf65d",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=_a81r3Cftzk",
+    "variant": "ISLRTC “Able, can”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "KNOW": {
+    "revision": "6dc966f0",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=GTsvj01_GEk",
+    "variant": "ISLRTC “Know”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "UNDERSTAND": {
+    "revision": "cef8a92",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=dPSB-HxRET4",
+    "variant": "ISLRTC “Understand, comprehend, grasp (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "REMEMBER": {
+    "revision": "c1acc409",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Q25uAMfX5Fc",
+    "variant": "ISLRTC “Remember”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "FORGET": {
+    "revision": "4367c8e4",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=DpoUiyIlk2k",
+    "variant": "ISLRTC “Forget”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "LIKE": {
+    "revision": "4837e5ff",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=T9eBnmIRtqg",
+    "variant": "ISLRTC “Like”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "LOVE": {
+    "revision": "27406055",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=BppcZzS6-Jg",
+    "variant": "ISLRTC “Love”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "NEED": {
+    "revision": "a42533f3",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Z1rwaj311WE",
+    "variant": "RKMVERI “Need-1”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "GIVE": {
+    "revision": "b4aea2ca",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=t5PpODp9ey0",
+    "variant": "ISLRTC “Give”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "GET": {
+    "revision": "21adbf89",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Xu7Bjpz-ZRs",
+    "variant": "ISLRTC “Receive”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "ASK": {
+    "revision": "90406936",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Owp1cwVnCok",
+    "variant": "ISLRTC “Ask, question”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TELL": {
+    "revision": "dd8ba2ea",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=whmbYHrlP-A",
+    "variant": "RKMVERI “Tell”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SPEAK": {
+    "revision": "ce094bf1",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=gNuAOCWJkZc",
+    "variant": "ISLRTC “Speak, speech (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "LISTEN": {
+    "revision": "869ce55b",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=0uvuluJqqAM",
+    "variant": "ISLRTC “Hear, listen (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SEE": {
+    "revision": "1f3bb870",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=7ZzerQxIzp4",
+    "variant": "ISLRTC “See”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "LOOK": {
+    "revision": "61aa7ef1",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=WlhFpHM7lYY",
+    "variant": "ISLRTC “Look, gaze, see”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "READ": {
+    "revision": "3917b829",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=wB_IFLoc1yE",
+    "variant": "ISLRTC “Read”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WRITE": {
+    "revision": "e62a0ec7",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=UFePdoNR_KM",
+    "variant": "ISLRTC “Write”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "LEARN": {
+    "revision": "b496a566",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=MAZVS8doD6E",
+    "variant": "ISLRTC “Learn (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TEACH": {
+    "revision": "4f990201",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=ClqG0IIVDBA",
+    "variant": "ISLRTC “Teach”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WORK": {
+    "revision": "c48c3bd3",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=huwLYnZ6dMA",
+    "variant": "ISLRTC “Work sign 1”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "PLAY": {
+    "revision": "534ee99",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=gldUPLf591Y",
+    "variant": "ISLRTC “Play”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "LIVE": {
+    "revision": "e82b2929",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=rVt3yJrZDaM",
+    "variant": "ISLRTC “Live”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SLEEP": {
+    "revision": "fa63e48d",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=nIBj-sIAi3s",
+    "variant": "ISLRTC “Sleep”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WAKE": {
+    "revision": "a283b7df",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=2GS4eJRYIi8",
+    "variant": "ISLRTC “Get up, wake up”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SIT": {
+    "revision": "53669f36",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=CEHCaHC8hK0",
+    "variant": "ISLRTC “Sit (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "STAND": {
+    "revision": "a5d4112a",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=7vcIlpGP_D0",
+    "variant": "ISLRTC “Stand”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WALK": {
+    "revision": "ba1cb82f",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Q1FtAjA_raE",
+    "variant": "ISLRTC “Walk”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "RUN": {
+    "revision": "c890e151",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=UWzrvtCcWDA",
+    "variant": "ISLRTC “Run”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WAIT": {
+    "revision": "f320606f",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=I3haAOluERo",
+    "variant": "ISLRTC “Wait”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HELP": {
+    "revision": "d410349b",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=0iE1wBnQ7JY",
+    "variant": "ISLRTC “Help”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "START": {
+    "revision": "51bed148",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=f0EqkYZvyIQ",
+    "variant": "ISLRTC “Start, begin (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "FINISH": {
+    "revision": "fe9d15b1",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=kYwtY_FCM1c",
+    "variant": "ISLRTC “Complete, finish”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "AGAIN": {
+    "revision": "efdf5ea7",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=aO1B2sAfigI",
+    "variant": "ISLRTC “Again, repeat (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "MORE": {
+    "revision": "a2a963e9",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=xiG01KYGOiw",
+    "variant": "ISLRTC “More (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "LESS": {
+    "revision": "51effc34",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=F9JOa0fXPI4",
+    "variant": "ISLRTC “Less, few”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "ALL": {
+    "revision": "d6b6a44",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=NNAmDtu46B0",
+    "variant": "ISLRTC “All (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SOME": {
+    "revision": "8977685f",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=DdLcNUoMf1c",
+    "variant": "ISLRTC “Some”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SAME": {
+    "revision": "d6b74cb7",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=JJamPbb5o_A",
+    "variant": "ISLRTC “Same (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "DIFFERENT": {
+    "revision": "10f4db3c",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=cBtN1DlLXAs",
+    "variant": "ISLRTC “Different”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "CORRECT": {
+    "revision": "88e819fa",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=fypgOaSbEjY",
+    "variant": "ISLRTC “Correct, right”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WRONG": {
+    "revision": "d5203d90",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=n0NXSLz7Skk",
+    "variant": "ISLRTC “Wrong, incorrect”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BIG": {
+    "revision": "24e07c7b",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=BFYTOi2N1w8",
+    "variant": "ISLRTC “Big”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SMALL": {
+    "revision": "d82bbd95",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=k0pUR0HlaNw",
+    "variant": "ISLRTC “Small”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "FAST": {
+    "revision": "b872f7b5",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=vR-4fr66eOE",
+    "variant": "ISLRTC “Fast (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SLOW": {
+    "revision": "c6f67f84",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=_sL5FydI-Is",
+    "variant": "ISLRTC “Slow”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HOT": {
+    "revision": "8c47faa6",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=ke8JRiFHx3g",
+    "variant": "ISLRTC “Hot”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "COLD": {
+    "revision": "62e1ff21",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=EdGBkBi0xQ4",
+    "variant": "ISLRTC “Cold”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "CLEAN": {
+    "revision": "38480a30",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=WiOoeG7LL6I",
+    "variant": "ISLRTC “Clean, tidy”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HAPPY": {
+    "revision": "3794227e",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=p9SdpeHMkZ0",
+    "variant": "ISLRTC “Happy”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SAD": {
+    "revision": "d0e4fb36",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=vzzmwuU-sMg",
+    "variant": "ISLRTC “Sad”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "ANGRY": {
+    "revision": "2c669462",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=x5VIvDZhXNg",
+    "variant": "ISLRTC “Angry”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TIRED": {
+    "revision": "1c0d5a28",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=r9DiSHym81k",
+    "variant": "ISLRTC “Tired, exhausted, fatigued”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HUNGRY": {
+    "revision": "427f0ca2",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Hx_qIWAYD-g",
+    "variant": "ISLRTC “Hungry sign 1”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "THIRSTY": {
+    "revision": "979ebc5c",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=eELQUxt6rUE",
+    "variant": "RKMVERI “Thirsty”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SICK": {
+    "revision": "259e9117",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=z_WykkCqulk",
+    "variant": "ISLRTC “Sick (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SORRY": {
+    "revision": "11fc5413",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=TiPPYhh323E",
+    "variant": "ISLRTC “Sorry (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WELCOME": {
+    "revision": "4796d5bc",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=P8c9TRiU7HI",
+    "variant": "ISLRTC “Invite, welcome”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "FRIEND": {
+    "revision": "aa761b84",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=z2B7VrBSA5c",
+    "variant": "ISLRTC “Friend”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "FAMILY": {
+    "revision": "aa8b99cc",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=koQGuKWogME",
+    "variant": "ISLRTC “Family (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "MOTHER": {
+    "revision": "d2b4809f",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Kxj8mG2kNCc",
+    "variant": "ISLRTC “Mother”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "FATHER": {
+    "revision": "1a72ec54",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Gm2HCSz7Jqg",
+    "variant": "RKMVERI “Father”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BROTHER": {
+    "revision": "43a1dd0a",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=rOcFkQzLhLQ",
+    "variant": "RKMVERI “Brother”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SISTER": {
+    "revision": "f06fff1f",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=SxnoRhqRU6M",
+    "variant": "ISLRTC “Sister”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "CHILD": {
+    "revision": "81328380",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=vLbvf0zEj5M",
+    "variant": "ISLRTC “Child”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "MAN": {
+    "revision": "1692f7c5",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=KTnQ_qP1iP4",
+    "variant": "ISLRTC “Man”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WOMAN": {
+    "revision": "3667fe52",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=zJmlqjm_b5g",
+    "variant": "ISLRTC “Woman, female”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "PERSON": {
+    "revision": "7c6b482f",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=5blOEOqlkZ0",
+    "variant": "ISLRTC “Person”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TEACHER": {
+    "revision": "bfc6e79d",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=HhgJ2Je_cSs",
+    "variant": "ISLRTC “Teacher”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "STUDENT": {
+    "revision": "925e6bcd",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=EfEk1WUTZbw",
+    "variant": "ISLRTC “Student”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HOME": {
+    "revision": "a88425c8",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=U--0FZU2bDg",
+    "variant": "ISLRTC “House, home”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SCHOOL": {
+    "revision": "7ee0573c",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=_UQrz5J8Ook",
+    "variant": "ISLRTC “School”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "COLLEGE": {
+    "revision": "43973063",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=CNnZQINfB8E",
+    "variant": "ISLRTC “College”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "OFFICE": {
+    "revision": "628ab66e",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=8gAE5cho4ck",
+    "variant": "ISLRTC “Office”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HOSPITAL": {
+    "revision": "e99c14fc",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=QPwNEJn87pI",
+    "variant": "ISLRTC “Hospital”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TOILET": {
+    "revision": "fafed4a8",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=p8-zJttOAKc",
+    "variant": "RKMVERI “Toilet-1”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "MARKET": {
+    "revision": "679a0600",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=YW3Kif98Oow",
+    "variant": "ISLRTC “Market”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BANK": {
+    "revision": "9f170d96",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=JTTju6PK-KQ",
+    "variant": "ISLRTC “Bank (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "RESTAURANT": {
+    "revision": "45998669",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=ioqbhTiIwL0",
+    "variant": "ISLRTC “Restaurant”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "STATION": {
+    "revision": "3d0c51c3",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=kV72VpKt6Is",
+    "variant": "ISLRTC “Station”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "CITY": {
+    "revision": "e0ec3d51",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=URA2L-D-MAQ",
+    "variant": "ISLRTC “City sign 1”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "VILLAGE": {
+    "revision": "771568b8",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=sTrWqNmE5HA",
+    "variant": "ISLRTC “Village (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "COUNTRY": {
+    "revision": "1882d4d4",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Qb3nTAfOz2Q",
+    "variant": "ISLRTC “Country”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "INDIA": {
+    "revision": "ef25dfb4",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=hjbpSOoOBmw",
+    "variant": "ISLRTC “India sign 1”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TIME": {
+    "revision": "bcef1218",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=vE_hLelUl-4",
+    "variant": "ISLRTC “Time”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TODAY": {
+    "revision": "d35d318b",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Iji2l3tYxHc",
+    "variant": "ISLRTC “Today”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "YESTERDAY": {
+    "revision": "d968b6b0",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=3fKtgE9aQso",
+    "variant": "ISLRTC “Yesterday”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "NOW": {
+    "revision": "7526cc36",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=I4ZsuU5C6aw",
+    "variant": "ISLRTC “Now, right now”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "LATER": {
+    "revision": "66133df6",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=99zpbEIHbbY",
+    "variant": "WinVinaya “Later”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BEFORE": {
+    "revision": "18dc1d8f",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=pwmFabvAS3k",
+    "variant": "ISLRTC “Before (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "DAY": {
+    "revision": "79f86413",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=v_HmgeH-ABo",
+    "variant": "ISLRTC “Day (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "NIGHT": {
+    "revision": "6f288478",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=rayOhAZhd2k",
+    "variant": "ISLRTC “Night”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "EVENING": {
+    "revision": "c8b13831",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=vB72KncjZis",
+    "variant": "ISLRTC “Evening”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WEEK": {
+    "revision": "98e0af45",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=EFuaKRVN4Yw",
+    "variant": "ISLRTC “Week, one week (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "MONTH": {
+    "revision": "4c5762b7",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Mbd9TS2cITU",
+    "variant": "ISLRTC “Month (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "YEAR": {
+    "revision": "23f68a2b",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=oMptigXjs8w",
+    "variant": "ISLRTC “Year”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "MINUTE": {
+    "revision": "c26798a9",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=EDW7RoRvZOg",
+    "variant": "RKMVERI “Minute”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HOUR": {
+    "revision": "246e6035",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=fNAwhyttX0Y",
+    "variant": "ISLRTC “Hour”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BIRTHDAY": {
+    "revision": "63113ff",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=T41OsrviQCY",
+    "variant": "ISLRTC “Birthday”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "MONEY": {
+    "revision": "fa232fb1",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=NZwNyVXvpTo",
+    "variant": "RKMVERI “Money”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "PRICE": {
+    "revision": "b5a4dd51",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=s5cimY-et2g",
+    "variant": "ISLRTC “Price”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BUY": {
+    "revision": "c34d1bba",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=wyu_qsxDouM",
+    "variant": "RKMVERI “Buy”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SELL": {
+    "revision": "2d074448",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=w8RSWGCRPDg",
+    "variant": "ISLRTC “Sell”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "PAY": {
+    "revision": "f3d043e0",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=jypsSrTTBTM",
+    "variant": "ISLRTC “Pay”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TICKET": {
+    "revision": "a1fb817e",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=rmgyo8yyqfo",
+    "variant": "ISLRTC “Ticket”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BUS": {
+    "revision": "dac4ded0",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=HufgJPpb1kQ",
+    "variant": "ISLRTC “Bus (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TRAIN": {
+    "revision": "bc13d7db",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=X6ZfXYmVdZY",
+    "variant": "ISLRTC “Train (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "CAR": {
+    "revision": "fb844890",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=SUGgjeP54CQ",
+    "variant": "ISLRTC “Car”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BICYCLE": {
+    "revision": "b6c5c718",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=N4NevefkpsQ",
+    "variant": "ISLRTC “Cycle”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "ROAD": {
+    "revision": "29fb06b6",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=ebmhe4dOwOw",
+    "variant": "ISLRTC “Road”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "LEFT": {
+    "revision": "50b4a1c",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=v9-8p5C-CRU",
+    "variant": "RKMVERI “Left”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "RIGHT": {
+    "revision": "8a626e28",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=VC_lTWT1HXU",
+    "variant": "ISLRTC “Right”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "NEAR": {
+    "revision": "6317514e",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=vgtE5_6_VD4",
+    "variant": "ISLRTC “Near, nearby, close by”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "FAR": {
+    "revision": "6cc6f546",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=1NJDbR20l4Q",
+    "variant": "ISLRTC “Far”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "INSIDE": {
+    "revision": "f7419276",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=2IGopEPe4kM",
+    "variant": "ISLRTC “In”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "OUTSIDE": {
+    "revision": "66802fa7",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=KNZbdGWxDfw",
+    "variant": "ISLRTC “Out, outside”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "UP": {
+    "revision": "3aba013e",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=IV8-GgMjOzM",
+    "variant": "ISLRTC “Up”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "DOWN": {
+    "revision": "d2e90ea9",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=3BJDzOlCGcc",
+    "variant": "RKMVERI “Down”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "OPEN": {
+    "revision": "beccf74",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=uGjEbNgtauE",
+    "variant": "ISLRTC “Open (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "CLOSE": {
+    "revision": "aa461ee2",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=WEnejEf0veY",
+    "variant": "ISLRTC “Close”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "DOOR": {
+    "revision": "3afd458c",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=EXJmDDFi-5g",
+    "variant": "ISLRTC “Door”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "WINDOW": {
+    "revision": "9ad81ec3",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=IGLajxnXGIU",
+    "variant": "ISLRTC “Window”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "CHAIR": {
+    "revision": "f2a4bbf6",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=4fU0DaBpOMU",
+    "variant": "ISLRTC “Chair”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TABLE": {
+    "revision": "7e24e620",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=YQflbkaOx2g",
+    "variant": "ISLRTC “Table, desk”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BED": {
+    "revision": "61c0b4c1",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=PWuJv2FHsvA",
+    "variant": "RKMVERI “Bed”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "PHONE": {
+    "revision": "de237b2c",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=1IVmX0dfoUY",
+    "variant": "ISLRTC “Phone”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "COMPUTER": {
+    "revision": "adb296ec",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=4epyVRUXIWA",
+    "variant": "ISLRTC “Computer”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "INTERNET": {
+    "revision": "c88dd4d4",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Zj_vIX40c4U",
+    "variant": "ISLRTC “Internet”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "EAT": {
+    "revision": "d3bfd517",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=Cgs1MibMXJ0",
+    "variant": "ISLRTC “Eat”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "DRINK": {
+    "revision": "fdf9e3d2",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=0HcbAAaV73Y",
+    "variant": "ISLRTC “Drink”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BREAD": {
+    "revision": "7ad43f98",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=MNCeezFR_YI",
+    "variant": "ISLRTC “Bread”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "RICE": {
+    "revision": "5bc22717",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=ds5lPKnltQc",
+    "variant": "ISLRTC “Rice”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "FRUIT": {
+    "revision": "92e8cb0e",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=oeH2BtfiHVI",
+    "variant": "ISLRTC “Fruits”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "VEGETABLE": {
+    "revision": "979d2a41",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=cJ4I6c7G3Z8",
+    "variant": "ISLRTC “Vegetables”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "APPLE": {
+    "revision": "a1b1ec03",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=nuYcIMq8e5U",
+    "variant": "ISLRTC “Apple”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BANANA": {
+    "revision": "2aed8c56",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=GYVZ3VpzJRI",
+    "variant": "ISLRTC “Banana”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SUGAR": {
+    "revision": "e78be20f",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=knDXwoLESEc",
+    "variant": "ISLRTC “Sugar”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SALT": {
+    "revision": "2bfea1c2",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=7EWF3Rsjn6Y",
+    "variant": "ISLRTC “Salt”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "COFFEE": {
+    "revision": "2c4c4fc",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=JmsjCb19HB4",
+    "variant": "RKMVERI “Coffee”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "JUICE": {
+    "revision": "d9a621e2",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=dSF64aB7oIs",
+    "variant": "ISLRTC “Juice”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "BREAKFAST": {
+    "revision": "a571966c",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=JeJLv2tM3nY",
+    "variant": "RKMVERI “Breakfast”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "LUNCH": {
+    "revision": "dcc61d0d",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=1vpIZUFKZpQ",
+    "variant": "ISLRTC “Lunch”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "DINNER": {
+    "revision": "6b1f1b7c",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=-a0-goHN-rQ",
+    "variant": "ISLRTC “Dinner”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "ZERO": {
+    "revision": "c7df06ba",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=pwGHjBM_o0A",
+    "variant": "ISLRTC “0 zero”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "ONE": {
+    "revision": "ab9f448b",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=lH6pT7nQb9A",
+    "variant": "ISLRTC “1 one”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TWO": {
+    "revision": "96d06a1",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=MhHOduyqKv4",
+    "variant": "ISLRTC “2 two”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "FOUR": {
+    "revision": "8eb7b956",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=ouQmvo795rE",
+    "variant": "ISLRTC “4 four”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "FIVE": {
+    "revision": "10328075",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=BYnUpQfk3Ts",
+    "variant": "ISLRTC “5 five”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SIX": {
+    "revision": "bcc1ecc2",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=T6vd9Criu48",
+    "variant": "ISLRTC “6 six”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SEVEN": {
+    "revision": "6d40ee3b",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=MZZ52lsCfSw",
+    "variant": "ISLRTC “7 seven”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "EIGHT": {
+    "revision": "ad36d936",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=l_QL6DBEeFk",
+    "variant": "ISLRTC “8 eight”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "NINE": {
+    "revision": "92da694f",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=-NQKa7Pmhx4",
+    "variant": "ISLRTC “9 nine”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "TEN": {
+    "revision": "da2155fb",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=eSFyfkFVTIU",
+    "variant": "ISLRTC “10 ten”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HE": {
+    "revision": "75a4f7f0",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=DrNfHyG38aw",
+    "variant": "ISLRTC “He”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "SHE": {
+    "revision": "cf90e909",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=GGc4VrmWcBg",
+    "variant": "ISLRTC “She”, selected performance. Regional origin unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "HOW": {
+    "revision": "b99b0bef",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=AXe4E38O_ck",
+    "variant": "ISLRTC “how (meaning), proposed isolated articulation”, linked performance. Region unspecified.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "phrase/demo-how-are-you": {
+    "revision": "5468be05",
+    "status": "enabled without review",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed demo interpretation using linked ISLRTC variants. Requires sequence review.",
+    "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
   }
 }
