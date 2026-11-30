@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { createDictationSubmitter, type TextInsertion } from "./dictation";
 
 interface SpeechRecognitionAlternativeLike {
   readonly transcript: string;
@@ -78,6 +79,8 @@ export interface UseVoiceInputResult {
   supportsSpeechApi: boolean;
   draftText: string;
   setDraftText: (text: string) => void;
+  onTextInput: (text: string, event: TextInsertion) => void;
+  cancelAutoSubmit: () => void;
   startListening: () => void;
   stopListening: () => void;
   cancel: () => void;
@@ -587,7 +590,7 @@ export function createVoiceCaptureController(
  * Unified voice-first input hook supporting:
  * 1. MediaRecorder audio capture when onAudioCaptured is provided
  * 2. Browser SpeechRecognition / webkitSpeechRecognition (en-IN, interimResults)
- * 3. Auto-focused Wispr Flow-compatible inputRef with Enter submit and Space push-to-talk
+ * 3. Auto-focused text input with bulk dictation auto-submit, Enter submit and Space push-to-talk
  */
 export function useVoiceInput(
   options: UseVoiceInputOptions,
@@ -603,6 +606,9 @@ export function useVoiceInput(
   const draftTextRef = useRef("");
   const onTranscriptRef = useRef(onTranscript);
   const onAudioCapturedRef = useRef(onAudioCaptured);
+  const autoSubmitRef = useRef<ReturnType<
+    typeof createDictationSubmitter
+  > | null>(null);
   onTranscriptRef.current = onTranscript;
   onAudioCapturedRef.current = onAudioCaptured;
 
@@ -611,6 +617,7 @@ export function useVoiceInput(
   languageRef.current = language;
 
   const setDraftText = useCallback((text: string) => {
+    autoSubmitRef.current?.cancel();
     draftTextRef.current = text;
     setDraftTextState(text);
   }, []);
@@ -632,6 +639,7 @@ export function useVoiceInput(
   }, [setDraftText]);
 
   const startListening = useCallback(() => {
+    autoSubmitRef.current?.cancel();
     getController().start();
   }, [getController]);
 
@@ -647,6 +655,7 @@ export function useVoiceInput(
   }, [setDraftText]);
 
   const submitText = useCallback((overrideText?: string) => {
+    autoSubmitRef.current?.cancel();
     const candidate = (overrideText ?? draftTextRef.current).trim();
     if (candidate.length === 0) {
       return;
@@ -657,6 +666,24 @@ export function useVoiceInput(
     onTranscriptRef.current(candidate);
   }, []);
 
+  const cancelAutoSubmit = useCallback(
+    () => autoSubmitRef.current?.cancel(),
+    [],
+  );
+  const onTextInput = useCallback(
+    (text: string, event: TextInsertion) => {
+      const previous = draftTextRef.current;
+      draftTextRef.current = text;
+      setDraftTextState(text);
+      autoSubmitRef.current ??= createDictationSubmitter(
+        () => draftTextRef.current,
+        () => submitText(),
+      );
+      autoSubmitRef.current.update(previous, text, event);
+    },
+    [submitText],
+  );
+
   useEffect(() => {
     const supported = getSpeechRecognitionConstructor() !== null;
     setSupportsSpeechApi(supported);
@@ -664,6 +691,7 @@ export function useVoiceInput(
 
     const controller = getController();
     return () => {
+      autoSubmitRef.current?.cancel();
       controller.dispose();
       if (controllerRef.current === controller) {
         controllerRef.current = null;
@@ -735,6 +763,8 @@ export function useVoiceInput(
     supportsSpeechApi,
     draftText,
     setDraftText,
+    onTextInput,
+    cancelAutoSubmit,
     startListening,
     stopListening,
     cancel,

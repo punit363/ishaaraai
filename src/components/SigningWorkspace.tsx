@@ -284,7 +284,14 @@ export function SigningWorkspace() {
                     id="transcript"
                     ref={voice.inputRef}
                     value={voice.draftText}
-                    onChange={(event) => voice.setDraftText(event.target.value)}
+                    onChange={(event) =>
+                      voice.onTextInput(
+                        event.currentTarget.value,
+                        event.nativeEvent as InputEvent,
+                      )
+                    }
+                    onKeyDown={voice.cancelAutoSubmit}
+                    onCompositionStart={voice.cancelAutoSubmit}
                     maxLength={6000}
                     autoComplete="off"
                     placeholder="Type, speak, or dictate with Wispr Flow…"
@@ -299,6 +306,9 @@ export function SigningWorkspace() {
                   </button>
                 </div>
               </form>
+              <p className="input-hint">
+                Dictated or pasted text starts signing automatically.
+              </p>
               {voice.error && (
                 <p className="inline-error" role="alert">
                   {voice.error}

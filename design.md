@@ -138,7 +138,7 @@ panel can also scroll internally so its controls remain reachable.
 The input panel contains speech provider and language selectors, a microphone
 button, transcript entry, and submission control. Cloud audio can detect languages
 when configured; browser speech exposes English/Hinglish and Hindi/Hinglish
-choices. Text and OS dictation remain usable input paths.
+choices. Text and OS dictation remain usable input paths. Bulk dictation and paste insertions submit automatically after 500 ms of settled text. Normal keystrokes keep manual submission. Keyboard edits, composition, deletion, Clear, new microphone capture and unmount cancel pending automatic submission. Enter cancels the timer before submitting, preventing duplicate queue entries. The composer explains the automatic dictation/paste behavior.
 
 The stage contains the rendered avatar, current sign caption, skip control,
 avatar selector, Pause/Resume, playback speed, and 3D/2D switch. Sara is the default renderer (`0`); Sasha uses

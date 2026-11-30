@@ -27,6 +27,8 @@ availability and network requirements depend on the browser.
 
 ## Playback
 
+Wispr Flow can dictate into the focused Transcript field. Pasted or bulk-inserted text automatically enters the queue after 500 ms without further input. Normal typing uses Enter or the send button. Keyboard editing, IME composition, deletion, Clear, starting microphone capture and leaving the page cancel pending automatic submission. The browser provides generic insertion events, so this also applies to ordinary pasted text.
+
 The studio keeps FIFO submission order and newest-first history. Replay uses the existing row. Pause, Resume, Skip and six speeds from 0.5× to 2× share the avatar clock with captions and progress. The default is 1×. History and audio remain in memory until cleared or refreshed.
 
 The current prototype signs recognized words in input order. English, Hindi and Hinglish aliases share the same ISL vocabulary. It plays supported words and displays the exact signing sequence. Unsupported terms remain available in Spelling options. For example, “Who are you?” plays You. This mode demonstrates individual signs and does not construct ISL sentence grammar.
