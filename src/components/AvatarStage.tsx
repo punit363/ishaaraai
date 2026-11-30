@@ -86,21 +86,12 @@ export function AvatarStage({
   }, [item?.id, item?.result, onProgress, onFinished]);
 
   return (
-    <section className="avatar-panel" aria-label="ASL signing avatar">
-      <div className="panel-heading">
-        <div>
-          <h2>Signing stage</h2>
-          <p>{item ? "Signing your transcript" : "Ready when you are"}</p>
-        </div>
-        <button className="quiet-button" onClick={onSkip} disabled={!item}>
-          <SkipForward size={16} aria-hidden="true" /> Skip
-        </button>
-      </div>
+    <section className="avatar-panel" aria-label="ISL signing avatar">
       <div
         className="avatar-canvas"
         ref={containerRef}
         role="img"
-        aria-label="Animated ASL signing avatar"
+        aria-label="Animated ISL signing avatar"
       />
       <div className="sign-caption" aria-live="off">
         <span className="field-label">Current sign</span>
@@ -138,6 +129,13 @@ export function AvatarStage({
             </button>
           </div>
         </fieldset>
+        <button
+          className="quiet-button skip-button"
+          onClick={onSkip}
+          disabled={!item}
+        >
+          <SkipForward size={16} aria-hidden="true" /> Skip
+        </button>
       </div>
     </section>
   );

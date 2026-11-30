@@ -21,7 +21,7 @@ export function SaraHeroAvatar() {
       className="board-native-avatar"
       ref={container}
       role="img"
-      aria-label="Sara, the studio ASL avatar"
+      aria-label="Sara, the studio ISL avatar"
     />
   );
 }

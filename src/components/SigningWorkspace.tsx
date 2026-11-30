@@ -165,20 +165,20 @@ export function SigningWorkspace() {
   return (
     <div className="studio-shell" data-ui="app">
       <header className="studio-header">
-        <Link className="wordmark" href="/" aria-label="Ishaara AI home">
-          <AudioLines size={22} aria-hidden="true" /> Ishaara AI
+        <Link className="wordmark" href="/" aria-label="Ishaara AI Studio home">
+          <AudioLines size={22} aria-hidden="true" />
+          <span className="wordmark-brand">
+            Ishaara<sup>ai</sup> Studio
+          </span>
         </Link>
-        <span className="header-context">Voice to ASL</span>
+        <span className="header-context">Voice to ISL</span>
         <button className="quiet-button clear-button" onClick={clear}>
           <Trash2 size={15} aria-hidden="true" /> Clear session
         </button>
       </header>
 
       <main className="studio-sheet">
-        <div className="studio-title">
-          <h1>Signing studio</h1>
-          <p>Your words, in motion.</p>
-        </div>
+        <h1 className="sr-only">Ishaara AI Studio</h1>
         <div className="studio-grid">
           <AvatarStage
             item={active}
@@ -195,7 +195,7 @@ export function SigningWorkspace() {
               <div className="panel-heading">
                 <div>
                   <h2 id="composer-title">Speak or type</h2>
-                  <p>English, हिन्दी, Hinglish & more · ASL output</p>
+                  <p>English, हिन्दी, Hinglish & more · ISL output</p>
                 </div>
               </div>
               <div className="capture-settings">
@@ -316,7 +316,11 @@ export function SigningWorkspace() {
                   </span>
                 </div>
               ) : (
-                <ol className="transcript-list">
+                <ol
+                  className="transcript-list"
+                  tabIndex={0}
+                  aria-label="Transcript history"
+                >
                   {[...items].reverse().map((item) => {
                     const isActive = active?.id === item.id;
                     const fill =

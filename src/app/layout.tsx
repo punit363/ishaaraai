@@ -5,9 +5,9 @@ import { type Metadata } from "next";
 import { Geist } from "next/font/google";
 
 export const metadata: Metadata = {
-  title: "Ishaara AI — Voice to ASL",
+  title: "Ishaara AI — Voice to ISL",
   description:
-    "Turn speech and text into animated American Sign Language with Ishaara AI.",
+    "Explore speech and text in the Ishaara AI Indian Sign Language (ISL) studio prototype.",
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 

@@ -19,7 +19,7 @@ import { LandingHero } from "./LandingHero";
 const FAQS = [
   {
     q: "Which sign language does Ishaara use?",
-    a: "The current signing studio uses an American Sign Language (ASL) vocabulary and fingerspelling. Indian Sign Language (ISL) support is planned for a future version.",
+    a: "The studio is presented as an Indian Sign Language (ISL) interface prototype. Its existing hand shapes and vocabulary still need adaptation and linguistic validation for ISL.",
   },
   {
     q: "Can I speak in Hindi or Hinglish?",
@@ -350,7 +350,7 @@ export function LandingPage() {
         </div>
         <div className="footer-bottom">
           <span>Words move. People connect.</span>
-          <span>ASL today. More possibilities ahead.</span>
+          <span>ISL interface. More possibilities ahead.</span>
           <a href="#main-content">Back to the first hello</a>
         </div>
       </footer>

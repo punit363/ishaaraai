@@ -1,6 +1,6 @@
 # Ishaara AI
 
-A voice and text to American Sign Language (ASL) signing studio. Speak, type, or
+A voice and text signing studio with an Indian Sign Language (ISL) interface. Speak, type, or
 use OS dictation such as Wispr Flow. Transcripts play sequentially through a
 procedural avatar with live sign captions and progress across the active row.
 
@@ -56,7 +56,7 @@ names use approximate Romanized fingerspelling; this represents their spelling,
 not an English translation. Hindi numerals are converted to numeric signs.
 The local mapper does not provide full sentence translation or ASL grammar. The avatar uses a finite,
 procedural vocabulary and simplified poses; linguistic accuracy requires validation.
-Output targets ASL now; ISL is future work.
+The interface wording is ISL. This is a presentation-only change: the existing ASL-based provider prompts, hand shapes, vocabulary and fingerspelling remain unchanged. Actual ISL signing still requires adaptation and linguistic validation.
 
 ## Checks
 

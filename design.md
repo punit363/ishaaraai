@@ -1,0 +1,232 @@
+# Ishaara AI — Design system
+
+This document describes the current product design and the rules for extending it.
+Use the running application and the source files listed below when implementation
+and older design notes disagree.
+
+## Product and audience
+
+Ishaara makes spoken or typed words visible through a signing avatar, captions,
+and fingerspelling. It is intended for everyday communication by any user; the
+interface is not specific to hospitals or another industry.
+
+The main journey is landing page → signing studio → speak or type → watch the
+avatar sign → follow the transcript and progress → replay or continue.
+
+The interface currently uses **ISL** wording. This is a presentation prototype:
+the existing provider prompts, vocabulary, hand shapes, and fingerspelling remain
+ASL-based. Actual ISL output requires adaptation and linguistic validation. Do not
+present the interface wording as proof of validated ISL translation, complete
+language coverage, or suitability as a replacement for a qualified interpreter.
+
+## Visual direction
+
+Warm, expressive, approachable, and light mode only. Rounded chocolate lettering,
+peach surfaces, and an illustrated signing character carry the identity. The
+landing mosaic is the main visual device; the studio shares its colors and type
+while prioritizing readable inputs and playback controls.
+
+Keep real product behavior visible. Use the working signing demo rather than
+invented testimonials, usage figures, or accuracy claims.
+
+## Color palette
+
+| Role              | Value     | Use                                                     |
+| ----------------- | --------- | ------------------------------------------------------- |
+| Chocolate         | `#482419` | Main text, icons, primary actions                       |
+| Muted chocolate   | `#795142` | Supporting text and labels                              |
+| Cream             | `#fff5e9` | Landing background, light panels, primary button labels |
+| White             | `#ffffff` | Studio page background                                  |
+| Tile surface      | `#ffebdc` | Mosaic cells, studio header and composer                |
+| Peach             | `#ffc3a5` | Interactive tiles, progress fill, selected menu options |
+| Input surface     | `#fffaf5` | Text fields and select triggers                         |
+| Control border    | `#c8a48e` | Form controls                                           |
+| Soft border       | `#eed6c6` | Transcript separators                                   |
+| Violet            | `#7133a5` | Visible focus treatment                                 |
+| Error / recording | `#972f40` | Errors and active microphone state                      |
+| Sara backdrop     | `#ffebd1` | Bright apricot behind Sara                              |
+
+Gold, violet, and rose also appear in Sara's artwork. These illustration colors
+are not a reason to add gradients to ordinary UI text or controls. Her 3D backdrop
+uses apricot with a yellow halo; the 2D fallback uses a matching palette.
+
+The landing wrapper and board backing are transparent. Gaps show the cream page
+background; transparent does not mean visually colorless. Do not add a white
+rectangle behind the board or white borders around its cells.
+
+## Typography and identity
+
+- **Nunito:** rounded display face; headings and wordmarks, generally weights
+  800–900. Loaded weights are 600, 700, 800, and 900.
+- **DM Sans:** body copy, captions, form controls, and supporting labels.
+- Shared font definitions live in `src/app/fonts.ts` through `next/font/google`.
+- Landing wordmark: waveform icon, lowercase **ishaara**, small raised **ai**.
+- Studio wordmark: waveform icon, **Ishaara**, raised **ai**, then **Studio**.
+- Preserve accessible home-link labels when changing visual wordmarks.
+
+Hero type scales with the square tile size rather than a single fixed desktop
+font size. Supporting copy must remain readable without clipping at narrow widths.
+
+## Landing page
+
+### Header and mosaic
+
+The header contains the wordmark, The idea, How it works, and Open signing studio.
+On narrow screens the navigation can wrap. Do not add a microphone bar below the
+mosaic.
+
+The header and board share a `100svh` frame. `fitHeroBoard` selects rows, columns,
+and tile size to use the available space while keeping every cell square.
+
+- Grid gap: **2px**.
+- Maximum tile size: **160px** on desktop, **125px** on phone.
+- Phone layout threshold: **600px**.
+- Minimum grid: six columns / five rows on desktop; three columns / six rows on
+  phone. Extra cells adapt the composition to the viewport.
+- Board frame padding: 16px on desktop, with a 20px bottom inset; phone uses 12px
+  top, 10px sides, and 18px bottom.
+- Typical tile corners: 18px desktop, 14px phone.
+- The board surface uses one alpha-aware `drop-shadow`, rather than a rectangular
+  backing shadow or individual tile shadows.
+
+The headline **A voice / you can / see.** spans multiple tiles. Headline and
+caption share a mask aligned to the first two columns and three rows, so seams
+and rounded cutouts remain visible through the lettering. Do not return each
+headline line to an isolated small text card.
+
+Sara uses the native studio renderer, clipped through an SVG mask matching the
+board cells. Exclude cells occupied by text, letters, portraits, and controls from
+that mask. Do not replace her with a generated pose sheet or crossfading images.
+
+Current interactive cells:
+
+- Language tile at the upper right; cycles English → Hindi → Hinglish with a
+  corner arrow and a full tile flip, including visible side edges.
+- **S-A-R-A** reads vertically beneath the language tile, one letter per cell.
+- Friend tile uses a people icon and triggers the “Hello friend” example.
+- Hello tile occupies the bottom row, one column left of the language column.
+- Heart tile triggers “I love you”; waveform tile triggers an example phrase.
+- Sara's small portrait links to the studio. Sasha's portrait is not shown in the
+  landing mosaic; Sasha remains available in the studio avatar selector.
+
+On phones, Sara's portrait and the friend tile move into the left column below
+the copy so they do not cover the vertical name. Preserve these relationships
+when adding cells or adjusting breakpoints.
+
+### Page continuation
+
+After the mosaic, the page introduces the communication idea, provides a working
+phrase demo, explains the flow, offers English/Hindi/Hinglish examples, demonstrates
+fingerspelling, answers FAQs, and ends with the studio call to action and footer.
+
+Use **ISHARAA** for the landing fingerspelling example, with hyphenated captions.
+The final call to action has no colored backing panel. FAQs use native `details`
+and `summary` behavior. Maintain one-time scroll reveals with reduced-motion
+fallbacks; content must remain accessible without animation.
+
+## Signing studio
+
+The studio uses a white page, a peach header, cream panels, and chocolate controls.
+It has no separate visible “Signing studio / Your words, in motion.” introduction;
+a screen-reader heading still identifies the page.
+
+Desktop layout pairs the signing stage with the input and transcript column.
+The shell is capped at 1480px, with 24px panel gaps and generally 20px panel corners.
+At 760px and below, the layout becomes one column. The avatar canvas is capped at
+480px high on desktop and 320px on mobile.
+
+The studio stays within `100dvh` without page scrolling. Transcript rows scroll
+inside their panel while its heading stays visible. On small screens, the input
+panel can also scroll internally so its controls remain reachable.
+
+The input panel contains speech provider and language selectors, a microphone
+button, transcript entry, and submission control. Cloud audio can detect languages
+when configured; browser speech exposes English/Hinglish and Hindi/Hinglish
+choices. Text and OS dictation remain usable input paths.
+
+The stage contains the rendered avatar, current sign caption, skip control,
+avatar selector, and 3D/2D switch. Sara is the default renderer (`0`); Sasha uses
+stable renderer ID `2`. Switching avatars must not reinterpret IDs or reset the
+current playback position.
+
+### Transcript behavior
+
+- New submissions play sequentially in submission order, even if processing
+  finishes out of order. The queue never automatically skips a transcript.
+- History is displayed newest-first; visual ordering does not change FIFO playback.
+- The active transcript shows a fill indicating playback progress.
+- Skip stops the active transcript and advances; an empty queue stops playback.
+- Replay plays the existing transcript without adding another queue/history row.
+  It is unavailable while another item is active or pending.
+- Place Replay at the right end of its row to keep transcript height compact.
+- Keep original text visible. Unmapped words use fingerspelling where supported;
+  captions distinguish spelling from a recognized sign. Unsupported content is
+  visibly marked rather than silently discarded during prototype testing.
+- Clear session stops capture/playback and clears the in-memory session.
+
+## Controls and accessibility
+
+Use the shared `ThemedSelect` component for dropdowns. It provides cream menus,
+peach highlights, chocolate labels, selected checkmarks, and violet focus rings.
+Menus are portaled and positioned against viewport bounds. Preserve arrow-key,
+Home/End, typeahead, Enter, Escape, Tab, and outside-click behavior.
+
+Primary actions use chocolate fills and cream labels; destructive session clearing
+uses a quiet outlined control. Keep recording and disabled states distinct.
+Target at least 44px for primary controls and select options. The compact 3D/2D
+segmented control currently uses 36px buttons; retain visible labels and avoid
+shrinking it further.
+
+Use semantic buttons, links, headings, labeled inputs, accessible playback progress,
+and visible keyboard focus. Decorative icons are hidden from assistive technology;
+icon-only actions have descriptive accessible names. Preserve skip-to-content
+navigation and the studio's screen-reader heading.
+
+## Motion and avatar rendering
+
+UI motion should clarify state: whole-tile language flips, subtle hover/press
+feedback, menu chevron rotation, and progress fills. Respect
+`prefers-reduced-motion`; the language face changes without animated travel.
+
+The avatar uses procedural hand geometry and pose timelines, rendered with WebGL2
+and a Canvas 2D fallback. Preserve the shortened palms, smaller hand scale, and
+shaped wrist transitions when extending gestures.
+
+Playback completion retains the final sign for 0.3 seconds, blends toward rest
+for 0.45 seconds with up to 0.12 seconds of turn adjustment, then allows 0.45 seconds
+for spring settling. New tracks preserve spring continuity instead of snapping.
+Keep these values centralized in `src/lib/avatar/timing.ts`.
+
+## Implementation map
+
+| Concern                               | Source                                                     |
+| ------------------------------------- | ---------------------------------------------------------- |
+| Landing composition and letters       | `src/components/LandingHero.tsx`                           |
+| Responsive square-grid calculation    | `src/lib/hero-board.ts`                                    |
+| Mosaic layout, masks, and typography  | `src/styles/landing-hero.css`                              |
+| Landing sections and examples         | `src/components/LandingPage.tsx`                           |
+| Landing section styles                | `src/styles/landing.css`                                   |
+| Language tile interaction             | `src/components/LanguageTile.tsx`                          |
+| Native hero avatar                    | `src/components/SaraHeroAvatar.tsx`                        |
+| Studio queue, capture, and history UI | `src/components/SigningWorkspace.tsx`                      |
+| Stage and avatar controls             | `src/components/AvatarStage.tsx`                           |
+| Studio styling                        | `src/styles/studio.css`, `src/styles/globals.css`          |
+| Dropdown behavior and appearance      | `src/components/ThemedSelect.tsx`, `src/styles/select.css` |
+| Avatar geometry, art, and animation   | `src/lib/avatar/`                                          |
+| Glosses, queue, and captions          | `src/lib/translation/`                                     |
+
+## Verification for design changes
+
+Inspect the rendered page at desktop, tablet, and phone widths, including 1440px,
+733px, and 390px. Include a short landscape viewport when changing the mosaic.
+Check square cells, visible seams, complete vertical lettering, uncut headline
+edges, one-screen board fit, and absence of horizontal overflow.
+
+For studio changes, inspect narrow header wrapping, keyboard focus, dropdown
+placement, transcript row actions, and readable captions. Exercise relevant user
+flows manually; automated end-to-end tests require the user's permission under
+this repository's working principles.
+
+Run `pnpm check` for code changes and `pnpm test` when behavior changes. Use
+`pnpm build` when route, asset, or bundling changes warrant production verification.
+Do not claim these checks passed unless their results were observed.
