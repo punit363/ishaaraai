@@ -110,10 +110,25 @@ export const receptionDemo: ReceptionDemo[] = [
       { text: "आइए", signs: ["COME"] },
     ],
   },
+  {
+    id: "how-are-you",
+    label: "Hello, how are you?",
+    aliases: [
+      "नमस्ते, आप कैसे हैं?",
+      "नमस्कार आप कैसे हैं",
+      "Hello, aap kaise hain?",
+      "Namaste aap kaise ho",
+    ],
+    segments: [
+      { text: "Hello", signs: ["GREET"], cue: "greet" },
+      { text: "How are you?", signs: ["YOU", "HOW"], cue: "wh" },
+    ],
+  },
 ];
 
 // These aliases expose the new signs to the regular word-by-word path too.
 export const demoVocabulary: Record<string, string[]> = {
+  HOW: ["how", "kaise", "kaisi", "kaisa", "कैसे", "कैसी", "कैसा"],
   GOOD: ["good", "achha", "अच्छा"],
   MORNING: ["morning", "subah", "सुबह"],
   FEVER: ["fever", "bukhar", "bukhaar", "बुखार", "बुख़ार"],

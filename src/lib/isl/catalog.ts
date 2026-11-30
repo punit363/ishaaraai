@@ -19,6 +19,11 @@ const sources: Record<string, [caption: string, video: string, title: string]> =
     YOU: ["You", "QE4UkDB3MyE", "you"],
     NAME: ["Name", "ZlECIvK4NRU", "name (sign 1)"],
     WHAT: ["What", "Zk_8W3_6jo4", "what"],
+    HOW: [
+      "How",
+      "AXe4E38O_ck",
+      "how (meaning), proposed isolated articulation",
+    ],
     WATER: ["Water", "SlORjr0kUM4", "water"],
     WANT: ["Want", "Zux-Hazhhqo", "want, desire, wish for"],
     NEG: ["No / not", "BEEOC2ZXhsg", "no, not"],

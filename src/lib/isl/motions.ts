@@ -105,6 +105,21 @@ export const motionFrames: Record<string, number[][]> = {
     pose(h("spread", -4, -16, 13, front, up)),
     pose(h("spread", -9, -14, 14, front, up)),
   ],
+  // Candidate HOW from the linked ISLRTC meaning explanation, pending reference comparison.
+  HOW: [
+    pose(
+      h("spread", -7, -17, 15, front, up),
+      h("spread", 7, -17, 15, front, up),
+    ),
+    pose(
+      h("cup", -5, -16, 16, [0.5, 0.15, 0.85], up),
+      h("cup", 5, -16, 16, [-0.5, 0.15, 0.85], up),
+    ),
+    pose(
+      h("spread", -9, -15, 16, [-0.3, 0.15, 0.9], up),
+      h("spread", 9, -15, 16, [0.3, 0.15, 0.9], up),
+    ),
+  ],
   WATER: [
     pose(h("cup", -9, -15, 14, up, right)),
     pose(h("cup", -5, -6, 12, [0.55, 0.78, -0.2], right)),

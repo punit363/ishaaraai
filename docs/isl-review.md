@@ -70,6 +70,14 @@ The owner approved all 22 new signs and six complete demo interpretations togeth
 - [Stomach](https://www.youtube.com/watch?v=XhiIueAytF4)
 - [Come](https://www.youtube.com/watch?v=zobbHZq0U4w)
 
+## Landing greeting question awaiting review
+
+The two landing examples, “Hello, how are you?” and “नमस्ते, आप कैसे हैं?”, share a new interpretation. The initial implementation played only Namaste and You because HOW was absent. The candidate now has separate Namaste and You + How segments, with a question expression scoped to the question.
+
+Two decisions are pending, HOW and phrase/demo-how-are-you. The reference is the [ISLRTC How meaning explanation](https://www.youtube.com/watch?v=AXe4E38O_ck). It explains the concept, so compare the candidate's isolated articulation and the complete social greeting carefully. Check both palms, wrist turns, placement, movement, and question expression. Mark needs changes if the source does not establish this articulation or if the construction differs.
+
+The English/Hindi landing buttons become playable after both decisions and their component signs are eligible. The HOW motion uses new original keyframes. Earlier owner approvals apply to their recorded revisions.
+
 ## Review checklist
 
 1. Establish the meaning, source entry and variant. Record the region if the source identifies one. Keep an explicit “unspecified” when it does not.

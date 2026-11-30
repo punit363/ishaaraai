@@ -25,6 +25,26 @@ const signs = (text: string, approvals = all) =>
   translateISL(text, {}, approvals).gloss.map((t) => t.gloss);
 
 describe("word by word ISL playback", () => {
+  it.each(["Hello, how are you?", "नमस्ते आप कैसे हैं", "नमस्ते, आप कैसे हैं?"])(
+    "compiles the complete landing greeting question for %s after reference approval",
+    (text) => {
+      const result = translateISL(text, {}, all);
+      expect(result.gloss.map((token) => token.gloss)).toEqual([
+        "ISL:GREET",
+        "ISL:YOU",
+        "ISL:HOW",
+      ]);
+      expect(result.unsupportedText).toEqual([]);
+      expect(result.gloss.map((token) => token.cue)).toEqual([
+        "greet",
+        "wh",
+        "wh",
+      ]);
+      const pending = { ...all };
+      delete pending.HOW;
+      expect(translateISL(text, {}, pending).gloss).toEqual([]);
+    },
+  );
   it("recognizes the captured fasting-demo wording without signing its stray I token", () => {
     const text = "kripya cal Subah Khali pet I hai";
     const result = translateISL(text, {}, all);

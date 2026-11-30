@@ -15,6 +15,13 @@ import {
 } from "lucide-react";
 import { LandingDemo } from "./LandingDemo";
 import { LandingHero } from "./LandingHero";
+import { eligibleForPlayback, targets } from "@/lib/isl/catalog";
+
+const greetingQuestionReady =
+  eligibleForPlayback("phrase/demo-how-are-you") &&
+  targets["phrase/demo-how-are-you"]!.track.every((token) =>
+    eligibleForPlayback(token.gloss.slice(4)),
+  );
 
 const FAQS = [
   {
@@ -211,13 +218,28 @@ export function LandingPage() {
           <div className="language-stack">
             <button
               type="button"
+              disabled={!greetingQuestionReady}
+              title={
+                greetingQuestionReady
+                  ? undefined
+                  : "Awaiting reference check for How are you"
+              }
               onClick={() => tryPhrase("Hello, how are you?")}
             >
               <span className="language-label">English</span>
               <span className="language-phrase">Hello, how are you?</span>
               <Play size={18} aria-label="Play English example" />
             </button>
-            <button type="button" onClick={() => tryPhrase("नमस्ते आप कैसे हैं")}>
+            <button
+              type="button"
+              disabled={!greetingQuestionReady}
+              title={
+                greetingQuestionReady
+                  ? undefined
+                  : "Awaiting reference check for How are you"
+              }
+              onClick={() => tryPhrase("नमस्ते आप कैसे हैं")}
+            >
               <span className="language-label">हिन्दी</span>
               <span className="language-phrase" lang="hi">
                 नमस्ते, आप कैसे हैं?
