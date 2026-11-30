@@ -1,4 +1,5 @@
 import type { GlossToken } from "../translation/schema";
+import { REST_HOLD, REST_BLEND, MAX_TURN_EXTENSION } from "./timing";
 import { registerSignLexicon } from "./lexicon";
 import { ASL, HN, JOYW, L_LOW, LEXM, NEUTRAL, RREST, SIGNS, qFrom, qRot, signOf, slerp } from "./rig";
 
@@ -33,7 +34,7 @@ export interface Timeline {
   glossAt(t: number): string | undefined;
   /** 0-1 smile weight at `t` (friendly signs make the avatar smile). */
   joyAt(t: number): number;
-  /** Media time after the last key. */
+  /** Media time when the final pose blend has completed (before spring settling). */
   end: number;
 }
 
@@ -163,7 +164,7 @@ export function buildTimeline(signs: GlossToken[]): Timeline {
     });
     lastEnd = s.start + s.duration;
   }
-  if (lastEnd > -Infinity) keys.push({ t: lastEnd + 0.3, pose: NEUTRAL as Pose, ease: 0.3 });
+  if (lastEnd > -Infinity) keys.push({ t: lastEnd + REST_HOLD, pose: NEUTRAL as Pose, ease: REST_BLEND });
 
   // Blend length: the key's ease, longer for big wrist turns, never past the next key.
   const full: Key[] = keys.map((k) => ({ ...k, blend: 0, q: quats(k.pose) }));
@@ -175,7 +176,7 @@ export function buildTimeline(signs: GlossToken[]): Timeline {
         return (2 * Math.acos(Math.min(1, d))) / Math.PI;
       }),
     );
-    e.blend = Math.max(0.01, Math.min(e.ease + 0.12 * turn, (full[i + 1]?.t ?? Infinity) - e.t));
+    e.blend = Math.max(0.01, Math.min(e.ease + MAX_TURN_EXTENSION * turn, (full[i + 1]?.t ?? Infinity) - e.t));
   });
 
   const keyAt = (t: number) => {
@@ -190,7 +191,7 @@ export function buildTimeline(signs: GlossToken[]): Timeline {
   };
 
   return {
-    end: lastEnd > -Infinity ? lastEnd + 0.3 : 0,
+    end: lastEnd > -Infinity ? full.at(-1)!.t + full.at(-1)!.blend : 0,
     poseAt(t, out) {
       const k = keyAt(t);
       const e = full[k]!;

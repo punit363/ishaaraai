@@ -1,3 +1,4 @@
+import { PLAYBACK_TAIL } from "../avatar/timing";
 import { captionForGloss } from "./gloss";
 import type { GlossToken } from "./schema";
 
@@ -6,7 +7,7 @@ export function playbackAt(track: GlossToken[], elapsed: number) {
     (last, token) => Math.max(last, token.start + token.duration),
     0,
   );
-  const duration = end > 0 ? end + 0.4 : 0;
+  const duration = end > 0 ? end + PLAYBACK_TAIL : 0;
   const token = track.find(
     (entry) => elapsed >= entry.start && elapsed < entry.start + entry.duration,
   );
