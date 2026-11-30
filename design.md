@@ -13,11 +13,7 @@ interface is not specific to hospitals or another industry.
 The main journey is landing page → signing studio → speak or type → watch the
 avatar sign → follow the transcript and progress → replay or continue.
 
-The interface currently uses **ISL** wording. This is a presentation prototype:
-the existing provider prompts, vocabulary, hand shapes, and fingerspelling remain
-ASL-based. Actual ISL output requires adaptation and linguistic validation. Do not
-present the interface wording as proof of validated ISL translation, complete
-language coverage, or suitability as a replacement for a qualified interpreter.
+Use **experimental ISL prototype** in the studio. Explain coverage at the point of use. A human reference check applies to the recorded variant and animation revision. Keep draft motion in the local review workspace. Show an explicit empty result when a phrase has no playable components.
 
 ## Visual direction
 
@@ -145,7 +141,7 @@ when configured; browser speech exposes English/Hinglish and Hindi/Hinglish
 choices. Text and OS dictation remain usable input paths.
 
 The stage contains the rendered avatar, current sign caption, skip control,
-avatar selector, and 3D/2D switch. Sara is the default renderer (`0`); Sasha uses
+avatar selector, Pause/Resume, playback speed, and 3D/2D switch. Sara is the default renderer (`0`); Sasha uses
 stable renderer ID `2`. Switching avatars must not reinterpret IDs or reset the
 current playback position.
 
@@ -159,9 +155,9 @@ current playback position.
 - Replay plays the existing transcript without adding another queue/history row.
   It is unavailable while another item is active or pending.
 - Place Replay at the right end of its row to keep transcript height compact.
-- Keep original text visible. Unmapped words use fingerspelling where supported;
-  captions distinguish spelling from a recognized sign. Unsupported content is
-  visibly marked rather than silently discarded during prototype testing.
+- Keep the original transcript visible. Show the exact signing sequence below each transcript. Play supported words automatically, including replay. Offer unsupported terms through Spelling options.
+- Offer editable Roman spelling for names, with hyphenated captions. Other unsupported words require explicit fingerspelling. Omit a complete name or spelled word when one of its letters is unavailable. Continue with other playable words.
+- Keep speeds and pause on the same media clock as the face, hands, captions and progress. The studio starts at 1×. The review screen opens paused at 0.5× and offers 1/30-second steps.
 - Clear session stops capture/playback and clears the in-memory session.
 
 ## Controls and accessibility
@@ -230,3 +226,9 @@ this repository's working principles.
 Run `pnpm check` for code changes and `pnpm test` when behavior changes. Use
 `pnpm build` when route, asset, or bundling changes warrant production verification.
 Do not claim these checks passed unless their results were observed.
+
+Translations start automatically, including names, partial translations and replay. Transcript history displays the exact signing sequence during playback. Pause and Resume remain available, and history shows Paused when the user pauses playback.
+
+The current translation mode plays recognized English, Hindi and Hinglish words in input order. Unsupported words can be explicitly fingerspelled through Spelling options. The catalog's reviewed phrase studies remain in the local review screen. Studio playback checks each individual sign revision. The product identifies this as experimental vocabulary playback because it does not construct ISL sentence grammar.
+
+The six requested receptionist demo lines use dedicated interpretation tracks. Their input variants are explicit in the demo inventory. These tracks preserve the room numeral, symptom alternative, temporal question, doctor/pharmacy order and empty-stomach instruction. Each full interpretation and its component signs require current decisions before studio playback. All other input uses word playback.
