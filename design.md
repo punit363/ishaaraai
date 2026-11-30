@@ -13,7 +13,7 @@ interface is not specific to hospitals or another industry.
 The main journey is landing page → signing studio → speak or type → watch the
 avatar sign → follow the transcript and progress → replay or continue.
 
-Use **experimental ISL prototype** in the studio. Explain coverage at the point of use. A human reference check applies to the recorded variant and animation revision. Keep draft motion in the local review workspace. Show an explicit empty result when a phrase has no playable components.
+Use **experimental ISL prototype** in the studio. Explain coverage at the point of use. A human reference check applies to the recorded variant and animation revision. Keep unauthorised draft motion in the local review workspace. The owner-authorized conversation expansion uses a separate “enabled without review” decision; that status permits playback without claiming a human check. Show an explicit empty result when a phrase has no playable components.
 
 ## Visual direction
 
@@ -229,6 +229,30 @@ Do not claim these checks passed unless their results were observed.
 
 Translations start automatically, including names, partial translations and replay. Transcript history displays the exact signing sequence during playback. Pause and Resume remain available, and history shows Paused when the user pauses playback.
 
-The current translation mode plays recognized English, Hindi and Hinglish words in input order. Unsupported words can be explicitly fingerspelled through Spelling options. The catalog's reviewed phrase studies remain in the local review screen. Studio playback checks each individual sign revision. The product identifies this as experimental vocabulary playback because it does not construct ISL sentence grammar.
+The local fallback translation mode plays recognized English, Hindi and Hinglish words in input order. Unsupported words can be explicitly fingerspelled through Spelling options. The catalog's reviewed phrase studies remain in the local review screen. Studio playback checks each individual sign revision. The product identifies this as experimental vocabulary playback because it does not construct ISL sentence grammar.
 
 The six requested receptionist demo lines use dedicated interpretation tracks. Their input variants are explicit in the demo inventory. These tracks preserve the room numeral, symptom alternative, temporal question, doctor/pharmacy order and empty-stomach instruction. Each full interpretation and its component signs require current decisions before studio playback. All other input uses word playback.
+
+
+## Expanded ISL vocabulary (2026-12-01)
+
+The catalog now exposes 211 lexical gloss IDs plus 26 alphabet letters. The new conversation entries live in `src/lib/isl/conversation.ts`, with original motion studies in `conversation-motions.ts` and shared hand primitives in `hand-poses.ts`. Each entry retains its reference publisher, selected performance, unspecified regional origin, caption and multilingual aliases. The reference inventory is in [ISL vocabulary](docs/isl-vocabulary.md).
+
+The owner explicitly authorized enabling the new batch without waiting for approval. Its decisions use **enabled without review**, with revision checks and a note distinguishing authorization from reference checking. Existing decisions and motions retain their revisions. Missing, stale and needs-changes decisions continue to prevent playback. The HOW motion and its landing greeting interpretation are included in this authorization. Review tools remain available in local development.
+
+Word lookup chooses the longest registered expression and never joins across punctuation or a detected name. WH signs carry the existing question-expression cue. Positive digit strings use the numeral library, preserve leading zeroes and expose each digit in the signing sequence. Unsupported signed values, decimals, numeric formatting and strings over 15 digits stay in Spelling options. Captions and the existing media clock continue to own progress, pause, speed and replay.
+
+OpenAI sentence-to-gloss planning now builds on these IDs as described below. The local fallback retains input word order outside curated demos; its ambiguity and grammar are unresolved. For example, standalone kal remains unsupported, mein maps to the Hindi locative, and English auxiliary do before a pronoun/not is excluded from numeral lookup. These limited rules do not constitute sentence understanding. No change to the visual theme, viewport, queue or transcription setup accompanies this library expansion.
+
+
+## OpenAI sentence planning (2026-12-01)
+
+With the server-only OPENAI_API_KEY configured, `/api/voice-turn` sends transcript text and a compact playable vocabulary to the Responses API. The default model is gpt-5.4-mini, overridable with OPENAI_GLOSS_MODEL. The existing microphone and transcription settings stay independent. The composer announces AI sentence-to-gloss planning after capability detection; transcript rows display **AI gloss**. The visual theme and fixed viewport remain unchanged.
+
+The model emits source-grounded clauses, ordered gloss units and existing expression cues. It cannot supply animation parameters, timing, captions, arbitrary letters or unknown sign IDs. The compiler validates every clause and lexical dependency before producing local tracks. Missing/stale/needs-changes motions remain unavailable. Known negation expressions require NEG, explicit questions require a question cue and WH clauses require a WH sign. These checks catch some semantic failures; they cannot certify grammar or faithfulness.
+
+Names use a reserved plan unit, local Romanization and the existing editable hyphenated captions. Unknown terms use a separate unit and require an explicit fingerspelling option. Corrections recompile the saved plan and preserve its sign order and clause expressions. Replay preserves its row and reuses the saved track. The existing FIFO scheduler and single playback clock still own progress, skip, pause/resume and all speeds.
+
+Each new submission makes at most one planning request, with a 20-second provider deadline and 4096-token output cap. Abort cancels work and does not produce fallback playback. Missing configuration selects local lookup; provider errors or invalid plans select local lookup and label the result **Word by word · AI unavailable**. There is no approval dialog or partial-translation warning.
+
+The key stays on the server, with `.env` and `.env.local` ignored by Git. Transcript text goes to OpenAI when planning is configured. Requests use store:false and no conversation chaining; this disables stored Responses history, not all provider retention. The app keeps its queue/history in memory. See [OpenAI implementation notes](docs/openai-isl.md).

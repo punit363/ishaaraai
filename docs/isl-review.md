@@ -32,7 +32,7 @@ The project owner verified these three signs and their 12 phrase patterns togeth
 
 ## Reception demo interpretations
 
-The six requested lines have dedicated, exact interpretations in `src/lib/isl/demo.ts`. Other input continues through word-by-word playback. Case, punctuation, room number “three” and listed Hindi/Hinglish transcription variants are recognized. The pharmacy line accepts both milne/milane and baad/bad in that specific sentence. The fasting demo also accepts the owner-provided capture “kripya cal subah khali pet I hai”. That correction applies only to this complete demo input. Each complete demo requires its own decision and current decisions for every sign and letter. If a dependency is missing, the demo produces no sequence.
+The local fallback retains dedicated, exact interpretations of the six requested lines in `src/lib/isl/demo.ts`. Other fallback input uses word-by-word playback. Configured OpenAI planning proposes a new sequence from the playable lexical vocabulary. Case, punctuation, room number “three” and listed Hindi/Hinglish transcription variants are recognized. The pharmacy line accepts both milne/milane and baad/bad in that specific sentence. The fasting demo also accepts the owner-provided capture “kripya cal subah khali pet I hai”. That correction applies only to this complete demo input. Each complete demo requires its own decision and current decisions for every sign and letter. If a dependency is missing, the demo produces no sequence.
 
 Open the local review screen and select each full sentence from the animation menu. Its original Sara animation is playable at slow speed and can be stepped frame by frame.
 
@@ -70,13 +70,13 @@ The owner approved all 22 new signs and six complete demo interpretations togeth
 - [Stomach](https://www.youtube.com/watch?v=XhiIueAytF4)
 - [Come](https://www.youtube.com/watch?v=zobbHZq0U4w)
 
-## Landing greeting question awaiting review
+## Landing greeting question
 
 The two landing examples, “Hello, how are you?” and “नमस्ते, आप कैसे हैं?”, share a new interpretation. The initial implementation played only Namaste and You because HOW was absent. The candidate now has separate Namaste and You + How segments, with a question expression scoped to the question.
 
-Two decisions are pending, HOW and phrase/demo-how-are-you. The reference is the [ISLRTC How meaning explanation](https://www.youtube.com/watch?v=AXe4E38O_ck). It explains the concept, so compare the candidate's isolated articulation and the complete social greeting carefully. Check both palms, wrist turns, placement, movement, and question expression. Mark needs changes if the source does not establish this articulation or if the construction differs.
+HOW and phrase/demo-how-are-you are now enabled without review under the owner’s December 1 authorization. This records permission to play, not a claim that either was reference checked. The reference is the [ISLRTC How meaning explanation](https://www.youtube.com/watch?v=AXe4E38O_ck). It explains the concept, so compare the candidate's isolated articulation and the complete social greeting carefully. Check both palms, wrist turns, placement, movement, and question expression. Mark needs changes if the source does not establish this articulation or if the construction differs.
 
-The English/Hindi landing buttons become playable after both decisions and their component signs are eligible. The HOW motion uses new original keyframes. Earlier owner approvals apply to their recorded revisions.
+The English/Hindi landing buttons are playable with the current recorded decisions and eligible component signs. The HOW motion uses new original keyframes. Earlier owner approvals apply to their recorded revisions.
 
 ## Review checklist
 
@@ -89,6 +89,15 @@ The English/Hindi landing buttons become playable after both decisions and their
 
 ## Coverage and media
 
-`src/lib/isl/motions.ts` contains authored coordinates and joint rotations. `catalog.ts` associates each motion with its lookup reference and target variant. `translate.ts` compiles covered meanings and checks each dependency. Studio word playback checks each individual sign revision. A missing, stale or negative sign decision omits that word from playback. Phrase sequences remain available as reference studies in the review screen. Cloud services transcribe audio, and the local vocabulary maps recognized words in input order.
+`src/lib/isl/motions.ts` and `conversation-motions.ts` contain authored coordinates and joint rotations. `catalog.ts` associates each motion with its lookup reference and target variant. `translate.ts` compiles covered meanings and checks each dependency. Studio word playback checks each individual sign revision. A missing, stale or negative sign decision omits that word from playback. Phrase sequences remain available as reference studies in the review screen. Cloud services transcribe audio. When configured, OpenAI proposes a sentence plan using eligible lexical IDs; the local vocabulary maps recognized words in input order as fallback. See [OpenAI planning](openai-isl.md).
 
 Reference footage remains on the publisher’s site. Reuse permission for the footage is unresolved. Only original motion data and outbound links ship with the project. [ISLRTC copyright policy](https://islrtc.nic.in/copyright-policy/)
+
+
+## Conversation expansion (2026-12-01)
+
+The owner requested broad basic-conversation vocabulary and explicitly waived waiting for approval. The 168 new lexical entries and the existing HOW/greeting candidates carry **enabled without review** decisions. Earlier owner confirmations remain unchanged. This status is separate from **reference checked** and **user verified sign**; a current revision is still mandatory and **needs changes** still blocks playback.
+
+See the [categorized inventory, references and sample conversations](isl-vocabulary.md). The selected sources include ISLRTC, RKMVERI and one WinVinaya entry. Each entry identifies its chosen performance; regional origin remains unspecified. Original simplified motion studies approximate the references and need articulation/meaning checks if used beyond experimentation. Dictionary meaning explanations are explicitly identified in the variant field; an explanation alone does not establish the accuracy of the avatar animation. Linked clips are not redistributed and reuse permissions remain unresolved.
+
+Review remains available without becoming a prerequisite for this authorized batch. To improve an entry, select its gloss in the local review screen, compare both hands, finger shape, orientation, contact, movement, timing and nonmanuals using slow playback and frame stepping, then record your actual observation. Use **needs changes** for a questionable motion and **reference checked** only after a personal comparison. Recheck complete constructions separately. This is a reference comparison, not professional validation.
