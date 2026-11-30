@@ -19,11 +19,11 @@ import { LandingHero } from "./LandingHero";
 const FAQS = [
   {
     q: "Which sign language does Ishaara use?",
-    a: "The studio is presented as an Indian Sign Language (ISL) interface prototype. Its existing hand shapes and vocabulary still need adaptation and linguistic validation for ISL.",
+    a: "Ishaara is an experimental Indian Sign Language prototype. The studio plays recognized words in input order using user-verified ISL signs. The transcript shows the exact signing sequence.",
   },
   {
     q: "Can I speak in Hindi or Hinglish?",
-    a: "Yes. The studio offers English and Hindi browser speech settings, plus text and OS dictation. Cloud audio can detect spoken languages automatically when configured. The local mapper covers common Hindi and Hinglish words; unfamiliar Hindi words are Romanized for fingerspelling.",
+    a: "The studio offers English and Hindi browser speech, text and OS dictation. Cloud audio can detect spoken languages automatically when configured. Local translation matches English, Hindi and Hinglish words to the available ISL vocabulary. You can edit the Roman spelling of a name in the studio.",
   },
   {
     q: "Do I need to sign up or install anything?",
@@ -31,7 +31,7 @@ const FAQS = [
   },
   {
     q: "What happens to my voice and transcripts?",
-    a: "The studio’s queue and transcript history stay in memory until you clear the session or refresh. If cloud processing is configured, audio and transcript text are sent to the configured transcription and translation providers.",
+    a: "The studio’s queue and transcript history stay in memory until you clear the session or refresh. If cloud processing is configured, audio is sent to the configured transcription provider. The resulting words are matched locally to the ISL vocabulary.",
   },
   {
     q: "Can this replace a sign language interpreter?",
@@ -270,7 +270,8 @@ export function LandingPage() {
             </h2>
             <p>
               Names and unfamiliar words don’t have to disappear. When a sign
-              isn’t available, the avatar spells it out, letter by letter.
+              isn’t available, the studio shows the omission. You can choose to
+              spell a term using reviewed letters.
             </p>
             <button
               className="lp-text-link"

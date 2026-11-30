@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Play, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { AvatarStage } from "./AvatarStage";
-import { captionForGloss } from "@/lib/translation/gloss";
+import { signedCaptions } from "@/lib/isl/translate";
 import type { QueueItem } from "@/lib/translation/queue";
 import {
   TranslationResultSchema,
@@ -12,9 +12,9 @@ import {
 } from "@/lib/translation/schema";
 
 const EXAMPLES = [
-  { label: "English", phrase: "Hello, friend. Thank you!" },
-  { label: "हिन्दी", phrase: "नमस्ते मेरा नाम इशारा है" },
-  { label: "Hinglish", phrase: "Hello, aapka naam kya hai?" },
+  { label: "English", phrase: "Hello. I want water." },
+  { label: "हिन्दी", phrase: "मेरा नाम इशारा है" },
+  { label: "Hinglish", phrase: "Aapka naam kya hai?" },
 ];
 
 export function LandingDemo({
@@ -22,7 +22,7 @@ export function LandingDemo({
 }: {
   request: { phrase: string; key: number };
 }) {
-  const [draft, setDraft] = useState("Hello, friend. Thank you!");
+  const [draft, setDraft] = useState("Hello. I want water.");
   const [item, setItem] = useState<QueueItem>();
   const [result, setResult] = useState<TranslationResult>();
   const [loading, setLoading] = useState(false);
@@ -65,10 +65,7 @@ export function LandingDemo({
           result: data,
           status: "ready",
         });
-      else
-        setError(
-          "This phrase isn’t in the local vocabulary yet. Try one of the examples.",
-        );
+      else setError("No supported ISL sequence is available for this input.");
     } catch (cause) {
       if (!controller.signal.aborted)
         setError(
@@ -206,16 +203,9 @@ export function LandingDemo({
           </div>
           <p>
             {result
-              ? result.gloss
-                  .map((token) => captionForGloss(token.gloss))
-                  .join(" · ")
-              : "HELLO · FRIEND · THANK YOU"}
+              ? signedCaptions(result)
+              : "Experimental ISL · User-verified signs"}
           </p>
-          {result && result.unsupportedText.length > 0 && (
-            <p className="demo-error">
-              Not signed: {result.unsupportedText.join(" · ")}
-            </p>
-          )}
         </div>
       </div>
     </div>
