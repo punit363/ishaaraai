@@ -2,7 +2,8 @@ import type { TranslationInput, TranslationResult } from "./schema";
 
 export interface QueueItem {
   id: string;
-  status: "processing" | "ready" | "completed" | "skipped" | "failed";
+  status:
+    "processing" | "ready" | "completed" | "edited" | "skipped" | "failed";
   input: TranslationInput;
   transcript: string;
   result?: TranslationResult;
@@ -11,6 +12,8 @@ export interface QueueItem {
 
 type QueueEvent =
   | { type: "enqueue"; item: QueueItem }
+  | { type: "replayed"; id: string }
+  | { type: "revise"; id: string; result: TranslationResult }
   | { type: "resolve"; id: string; result: TranslationResult }
   | { type: "fail"; id: string; error: string }
   | { type: "finish" | "skip"; id: string }
@@ -28,6 +31,25 @@ export function queueReducer(
   items: QueueItem[],
   event: QueueEvent,
 ): QueueItem[] {
+  if (event.type === "replayed")
+    return items.map((item) =>
+      item.id === event.id && item.result
+        ? { ...item, status: "completed" }
+        : item,
+    );
+  if (event.type === "revise")
+    return items.map((item) =>
+      item.id === event.id && item.result
+        ? {
+            ...item,
+            result: event.result,
+            status:
+              item.status === "ready" && event.result.gloss.length
+                ? "ready"
+                : "edited",
+          }
+        : item,
+    );
   if (event.type === "clear") return [];
   if (event.type === "enqueue") return [...items, event.item];
   if (event.type === "finish" || event.type === "skip") {

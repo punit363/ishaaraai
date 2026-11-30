@@ -1,12 +1,13 @@
 import "~/styles/globals.css";
+import "~/styles/select.css";
 
 import { type Metadata } from "next";
 import { Geist } from "next/font/google";
 
 export const metadata: Metadata = {
-  title: "Ishaara AI — Voice to ASL",
+  title: "Ishaara AI — Voice to ISL",
   description:
-    "Turn speech and text into animated American Sign Language with Ishaara AI.",
+    "Explore speech and text in the Ishaara AI Indian Sign Language (ISL) studio prototype.",
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 
@@ -20,7 +21,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geist.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      {/* Extensions can add body attributes before React hydrates the page. */}
+      <body className="font-sans antialiased" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

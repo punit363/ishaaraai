@@ -152,9 +152,6 @@ h2 {
   justify-content: space-between;
   gap: 12px;
 }
-.avatar-panel > .panel-heading {
-  padding: 16px 20px;
-}
 .panel-heading p {
   color: var(--muted);
   font-size: 12px;
@@ -191,7 +188,8 @@ h2 {
 }
 .avatar-controls {
   display: flex;
-  align-items: start;
+  flex-wrap: wrap;
+  align-items: end;
   justify-content: space-between;
   padding: 16px 20px;
   gap: 16px;
@@ -355,7 +353,13 @@ select {
 }
 .transcript-content {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
   padding: 14px 12px;
+}
+.transcript-content > :not(.row-action) {
+  grid-column: 1;
 }
 .transcript-meta {
   display: flex;
@@ -375,15 +379,19 @@ select {
   white-space: pre-wrap;
 }
 .row-action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  white-space: nowrap;
   color: var(--muted);
   background: transparent;
   padding: 0;
   border: 0;
   font-size: 12px;
-  min-height: 32px;
-  margin-top: 5px;
+  min-height: 44px;
+  margin-top: 0;
 }
-.row-action:hover {
+.row-action:hover:enabled {
   color: var(--accent);
   text-decoration: underline;
 }
@@ -450,7 +458,6 @@ select {
     max-height: 280px;
     aspect-ratio: 1.5;
   }
-  .avatar-panel > .panel-heading,
   .avatar-controls,
   .sign-caption {
     padding-left: 16px;

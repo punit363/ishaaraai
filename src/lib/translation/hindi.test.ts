@@ -32,7 +32,7 @@ describe("Hindi transcripts to playable ASL", () => {
     expect(result.unsupportedText).toEqual([]);
   });
 
-  it("turns Hindi numbers and unfamiliar names into finite avatar poses", () => {
+  it("isolates legacy number and name output from the ISL renderer", () => {
     const result = translateLocally("ज़ोया श्रेया १२३");
     expect(result.gloss.map((token) => token.gloss)).toEqual([
       "FS:ZOYA",
@@ -47,6 +47,6 @@ describe("Hindi transcripts to playable ASL", () => {
       timeline.poseAt(token.start + token.duration / 2, out);
       expect(out.every(Number.isFinite)).toBe(true);
     }
-    expect(timeline.end).toBeGreaterThan(0);
+    expect(timeline.end).toBe(0);
   });
 });

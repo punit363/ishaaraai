@@ -1,10 +1,14 @@
-/** The painted avatars in the shader, by index: 0 Suki (deco portrait), 1 Sara (hanfu, light backdrop), 2 Sasha (crimson hijab). */
-export const AVATARS = ["Suki", "Sara", "Sasha"] as const;
+/** Stable renderer IDs: removing a choice must not change the remaining portraits. */
+export const AVATARS = [
+  { id: 0, name: "Sara" },
+  { id: 2, name: "Sasha" },
+] as const;
 
-/** Sara: the avatar every host showed before the choice existed. */
-export const DEFAULT_AVATAR = 1;
+export const DEFAULT_AVATAR = 0;
 
-/** A valid avatar index, or the default for anything else (unset, out of range, a stale stored value). */
+/** A supported renderer ID, or the default for unset, removed or invalid IDs. */
 export function avatarIndex(value: unknown): number {
-  return Number.isInteger(value) && (value as number) >= 0 && (value as number) < AVATARS.length ? (value as number) : DEFAULT_AVATAR;
+  return AVATARS.some((avatar) => avatar.id === value)
+    ? (value as number)
+    : DEFAULT_AVATAR;
 }

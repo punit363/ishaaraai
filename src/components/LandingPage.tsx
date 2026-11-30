@@ -1,31 +1,36 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AudioLines,
   Check,
-  ArrowUpRight,
   Code2,
   Hand,
   HandHeart,
   Mic,
   Play,
   Plus,
-  Sparkles,
   Type,
 } from "lucide-react";
 import { LandingDemo } from "./LandingDemo";
-import { HeroGreeting } from "./HeroGreeting";
+import { LandingHero } from "./LandingHero";
+import { eligibleForPlayback, targets } from "@/lib/isl/catalog";
+
+const greetingQuestionReady =
+  eligibleForPlayback("phrase/demo-how-are-you") &&
+  targets["phrase/demo-how-are-you"]!.track.every((token) =>
+    eligibleForPlayback(token.gloss.slice(4)),
+  );
 
 const FAQS = [
   {
     q: "Which sign language does Ishaara use?",
-    a: "The current signing studio uses an American Sign Language (ASL) vocabulary and fingerspelling. Indian Sign Language (ISL) support is planned for a future version.",
+    a: "Ishaara is an experimental Indian Sign Language prototype. The studio plays recognized words in input order using user-verified ISL signs. The transcript shows the exact signing sequence.",
   },
   {
     q: "Can I speak in Hindi or Hinglish?",
-    a: "Yes. The studio offers English and Hindi browser speech settings, plus text and OS dictation. Cloud audio can detect spoken languages automatically when configured. The local mapper covers common Hindi and Hinglish words; unfamiliar Hindi words are Romanized for fingerspelling.",
+    a: "The studio offers English and Hindi browser speech, text and OS dictation. Cloud audio can detect spoken languages automatically when configured. Local translation matches English, Hindi and Hinglish words to the available ISL vocabulary. You can edit the Roman spelling of a name in the studio.",
   },
   {
     q: "Do I need to sign up or install anything?",
@@ -33,7 +38,7 @@ const FAQS = [
   },
   {
     q: "What happens to my voice and transcripts?",
-    a: "The studio’s queue and transcript history stay in memory until you clear the session or refresh. If cloud processing is configured, audio and transcript text are sent to the configured transcription and translation providers.",
+    a: "The studio’s queue and transcript history stay in memory until you clear the session or refresh. If cloud processing is configured, audio is sent to the configured transcription provider. The resulting words are matched locally to the ISL vocabulary.",
   },
   {
     q: "Can this replace a sign language interpreter?",
@@ -41,14 +46,6 @@ const FAQS = [
   },
 ];
 
-const HERO_LETTERS: Record<number, string> = {
-  11: "A",
-
-  16: "S",
-  17: "H",
-  22: "R",
-  23: "A",
-};
 const WAVE_HEIGHTS = [
   13, 24, 38, 55, 74, 51, 34, 20, 32, 48, 65, 45, 28, 16, 9,
 ];
@@ -71,9 +68,6 @@ function Waveform({ animated = false }: { animated?: boolean }) {
 
 export function LandingPage() {
   const [demoRequest, setDemoRequest] = useState({ phrase: "", key: 0 });
-  const [language, setLanguage] = useState("English");
-  const [greeting, setGreeting] = useState("Namaste");
-  const updateGreeting = useCallback((value: string) => setGreeting(value), []);
   const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -117,135 +111,7 @@ export function LandingPage() {
         Skip to content
       </a>
       <main id="main-content">
-        <section className="lp-hero" aria-labelledby="hero-title">
-          <div className="hero-mosaic" aria-hidden="true">
-            {Array.from({ length: 24 }, (_, i) => (
-              <div
-                className={`hero-tile tile-${i} ${[4, 5, 19].includes(i) ? "tile-peach" : ""}`}
-                key={i}
-              >
-                {HERO_LETTERS[i] && (
-                  <span className="hero-letter">{HERO_LETTERS[i]}</span>
-                )}
-                {i === 3 && <Waveform />}
-                {i === 20 && (
-                  <Sparkles className="hero-spark" strokeWidth={1} />
-                )}
-              </div>
-            ))}
-          </div>
-          <Link
-            href="/"
-            className="hero-brand lp-wordmark"
-            aria-label="Ishaara AI home"
-          >
-            <AudioLines size={25} aria-hidden="true" /> ishaara<span>ai</span>
-          </Link>
-          <nav className="hero-nav" aria-label="Main navigation">
-            <Link href="/studio">
-              Open studio <ArrowUpRight size={18} />
-            </Link>
-            <a href="#how-it-works">How it works</a>
-            <a href="#questions">Good questions</a>
-          </nav>
-          <div className="hero-copy">
-            <h1 id="hero-title">
-              <span>A voice</span>
-              <span>you can</span>
-              <span>see.</span>
-            </h1>
-            <p>
-              Turn speech into an
-              <br />
-              expressive signing avatar.
-            </p>
-            <Link href="/studio" className="lp-button lp-button-dark">
-              Find your first sign <Hand size={18} aria-hidden="true" />
-            </Link>
-            <a className="hero-watch" href="#try-it">
-              <Play size={13} fill="currentColor" aria-hidden="true" /> Or give
-              it a little try
-            </a>
-          </div>
-          <div className="hero-character">
-            <HeroGreeting onGreeting={updateGreeting} />
-          </div>
-          <button
-            className="hero-friend"
-            type="button"
-            onClick={() => tryPhrase("Hello friend")}
-            aria-label="Try the phrase hello friend"
-          >
-            <HandHeart strokeWidth={1.3} aria-hidden="true" />
-            <span>FRIEND</span>
-            <span className="tile-play">
-              <Play size={12} fill="currentColor" />
-            </span>
-          </button>
-          <button
-            className="hero-language"
-            type="button"
-            aria-label={`Language: ${language}. Switch to ${language === "English" ? "Hindi" : language === "Hindi" ? "Hinglish" : "English"}`}
-            onClick={() =>
-              setLanguage(
-                language === "English"
-                  ? "Hindi"
-                  : language === "Hindi"
-                    ? "Hinglish"
-                    : "English",
-              )
-            }
-          >
-            <ArrowUpRight
-              className="language-arrow"
-              size={22}
-              aria-hidden="true"
-            />
-            <span className="language-flip" key={language}>
-              <span className="language-eyebrow">Your language</span>
-              <strong>{language === "Hindi" ? "हिन्दी" : language}</strong>
-              <span className="language-description">
-                {language === "Hindi"
-                  ? "एक नया नज़रिया।"
-                  : language === "Hinglish"
-                    ? "Apni baat, apne andaaz mein."
-                    : "A new way to be understood."}
-              </span>
-            </span>
-          </button>
-          <button
-            className="floating-sign sign-hello"
-            type="button"
-            onClick={() =>
-              tryPhrase(
-                greeting === "Namaste"
-                  ? "नमस्ते"
-                  : greeting === "Wassup"
-                    ? "What is up"
-                    : "Hello",
-              )
-            }
-            aria-label={`Try the greeting ${greeting}`}
-          >
-            <Hand strokeWidth={1.25} aria-hidden="true" />
-            <span>{greeting.toUpperCase()}</span>
-            <span className="floating-play">
-              <Play size={13} fill="currentColor" />
-            </span>
-          </button>
-          <button
-            className="floating-sign sign-i"
-            type="button"
-            onClick={() => tryPhrase("I love you")}
-            aria-label="Try signing I love you"
-          >
-            <span>I</span>
-          </button>
-          <div className="hero-bottom-note">
-            <span>Made for a little more connection.</span>
-            <span>Sound on. Eyes open.</span>
-          </div>
-        </section>
+        <LandingHero onTryPhrase={tryPhrase} />
 
         <section className="lp-intro lp-reveal" id="the-idea">
           <span className="lp-kicker">Different ways. Same feeling.</span>
@@ -352,13 +218,28 @@ export function LandingPage() {
           <div className="language-stack">
             <button
               type="button"
+              disabled={!greetingQuestionReady}
+              title={
+                greetingQuestionReady
+                  ? undefined
+                  : "Awaiting reference check for How are you"
+              }
               onClick={() => tryPhrase("Hello, how are you?")}
             >
               <span className="language-label">English</span>
               <span className="language-phrase">Hello, how are you?</span>
               <Play size={18} aria-label="Play English example" />
             </button>
-            <button type="button" onClick={() => tryPhrase("नमस्ते आप कैसे हैं")}>
+            <button
+              type="button"
+              disabled={!greetingQuestionReady}
+              title={
+                greetingQuestionReady
+                  ? undefined
+                  : "Awaiting reference check for How are you"
+              }
+              onClick={() => tryPhrase("नमस्ते आप कैसे हैं")}
+            >
               <span className="language-label">हिन्दी</span>
               <span className="language-phrase" lang="hi">
                 नमस्ते, आप कैसे हैं?
@@ -411,7 +292,8 @@ export function LandingPage() {
             </h2>
             <p>
               Names and unfamiliar words don’t have to disappear. When a sign
-              isn’t available, the avatar spells it out, letter by letter.
+              isn’t available, the studio shows the omission. You can choose to
+              spell a term using reviewed letters.
             </p>
             <button
               className="lp-text-link"
@@ -491,7 +373,7 @@ export function LandingPage() {
         </div>
         <div className="footer-bottom">
           <span>Words move. People connect.</span>
-          <span>ASL today. More possibilities ahead.</span>
+          <span>ISL interface. More possibilities ahead.</span>
           <a href="#main-content">Back to the first hello</a>
         </div>
       </footer>

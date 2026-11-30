@@ -10,6 +10,10 @@ import {
   Square,
   Trash2,
 } from "lucide-react";
+import { ThemedSelect } from "./ThemedSelect";
+import { SpellingEditor } from "./SpellingEditor";
+import { eligibleForPlayback, targets } from "@/lib/isl/catalog";
+import { signedCaptions } from "@/lib/isl/translate";
 import { AvatarStage } from "./AvatarStage";
 import {
   currentItem,
@@ -22,24 +26,35 @@ import {
 } from "@/lib/translation/schema";
 import { useVoiceInput } from "@/lib/voice/useVoiceInput";
 
+const hasPlayableSign = Object.keys(targets).some(
+  (id) =>
+    !id.startsWith("phrase/") &&
+    !id.startsWith("LETTER-") &&
+    eligibleForPlayback(id),
+);
+
 const SOURCE_LABELS = {
   groq: "Cloud",
   gemini: "Cloud",
-  "local-fallback": "Local rules",
+  "local-fallback": "Word by word",
 };
 
 export function SigningWorkspace() {
   const [items, dispatch] = useReducer(queueReducer, []);
+  const [replayId, setReplayId] = useState<string | null>(null);
   const [progress, setProgress] = useState<{
     id: string;
     value: number;
+    paused: boolean;
   } | null>(null);
   const [cloudAvailable, setCloudAvailable] = useState<boolean | null>(null);
   const [cloudAudio, setCloudAudio] = useState(false);
   const [language, setLanguage] = useState("en-IN");
   const nextId = useRef(0);
   const requests = useRef(new Map<string, AbortController>());
-  const active = currentItem(items);
+  const active = replayId
+    ? items.find((item) => item.id === replayId)
+    : currentItem(items);
   const pending = items.filter(
     (item) => item.status === "processing" || item.status === "ready",
   ).length;
@@ -132,11 +147,17 @@ export function SigningWorkspace() {
     language,
   });
   const finish = useCallback(
-    (id: string) => dispatch({ type: "finish", id }),
-    [],
+    (id: string) => {
+      if (id === replayId) {
+        dispatch({ type: "replayed", id });
+        setReplayId(null);
+      } else dispatch({ type: "finish", id });
+    },
+    [replayId],
   );
   const updateProgress = useCallback(
-    (id: string, value: number) => setProgress({ id, value }),
+    (id: string, value: number, paused: boolean) =>
+      setProgress({ id, value, paused }),
     [],
   );
 
@@ -145,41 +166,41 @@ export function SigningWorkspace() {
     requests.current.forEach((request) => request.abort());
     requests.current.clear();
     dispatch({ type: "clear" });
+    setReplayId(null);
     setProgress(null);
   };
 
   const replay = (item: QueueItem) => {
-    if (!item.result) return;
-    dispatch({
-      type: "enqueue",
-      item: { ...item, id: String(++nextId.current), status: "ready" },
-    });
+    if (!item.result?.gloss.length || active || pending) return;
+    setProgress({ id: item.id, value: 0, paused: false });
+    setReplayId(item.id);
   };
 
   return (
     <div className="studio-shell" data-ui="app">
       <header className="studio-header">
-        <Link className="wordmark" href="/" aria-label="Ishaara AI home">
-          <AudioLines size={22} aria-hidden="true" /> Ishaara AI
+        <Link className="wordmark" href="/" aria-label="Ishaara AI Studio home">
+          <AudioLines size={22} aria-hidden="true" />
+          <span className="wordmark-brand">
+            Ishaara<sup>ai</sup> Studio
+          </span>
         </Link>
-        <span className="header-context">Voice to ASL</span>
+        <span className="header-context">Experimental ISL</span>
         <button className="quiet-button clear-button" onClick={clear}>
           <Trash2 size={15} aria-hidden="true" /> Clear session
         </button>
       </header>
 
       <main className="studio-sheet">
-        <div className="studio-title">
-          <h1>Signing studio</h1>
-          <p>Your words, in motion.</p>
-        </div>
+        <h1 className="sr-only">Ishaara AI Studio</h1>
         <div className="studio-grid">
           <AvatarStage
             item={active}
             onProgress={updateProgress}
             onFinished={finish}
             onSkip={() => {
-              if (active) dispatch({ type: "skip", id: active.id });
+              if (replayId) setReplayId(null);
+              else if (active) dispatch({ type: "skip", id: active.id });
             }}
           />
 
@@ -188,36 +209,45 @@ export function SigningWorkspace() {
               <div className="panel-heading">
                 <div>
                   <h2 id="composer-title">Speak or type</h2>
-                  <p>English, हिन्दी, Hinglish & more · ASL output</p>
+                  <p>
+                    Experimental ISL · Signs recognized words in input order.
+                  </p>
                 </div>
               </div>
               <div className="capture-settings">
                 <label>
                   <span className="field-label">Speech recognition</span>
-                  <select
+                  <ThemedSelect
+                    label="Speech recognition"
                     value={cloudAudio ? "cloud" : "browser"}
                     disabled={voice.isListening || cloudAvailable === null}
-                    onChange={(event) =>
-                      setCloudAudio(event.target.value === "cloud")
-                    }
-                  >
-                    {cloudAvailable && (
-                      <option value="cloud">Automatic language · cloud</option>
-                    )}
-                    <option value="browser">Browser speech</option>
-                  </select>
+                    onChange={(value) => setCloudAudio(value === "cloud")}
+                    options={[
+                      ...(cloudAvailable
+                        ? [
+                            {
+                              value: "cloud",
+                              label: "Automatic language · cloud",
+                            },
+                          ]
+                        : []),
+                      { value: "browser", label: "Browser speech" },
+                    ]}
+                  />
                 </label>
                 {!cloudAudio && (
                   <label>
                     <span className="field-label">Spoken language</span>
-                    <select
+                    <ThemedSelect
+                      label="Spoken language"
                       value={language}
                       disabled={voice.isListening}
-                      onChange={(event) => setLanguage(event.target.value)}
-                    >
-                      <option value="en-IN">English / Hinglish</option>
-                      <option value="hi-IN">Hindi / Hinglish</option>
-                    </select>
+                      onChange={setLanguage}
+                      options={[
+                        { value: "en-IN", label: "English / Hinglish" },
+                        { value: "hi-IN", label: "Hindi / Hinglish" },
+                      ]}
+                    />
                   </label>
                 )}
               </div>
@@ -254,7 +284,14 @@ export function SigningWorkspace() {
                     id="transcript"
                     ref={voice.inputRef}
                     value={voice.draftText}
-                    onChange={(event) => voice.setDraftText(event.target.value)}
+                    onChange={(event) =>
+                      voice.onTextInput(
+                        event.currentTarget.value,
+                        event.nativeEvent as InputEvent,
+                      )
+                    }
+                    onKeyDown={voice.cancelAutoSubmit}
+                    onCompositionStart={voice.cancelAutoSubmit}
                     maxLength={6000}
                     autoComplete="off"
                     placeholder="Type, speak, or dictate with Wispr Flow…"
@@ -269,6 +306,9 @@ export function SigningWorkspace() {
                   </button>
                 </div>
               </form>
+              <p className="input-hint">
+                Dictated or pasted text starts signing automatically.
+              </p>
               {voice.error && (
                 <p className="inline-error" role="alert">
                   {voice.error}
@@ -297,18 +337,25 @@ export function SigningWorkspace() {
                 <div className="history-empty">
                   <p>Your conversation starts here.</p>
                   <span>
-                    Each transcript plays in order. Keep speaking while the
-                    avatar signs.
+                    {hasPlayableSign
+                      ? "Each transcript plays in order. Keep speaking while the avatar signs."
+                      : "The ISL signs are awaiting a reference check. You can still transcribe speech and inspect spellings."}
                   </span>
                 </div>
               ) : (
-                <ol className="transcript-list">
-                  {items.map((item) => {
+                <ol
+                  className="transcript-list"
+                  tabIndex={0}
+                  aria-label="Transcript history"
+                >
+                  {[...items].reverse().map((item) => {
                     const isActive = active?.id === item.id;
                     const fill =
                       isActive && progress?.id === item.id ? progress.value : 0;
                     const status = isActive
-                      ? "Signing"
+                      ? progress?.id === item.id && progress.paused
+                        ? "Paused"
+                        : "Signing"
                       : item.status === "processing"
                         ? "Processing"
                         : item.status === "ready"
@@ -317,9 +364,11 @@ export function SigningWorkspace() {
                             ? item.result?.gloss.length
                               ? "Signed"
                               : "Not signed"
-                            : item.status === "failed"
-                              ? "Failed"
-                              : "Skipped";
+                            : item.status === "edited"
+                              ? "Spelling updated"
+                              : item.status === "failed"
+                                ? "Failed"
+                                : "Skipped";
                     return (
                       <li
                         key={item.id}
@@ -349,13 +398,26 @@ export function SigningWorkspace() {
                                 ? "Audio recording"
                                 : "Transcribing audio…")}
                           </p>
-                          {item.result &&
-                            item.result.unsupportedText.length > 0 && (
+                          {item.result && (
+                            <>
                               <p className="unsigned-text">
-                                Not signed ·{" "}
-                                {item.result.unsupportedText.join(" · ")}
+                                {item.result.gloss.length
+                                  ? "Signing sequence · " +
+                                    signedCaptions(item.result)
+                                  : "No supported sequence available."}
                               </p>
-                            )}
+                              <SpellingEditor
+                                result={item.result}
+                                onApply={(result) =>
+                                  dispatch({
+                                    type: "revise",
+                                    id: item.id,
+                                    result,
+                                  })
+                                }
+                              />
+                            </>
+                          )}
                           {item.error && (
                             <p className="inline-error" role="alert">
                               {item.error}
@@ -371,15 +433,22 @@ export function SigningWorkspace() {
                               <RotateCcw size={14} aria-hidden="true" /> Retry
                             </button>
                           )}
-                          {(item.status === "completed" ||
+                          {(item.status === "edited" ||
+                            item.status === "completed" ||
                             item.status === "skipped") &&
                             Boolean(item.result?.gloss.length) && (
                               <button
                                 className="row-action"
                                 onClick={() => replay(item)}
+                                disabled={Boolean(active) || pending > 0}
+                                title={
+                                  active || pending
+                                    ? "Available when playback finishes"
+                                    : undefined
+                                }
                               >
                                 <RotateCcw size={14} aria-hidden="true" />{" "}
-                                Replay
+                                {item.status === "edited" ? "Play" : "Replay"}
                               </button>
                             )}
                           {isActive && (

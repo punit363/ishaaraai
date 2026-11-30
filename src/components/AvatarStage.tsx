@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ThemedSelect } from "./ThemedSelect";
 import { SkipForward } from "lucide-react";
 import {
   AVATARS,
@@ -8,12 +9,16 @@ import {
   DEFAULT_AVATAR,
   type AvatarPlayer,
 } from "@/lib/avatar/player";
-import { playbackAt } from "@/lib/translation/playback";
+import {
+  playbackAt,
+  advanceClock,
+  playbackSpeeds,
+} from "@/lib/translation/playback";
 import type { QueueItem } from "@/lib/translation/queue";
 
 interface AvatarStageProps {
   item?: QueueItem;
-  onProgress: (id: string, progress: number) => void;
+  onProgress: (id: string, progress: number, paused: boolean) => void;
   onFinished: (id: string) => void;
   onSkip: () => void;
 }
@@ -29,6 +34,10 @@ export function AvatarStage({
   const [caption, setCaption] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<AvatarPlayer | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [speed, setSpeed] = useState("1");
+  const controls = useRef({ paused: false, speed: 1 });
+  controls.current = { paused, speed: Number(speed) };
   const elapsedRef = useRef(0);
   const itemRef = useRef(item);
   itemRef.current = item;
@@ -53,6 +62,8 @@ export function AvatarStage({
   useEffect(() => {
     const track = item?.result?.gloss ?? [];
     elapsedRef.current = 0;
+    controls.current.paused = false;
+    setPaused(false);
     setCaption("");
     playerRef.current?.load(track);
     playerRef.current?.tick(0);
@@ -62,17 +73,24 @@ export function AvatarStage({
     }
     playerRef.current?.play();
     const id = item.id;
-    const started = performance.now();
+    let previous = performance.now();
     let raf = 0;
     let lastReport = -Infinity;
     const frame = (now: number) => {
-      const elapsed = (now - started) / 1000;
+      const delta = (now - previous) / 1000;
+      previous = now;
+      const elapsed = advanceClock(
+        elapsedRef.current,
+        delta,
+        controls.current.paused,
+        controls.current.speed,
+      );
       elapsedRef.current = elapsed;
       playerRef.current?.tick(elapsed);
       const state = playbackAt(track, elapsed);
       if (now - lastReport >= 80 || state.finished) {
         setCaption(state.caption);
-        onProgress(id, state.progress);
+        onProgress(id, state.progress, controls.current.paused);
         lastReport = now;
       }
       if (state.finished) {
@@ -85,39 +103,48 @@ export function AvatarStage({
   }, [item?.id, item?.result, onProgress, onFinished]);
 
   return (
-    <section className="avatar-panel" aria-label="ASL signing avatar">
-      <div className="panel-heading">
-        <div>
-          <h2>Signing stage</h2>
-          <p>{item ? "Signing your transcript" : "Ready when you are"}</p>
-        </div>
-        <button className="quiet-button" onClick={onSkip} disabled={!item}>
-          <SkipForward size={16} aria-hidden="true" /> Skip
-        </button>
-      </div>
+    <section className="avatar-panel" aria-label="ISL signing avatar">
       <div
         className="avatar-canvas"
         ref={containerRef}
         role="img"
-        aria-label="Animated ASL signing avatar"
+        aria-label="Animated ISL signing avatar"
       />
       <div className="sign-caption" aria-live="off">
-        <span className="field-label">Current sign</span>
-        <p>{caption || (item ? "…" : "—")}</p>
+        <div className="current-caption">
+          <span className="field-label">Current sign</span>
+          <p>{caption || (item ? (paused ? "Paused" : "…") : "—")}</p>
+        </div>
+        <div className="stage-transport">
+          <button
+            type="button"
+            className="quiet-button"
+            disabled={!item}
+            onClick={() => setPaused(!paused)}
+          >
+            {paused ? "Resume" : "Pause"}
+          </button>
+          <button
+            className="quiet-button skip-button"
+            onClick={onSkip}
+            disabled={!item}
+          >
+            <SkipForward size={16} aria-hidden="true" /> Skip
+          </button>
+        </div>
       </div>
       <div className="avatar-controls">
         <label>
           <span className="field-label">Avatar</span>
-          <select
-            value={avatar}
-            onChange={(event) => setAvatar(Number(event.target.value))}
-          >
-            {AVATARS.map((name, index) => (
-              <option key={name} value={index}>
-                {name}
-              </option>
-            ))}
-          </select>
+          <ThemedSelect
+            label="Avatar"
+            value={String(avatar)}
+            options={AVATARS.map(({ id, name }) => ({
+              value: String(id),
+              label: name,
+            }))}
+            onChange={(value) => setAvatar(Number(value))}
+          />
         </label>
         <fieldset className="renderer-switch">
           <legend className="field-label">Display</legend>
@@ -138,6 +165,15 @@ export function AvatarStage({
             </button>
           </div>
         </fieldset>
+        <label>
+          <span className="field-label">Speed</span>
+          <ThemedSelect
+            label="Playback speed"
+            value={speed}
+            onChange={setSpeed}
+            options={playbackSpeeds}
+          />
+        </label>
       </div>
     </section>
   );

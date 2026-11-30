@@ -1,8 +1,6 @@
 # Ishaara AI
 
-A voice and text to American Sign Language (ASL) signing studio. Speak, type, or
-use OS dictation such as Wispr Flow. Transcripts play sequentially through a
-procedural avatar with live sign captions and progress across the active row.
+Ishaara is an experimental Indian Sign Language studio for spoken or typed English, Hindi and Hinglish. The project owner confirmed the current signs and letters for playback. The decision file distinguishes sign verification from whole-phrase review. New installations with an empty decision file have zero playable signs. Draft motion is available immediately in the local review screen.
 
 ## Local setup
 
@@ -24,39 +22,28 @@ With either key configured, microphone input defaults to cloud audio with automa
 language detection. English, Hindi, and Hinglish are the initial target input
 languages; other languages depend on the provider. You can select browser speech
 instead, with an English/Hindi language selector. Without keys, use browser speech,
-text, or OS dictation and the built-in rule-based gloss mapper. Browser speech
+text, or OS dictation and the local ISL vocabulary mapper. Browser speech
 availability and network requirements depend on the browser.
 
 ## Playback
 
-- Translations play in submission order, including when cloud results arrive out of order.
-- Skip stops the current transcript and advances. An empty queue stops playback.
-- Replay appends a completed or skipped transcript; Retry appends a failed request.
-- Unknown Latin words fingerspell; captions show `R-A-M-E-S-H`.
-- Original transcripts remain visible. During testing, unsupported text is marked
-  `Not signed` rather than silently discarded.
-- Clear session stops recording/playback and clears requests, queue, and history.
-- Avatar selection and 2D/3D controls preserve the current playback position.
-- History and recordings stay in memory and disappear on refresh or Clear session.
+Wispr Flow can dictate into the focused Transcript field. Pasted or bulk-inserted text automatically enters the queue after 500 ms without further input. Normal typing uses Enter or the send button. Keyboard editing, IME composition, deletion, Clear, starting microphone capture and leaving the page cancel pending automatic submission. The browser provides generic insertion events, so this also applies to ordinary pasted text.
 
-## How it works
+The studio keeps FIFO submission order and newest-first history. Replay uses the existing row. Pause, Resume, Skip and six speeds from 0.5× to 2× share the avatar clock with captions and progress. The default is 1×. History and audio remain in memory until cleared or refreshed.
 
-`useVoiceInput` uses browser SpeechRecognition or records audio with MediaRecorder.
-`/api/voice-turn` tries Groq (Whisper transcription and Llama ASL gloss translation),
-then Gemini, then local phrase rules when a transcript is available. Cloud requests
-send audio or transcript text to the configured providers.
+The current prototype signs recognized words in input order. English, Hindi and Hinglish aliases share the same ISL vocabulary. It plays supported words and displays the exact signing sequence. Unsupported terms remain available in Spelling options. For example, “Who are you?” plays You. This mode demonstrates individual signs and does not construct ISL sentence grammar.
 
-`src/lib/translation` contains the generic schemas, gloss mapping, FIFO queue,
-and playback captions. `src/lib/avatar` resolves sign labels and fingerspelling
-into hand poses, interpolates a timeline, and renders via WebGL2 or Canvas 2D.
+Names in explicit introductions retain automatic fingerspelling and editable Romanization. Open **Spelling options** to correct a name or explicitly opt into spelling any unsupported word. Each sign and letter requires a current playback decision. Phrase-level decisions apply to the reference catalog, while word playback checks individual signs. Names and partial translations start automatically, including replay.
 
-The local mapper handles a bounded vocabulary of everyday Hindi in Devanagari,
-existing Romanized Hinglish phrases, and English signs. Unknown Hindi words and
-names use approximate Romanized fingerspelling; this represents their spelling,
-not an English translation. Hindi numerals are converted to numeric signs.
-The local mapper does not provide full sentence translation or ASL grammar. The avatar uses a finite,
-procedural vocabulary and simplified poses; linguistic accuracy requires validation.
-Output targets ASL now; ISL is future work.
+The six receptionist demo lines have dedicated interpretations with scoped question expressions and recorded owner approval. Other input uses word lookup. Their inventory, exact input variants and reference checklist are in [ISL review](docs/isl-review.md#reception-demo-interpretations). The owner approved the 22 new signs and six interpretations on 2026-11-30. The studio enables those recorded revisions.
+
+## Implementation and reference review
+
+The voice API retains Groq Whisper and Gemini audio transcription with automatic language detection and provider failover. Word lookup runs locally after transcription and for typed input. Browser speech, OS dictation and typed input require no provider key.
+
+The ISL catalog contains original procedural hand motion, nonmanual cues, phrase patterns and source metadata. The normal renderer accepts only review-eligible ISL motions. Existing ASL study code is outside the studio translation path. The local reviewer can sample draft poses directly at 30 frame steps per second.
+
+With the dev server running, open [ISL reference review](http://127.0.0.1:3000/dev/isl-review). Decisions are written to `src/lib/isl/decisions.json` for version control and can also be exported as JSON. Deployment reads the decision file present at build time. See the [milestone inventory and review checklist](docs/isl-review.md).
 
 ## Checks
 
