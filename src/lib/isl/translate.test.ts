@@ -154,11 +154,12 @@ describe("word by word ISL playback", () => {
     expect(signs(text)).toEqual(expected.map((id) => "ISL:" + id));
   });
 
-  it("signs You and identifies omitted words in an unsupported question", () => {
+  it("signs Who and You with a question cue while identifying the unmapped copula", () => {
     const result = translateISL("Who are you?", {}, all);
-    expect(result.gloss.map((t) => t.gloss)).toEqual(["ISL:YOU"]);
-    expect(result.unsupportedText).toEqual(["Who", "are"]);
-    expect(result.spellings?.map((s) => s.original)).toEqual(["Who", "are"]);
+    expect(result.gloss.map((t) => t.gloss)).toEqual(["ISL:WHO", "ISL:YOU"]);
+    expect(result.gloss[0]?.cue).toBe("wh");
+    expect(result.unsupportedText).toEqual(["are"]);
+    expect(result.spellings?.map((s) => s.original)).toEqual(["are"]);
     expect(result.transcript).toBe("Who are you?");
   });
 
@@ -170,7 +171,11 @@ describe("word by word ISL playback", () => {
     expect(signs("thank, you")).toEqual(["ISL:YOU"]);
     expect(translateISL("こんにちは 123", {}, all).unsupportedText).toEqual([
       "こんにちは",
-      "123",
+    ]);
+    expect(signs("こんにちは 123")).toEqual([
+      "ISL:ONE",
+      "ISL:TWO",
+      "ISL:THREE",
     ]);
   });
 

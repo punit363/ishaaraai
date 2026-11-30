@@ -8,6 +8,7 @@ import {
   type Decisions,
 } from "./catalog";
 import { demoVocabulary, findReceptionDemo } from "./demo";
+import { conversationSigns } from "./conversation";
 import { romanize } from "../translation/hindi";
 import type { TranslationResult } from "../translation/schema";
 
@@ -16,6 +17,9 @@ const normalize = (text: string) =>
 
 // Reuse the dictionary aliases for standalone nouns, greetings and responses.
 const vocabulary = new Map<string, string>();
+for (const [id, sign] of Object.entries(conversationSigns)) {
+  for (const alias of sign.aliases) vocabulary.set(normalize(alias), id);
+}
 for (const phrase of phrases.filter(
   (p) => p.signs.length === 1 && !p.signs.includes("$SPELL"),
 )) {
@@ -31,7 +35,6 @@ for (const [sign, words] of Object.entries({
     "me",
     "my",
     "main",
-    "mein",
     "mujhe",
     "mera",
     "meri",
@@ -81,10 +84,28 @@ interface Word {
   text: string;
   sign?: string;
   name?: boolean;
+  digits?: string[];
 }
+const maxAliasWords = Math.max(
+  ...Array.from(vocabulary.keys(), (alias) => alias.split(" ").length),
+);
+const digitSigns = [
+  "ZERO",
+  "ONE",
+  "TWO",
+  "THREE",
+  "FOUR",
+  "FIVE",
+  "SIX",
+  "SEVEN",
+  "EIGHT",
+  "NINE",
+];
 function wordsIn(transcript: string): Word[] {
   const words: Word[] = [];
-  for (const sentence of transcript.match(/[^.!?।;\n]+/gu) ?? []) {
+  for (const sentence of transcript.split(
+    /(?<!\p{N})\.|\.(?!\p{N})|[!?।;\n]/gu,
+  )) {
     // Preserve the explicit introduction forms so names retain editable spelling.
     const name =
       /\bmy name is ([\p{L}\p{M}]+(?:[ -][\p{L}\p{M}]+){0,3})\s*$/iu.exec(
@@ -98,7 +119,9 @@ function wordsIn(transcript: string): Word[] {
       !/\b(?:not|never|and|but|if|nahi|nahin|mat)\b|नहीं|नही|मत|और/iu.test(name);
     const nameStart = validName ? sentence.lastIndexOf(name) : -1;
     const tokens = [
-      ...sentence.matchAll(/[\p{L}\p{M}\p{N}]+(?:['’‘-][\p{L}\p{M}\p{N}]+)*/gu),
+      ...sentence.matchAll(
+        /[+-]?[\p{N}]+(?:[.,:/-][\p{N}]+)+|[+-][\p{N}]+|[\p{L}\p{M}\p{N}]+(?:['’‘-][\p{L}\p{M}\p{N}]+)*/gu,
+      ),
     ];
     for (let i = 0; i < tokens.length; i++) {
       const token = tokens[i]!;
@@ -108,27 +131,49 @@ function wordsIn(transcript: string): Word[] {
           i++;
         continue;
       }
-      const next = tokens[i + 1];
-      const pair =
-        next && sentence.slice(token.index, next.index + next[0].length);
-      const pairSign =
-        pair && vocabulary.get(normalize(pair).replace(/\s+/g, " "));
-      if (pairSign) {
-        words.push({ text: pair, sign: pairSign });
-        i++;
-      } else {
-        words.push({
-          text: token[0],
-          sign: vocabulary.get(normalize(token[0])),
-        });
+      // English auxiliary “do” is not the Hindi numeral दो.
+      if (
+        normalize(token[0]) === "do" &&
+        /^(?:i|you|we|they|not)$/i.test(tokens[i + 1]?.[0] ?? "")
+      ) {
+        words.push({ text: token[0] });
+        continue;
       }
+      // Longest known expression first, without joining across punctuation or names.
+      let matched = false;
+      for (
+        let size = Math.min(maxAliasWords, tokens.length - i);
+        size > 0;
+        size--
+      ) {
+        const last = tokens[i + size - 1]!;
+        if (nameStart > token.index && last.index >= nameStart) continue;
+        const text = sentence.slice(token.index, last.index + last[0].length);
+        const sign = vocabulary.get(normalize(text).replace(/\s+/g, " "));
+        if (!sign) continue;
+        words.push({ text, sign });
+        i += size - 1;
+        matched = true;
+        break;
+      }
+      if (matched) continue;
+      // Longer numbers are explicitly rendered digit by digit, preserving zeroes.
+      const numeric = token[0].replace(/[०-९]/g, (d) =>
+        String(d.charCodeAt(0) - 0x0966),
+      );
+      words.push({
+        text: token[0],
+        digits: /^[0-9]{1,15}$/.test(numeric)
+          ? Array.from(numeric, (digit) => digitSigns[Number(digit)]!)
+          : undefined,
+      });
     }
   }
   return words;
 }
 
 export type SpellingEdits = Record<number, string>;
-function suggested(text: string) {
+export function suggestedSpelling(text: string) {
   const parts = text
     .split(/[ -]+/)
     .map((word) => (/^[a-z]+$/i.test(word) ? word : romanize(word)));
@@ -162,9 +207,9 @@ export function translateISL(
     return result;
   }
   let cursor = 0;
-  wordsIn(transcript).forEach(({ text, sign, name }, index) => {
-    const latin = edits[index] ?? suggested(text);
-    const spelling = !sign || name;
+  wordsIn(transcript).forEach(({ text, sign, name, digits }, index) => {
+    const latin = edits[index] ?? suggestedSpelling(text);
+    const spelling = (!sign && !digits) || name;
     if (spelling) {
       result.spellings!.push({
         index,
@@ -173,7 +218,7 @@ export function translateISL(
         kind: name ? "name" : "term",
       });
     }
-    const ids = spelling ? withLetters(["$SPELL"], latin) : [sign];
+    const ids = spelling ? withLetters(["$SPELL"], latin) : (digits ?? [sign!]);
     const allowedSpelling = !!name || Object.hasOwn(edits, index);
     if (
       !ids.length ||
@@ -189,9 +234,21 @@ export function translateISL(
     const cue =
       sign === "NEG"
         ? "negative"
-        : ["GREET", "THANKS", "BYE"].includes(sign ?? "")
-          ? "greet"
-          : "plain";
+        : [
+              "WHO",
+              "WHAT",
+              "WHERE",
+              "WHY",
+              "WHEN",
+              "WHICH",
+              "HOW",
+              "HOW-MANY",
+              "HOW-MUCH",
+            ].includes(sign ?? "")
+          ? "wh"
+          : ["GREET", "THANKS", "BYE", "WELCOME"].includes(sign ?? "")
+            ? "greet"
+            : "plain";
     const track = trackFor(ids, cue, spelling ? latin : "");
     result.gloss.push(...track.map((t) => ({ ...t, start: t.start + cursor })));
     cursor += track.reduce((sum, t) => sum + t.duration, 0) + 0.18;
