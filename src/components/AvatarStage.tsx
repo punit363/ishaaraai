@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ThemedSelect } from "./ThemedSelect";
 import { SkipForward } from "lucide-react";
 import {
   AVATARS,
@@ -108,16 +109,15 @@ export function AvatarStage({
       <div className="avatar-controls">
         <label>
           <span className="field-label">Avatar</span>
-          <select
-            value={avatar}
-            onChange={(event) => setAvatar(Number(event.target.value))}
-          >
-            {AVATARS.map((name, index) => (
-              <option key={name} value={index}>
-                {name}
-              </option>
-            ))}
-          </select>
+          <ThemedSelect
+            label="Avatar"
+            value={String(avatar)}
+            options={AVATARS.map(({ id, name }) => ({
+              value: String(id),
+              label: name,
+            }))}
+            onChange={(value) => setAvatar(Number(value))}
+          />
         </label>
         <fieldset className="renderer-switch">
           <legend className="field-label">Display</legend>
