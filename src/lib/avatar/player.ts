@@ -1,6 +1,6 @@
 import type { GlossToken } from "../translation/schema";
 import { avatarIndex } from "./avatars";
-import { CAM, FACE, HN, add, bound, buildHand, coef, cross, norm, sub } from "./rig";
+import { CAM, FACE, HN, HAND_SCALE, PALM_LENGTH_SCALE, add, bound, buildHand, coef, cross, norm, sub } from "./rig";
 import { FS } from "./shader";
 import { buildTimeline, type Pose, type Timeline } from "./timeline";
 
@@ -41,7 +41,7 @@ export interface AvatarPlayer {
 }
 
 export interface AvatarPlayerOptions {
-  /** Which painted avatar to draw: an index into `AVATARS`. Optional; defaults to Sara. */
+  /** Which painted avatar to draw: a supported renderer ID from `AVATARS`. Defaults to Sara. */
   avatar?: number;
   /** Renderer mode: "auto" uses HiDPI WebGL2 with 2D fallback; "2d" forces the crisp vector 2D renderer. */
   renderMode?: "auto" | "2d";
@@ -98,9 +98,9 @@ interface AvatarPalette2D {
 
 const PALETTES_2D: Record<number, AvatarPalette2D> = {
   0: {
-    bgTop: "#241926",
-    bgBottom: "#17141d",
-    aura: "rgba(237, 138, 114, 0.34)",
+    bgTop: "#ffebd1",
+    bgBottom: "#ffebd1",
+    aura: "rgba(255, 215, 142, 0.34)",
     clothLight: "#e094a8",
     clothDark: "#6a59ad",
     collar: "#edd194",
@@ -266,7 +266,7 @@ function render2dAvatar(
 
   if (avatar === 0) {
     const halo = fp(0, 2);
-    ctx.fillStyle = "rgba(237, 130, 110, 0.72)";
+    ctx.fillStyle = "rgba(255, 201, 107, 0.72)";
     ctx.beginPath();
     ctx.arc(halo.x, halo.y, halo.s * 13.4, 0, Math.PI * 2);
     ctx.fill();
@@ -514,17 +514,21 @@ function render2dAvatar(
     const armEnd = vAdd(wr, vMul(armDir, 22));
     const pWr = project(wr);
     const pEl = project(armEnd);
+    const pMid = project(vAdd(wr, vMul(armDir, 8)));
     const armGrad = ctx.createLinearGradient(pWr.x, pWr.y, pEl.x, pEl.y);
     armGrad.addColorStop(0, pal.handBase);
     armGrad.addColorStop(0.55, pal.handBase);
     armGrad.addColorStop(1, pal.sleeve);
     ctx.fillStyle = armGrad;
-    drawTaperedCapsule(ctx, pWr.x, pWr.y, hand.arm[1] * pWr.s, pEl.x, pEl.y, 2.75 * pEl.s);
+    drawTaperedCapsule(ctx, pWr.x, pWr.y, hand.arm[1] * pWr.s, pMid.x, pMid.y, 2.1 * HAND_SCALE * pMid.s);
+    ctx.fill();
+    drawTaperedCapsule(ctx, pMid.x, pMid.y, 2.1 * HAND_SCALE * pMid.s, pEl.x, pEl.y, hand.arm[3] * pEl.s);
     ctx.fill();
 
     // 2. Articulated palm hull
-    const heelThumb = vAdd(hand.pos, vAdd(vMul(hand.X, -1.7 * mirror), vMul(hand.Y, 0.8)));
-    const heelPinky = vAdd(hand.pos, vAdd(vMul(hand.X, 2.3 * mirror), vMul(hand.Y, 0.8)));
+    const heelY = (4.6 + (0.8 - 4.6) * PALM_LENGTH_SCALE) * HAND_SCALE;
+    const heelThumb = vAdd(hand.pos, vAdd(vMul(hand.X, -1.7 * mirror * HAND_SCALE), vMul(hand.Y, heelY)));
+    const heelPinky = vAdd(hand.pos, vAdd(vMul(hand.X, 2.3 * mirror * HAND_SCALE), vMul(hand.Y, heelY)));
     const palmPoints = [
       heelThumb,
       hand.segs[0]![0],
@@ -833,6 +837,9 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
     load(signs) {
       if (destroyed) return;
       timeline = buildTimeline(signs);
+      // A new track (including the empty resting track) is a continuous handoff,
+      // not a seek. Keep the spring positions/velocities instead of snapping.
+      lastTick = mediaT = prevClock = 0;
     },
     tick(t) {
       if (destroyed || !Number.isFinite(t)) return;

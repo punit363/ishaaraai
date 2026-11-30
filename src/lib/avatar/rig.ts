@@ -17,6 +17,9 @@ const FING=[ // index, middle, ring, pinky: knuckle, phalanx lengths, radii, nat
   {k:[.86,8.5,.1],   l:[4.3,2.7,2.0], r:[.9,.81,.73,.64], s:-6},
   {k:[2.3,7.7,0],    l:[3.4,2.1,1.8], r:[.8,.72,.65,.58], s:-13},
 ];
+const HAND_SCALE=.82; // scale the entire hand around the palm contact anchor, relative to the face
+const PALM_LENGTH_SCALE=.8; // shorten wrist-to-knuckle span; finger phalanges and palm contact anchor stay unchanged
+const palmRoot=v=>[v[0],4.6+(v[1]-4.6)*PALM_LENGTH_SCALE,v[2]];
 const THUMB={b:[-1.85,1.5,-.7], l:[4.0,3.0,2.4], r:[1.3,1.03,.93,.8], twist:-55};
 const HN=33; // params per hand: pos3 dir3 palmNormal3 | 4 fingers x [spread,mcp,pip,dip] | thumb [spread,abd,cmc,mcp,ip] | forearm dir3
 
@@ -32,19 +35,19 @@ function buildHand(P,mirror){
   const pos=P.slice(0,3), Y=norm(P.slice(3,6)), n=P.slice(6,9);
   let Z=mul(sub(n,mul(Y,dot(n,Y))),-1); if(len(Z)<1e-4) Z=[0,0,1]; Z=norm(Z);
   const X=cross(Y,Z);
-  const W=v=>add(pos,add(add(mul(X,v[0]*mirror),mul(Y,v[1])),mul(Z,v[2])));
+  const W=v=>{const q=add(mul(sub(v,[0,4.6,0]),HAND_SCALE),[0,4.6,0]);return add(pos,add(add(mul(X,q[0]*mirror),mul(Y,q[1])),mul(Z,q[2])));};
   const segs=[];
   // thumb
   const t=P.slice(25,30);
   let ax=[[1,0,0],[0,1,0],[0,0,1]].map(v=>rot(v,[0,1,0],THUMB.twist*D)).map(v=>rot(v,[1,0,0],-t[1]*D)).map(v=>rot(v,[0,0,1],t[0]*D));
-  chain(THUMB.b,ax,THUMB.l,THUMB.r,t.slice(2),segs);
+  chain(palmRoot(THUMB.b),ax,THUMB.l,THUMB.r,t.slice(2),segs);
   FING.forEach((F,i)=>{
     const g=P.slice(9+i*4,13+i*4), s=(F.s+g[0])*D;
-    chain(F.k,[[Math.cos(s),Math.sin(s),0],[-Math.sin(s),Math.cos(s),0],[0,0,1]],F.l,F.r,g.slice(1),segs);
+    chain(palmRoot(F.k),[[Math.cos(s),Math.sin(s),0],[-Math.sin(s),Math.cos(s),0],[0,0,1]],F.l,F.r,g.slice(1),segs);
   });
-  const wr=W([0,-.6,0]), el=add(wr,mul(norm(P.slice(30,33)),60));   // long enough that its end never shows when orbiting
+  const wr=W(palmRoot([0,-.6,0])), el=add(wr,mul(norm(P.slice(30,33)),60));   // long enough that its end never shows when orbiting
   const TL=add(mul(X,ax[0][0]),mul(add(mul(Y,ax[0][1]),mul(Z,ax[0][2])),mirror));   // thumb bend axis for the shader
-  return {X,Y,Z,TL,pos,segs:segs.map(([a,b,ra,rb])=>[W(a),W(b),ra,rb]),arm:[wr,1.85,el,3.2],hc:W([0,-2,0]),palm:W([0,4.6,0])};
+  return {X,Y,Z,TL,pos:W([0,0,0]),segs:segs.map(([a,b,ra,rb])=>[W(a),W(b),ra*HAND_SCALE,rb*HAND_SCALE]),arm:[wr,1.7*HAND_SCALE,el,2.8*HAND_SCALE],hc:W([0,-2,0]),palm:W([0,4.6,0])};
 }
 function bound(h){ // bounding spheres for the shader's culling, taken after contacts have moved the fingers
   const fb=[];
@@ -829,5 +832,5 @@ function slerp(a,b,u){ let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3]; if(d<0){b=
 // ---------------------------------------------------------------- spring dynamics (2nd-order, overshoot + follow-through)
 const coef=(f,z,r)=>({k1:z/(Math.PI*f),k2:1/((2*Math.PI*f)**2),k3:r*z/(2*Math.PI*f)});
 
-export { D, add, sub, mul, dot, cross, len, norm, rot, HN, buildHand, bound, CAM, FACE, NEUTRAL, RREST, L_LOW,
+export { HAND_SCALE, PALM_LENGTH_SCALE, D, add, sub, mul, dot, cross, len, norm, rot, HN, buildHand, bound, CAM, FACE, NEUTRAL, RREST, L_LOW,
   ASL, HS, SIGNS, LEXM, GLOSS, SKIP, MULTI, JOYW, signOf, compile, qFrom, qRot, slerp, coef };

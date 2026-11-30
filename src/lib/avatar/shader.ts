@@ -1,6 +1,8 @@
 // Moved unchanged from the handAnimation prototype (index.html). Hand-tuned: change with care and check
 // poses visually. See packages/player/README.md.
 // WebGL2 fragment shader: sphere-traced SDF hands, forearms and the painted avatar + backdrop.
+import { HAND_SCALE, PALM_LENGTH_SCALE } from "./rig";
+
 export const FS = `#version 300 es
 precision highp float;
 out vec4 O;
@@ -26,6 +28,9 @@ float rbox(vec3 p,vec3 b,float r){vec3 q=abs(p)-b;return length(max(q,0.))+min(m
 const vec4 KN[4]=vec4[4](vec4(-2.2,8.6,.85,.68),vec4(-.68,9.05,.87,.7),vec4(.86,8.7,.85,.66),vec4(2.3,7.9,.77,.6));
 float ell(vec3 p,vec3 r){float k0=length(p/r);return k0*(k0-1.)/length(p/(r*r));}
 float palm(vec3 q){
+  q/=${HAND_SCALE.toFixed(2)};
+  // Match the rig's compressed metacarpals without shortening the fingers.
+  q.y=4.6+(q.y-4.6)/${PALM_LENGTH_SCALE.toFixed(2)};
   vec3 b=q-vec3(0.,4.6,0.);
   b.x*=mix(1.22,1.,clamp(q.y/7.5,0.,1.));
   float d=rbox(b,vec3(2.3,3.3,.3),.95)/1.22;
@@ -37,9 +42,22 @@ float palm(vec3 q){
     d=smin(d,kb,.45);                                              // soft dorsal knuckle bumps
   }
   vec3 w=q; w.z*=1.3;
-  return smin(d,cone(w,vec3(0,-.8,0),vec3(0,1.6,0),1.72,1.85)/1.3,1.6);
+  return ${(HAND_SCALE * PALM_LENGTH_SCALE).toFixed(3)}*smin(d,cone(w,vec3(0,-.8,0),vec3(0,1.6,0),1.72,1.85)/1.3,1.6);
 }
-float arm(vec3 p,int h){return cone(p,uArm[h*2].xyz,uArm[h*2+1].xyz,uArm[h*2].w,uArm[h*2+1].w);}
+float arm(vec3 p,int h){
+  vec3 a=uArm[h*2].xyz, ba=uArm[h*2+1].xyz-a;
+  float len=length(ba); vec3 axis=ba/len;
+  float along=clamp(dot(p-a,axis),0.,len);
+  vec3 radial=p-a-axis*along;
+  // Oval wrist: broad across the hand, shallow from palm to back. Project the
+  // flattening direction off the forearm axis so wrist bends stay well behaved.
+  vec3 depthAxis=uHR[h][2]-axis*dot(uHR[h][2],axis);
+  if(length(depthAxis)<.01) depthAxis=uHR[h][0]-axis*dot(uHR[h][0],axis);
+  depthAxis=normalize(depthAxis);
+  radial+=depthAxis*dot(radial,depthAxis)*.35;
+  float radius=mix(uArm[h*2].w,uArm[h*2+1].w,smoothstep(0.,22.,along));
+  return (length(radial)-radius)/1.35;
+}
 vec3 toLocal(vec3 p,int h){vec3 q=transpose(uHR[h])*(p-uHP[h]);q.x*=h==0?1.:-1.;return q;}
 
 // one phalanx in its bone frame (q = p - start joint, u = unit bone, lat = the finger's bend axis).
@@ -128,7 +146,7 @@ vec3 matColor(vec3 p){
   vec3 acc=vec3(0); float ws=1e-4;
   for(int h=0;h<2;h++){
     vec3 q=toLocal(p,h);
-    float tp=.28+.32*clamp(q.y/8.5,0.,1.);
+    float tp=.28+.32*clamp(q.y/${(8.5 * HAND_SCALE).toFixed(3)},0.,1.);
     float w=exp(-max(palm(q),0.)*5.); acc+=w*palA(tp); ws+=w;
     vec3 a=uArm[h*2].xyz,ba=uArm[h*2+1].xyz-a;
     float ha=clamp(dot(p-a,ba)/dot(ba,ba),0.,1.);
@@ -200,8 +218,8 @@ const vec3 GOLD=vec3(.93,.78,.5), SKL=vec3(.97,.85,.8), SKM=vec3(.9,.68,.7), SKD
 vec3 face(vec2 p,vec3 col){
   float n=hash12(floor(gl_FragCoord.xy)), sm=uExpr.x, ax=abs(p.x);
   float r=length(p-vec2(0,2));
-  col=mix(col,vec3(.25,.15,.22),.8*exp(-r*r/800.));                                    // dusky plum aura -> charcoal
-  col=mix(col,mix(vec3(.93,.62,.6),vec3(.93,.5,.38),smoothstep(-8.,12.,p.y)),
+  col=vec3(1.,.92,.82);                                                             // bright apricot backdrop
+  col=mix(col,mix(vec3(1.,.87,.59),vec3(1.,.78,.42),smoothstep(-8.,12.,p.y)),
       spray(.92*(1.-smoothstep(12.8,14.3,r))*mix(1.,.3,smoothstep(6.,-12.,p.y)),n));     // sun disc, fading low down
   // neck + sloped shoulders: skin above the collar, cloth below (violet in shade -> rose -> warm yellow in the light)
   float s=max(-13.-p.y,0.), bw=2.55+.06*max(-6.-p.y,0.)+14.*(1.-exp(-s*.35))+.4*s, bf=.2+.06*s;   // slim neck, soft shoulders
