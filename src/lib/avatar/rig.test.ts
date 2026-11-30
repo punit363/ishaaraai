@@ -68,11 +68,13 @@ describe("hand proportions", () => {
 
   it("keeps bent and rotated sign geometry finite", () => {
     const timeline = buildTimeline(
-      ["HELLO", "THANK YOU", "YES", "PLEASE", "FS:ABM"].map((gloss, i) => ({
-        gloss,
-        start: i * 2,
-        duration: 1.8,
-      })),
+      ["ISL:GREET", "ISL:THANKS", "ISL:YES", "ISL:LETTER-B", "ISL:NAME"].map(
+        (gloss, i) => ({
+          gloss,
+          start: i * 2,
+          duration: 1.8,
+        }),
+      ),
     );
     for (let t = 0; t < 10; t += 0.1) {
       const pose = timeline.poseAt(t, Array<number>(HN * 2).fill(0));

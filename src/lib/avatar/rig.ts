@@ -832,5 +832,5 @@ function slerp(a,b,u){ let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3]; if(d<0){b=
 // ---------------------------------------------------------------- spring dynamics (2nd-order, overshoot + follow-through)
 const coef=(f,z,r)=>({k1:z/(Math.PI*f),k2:1/((2*Math.PI*f)**2),k3:r*z/(2*Math.PI*f)});
 
-export { HAND_SCALE, PALM_LENGTH_SCALE, D, add, sub, mul, dot, cross, len, norm, rot, HN, buildHand, bound, CAM, FACE, NEUTRAL, RREST, L_LOW,
+export { sp, HAND_SCALE, PALM_LENGTH_SCALE, D, add, sub, mul, dot, cross, len, norm, rot, HN, buildHand, bound, CAM, FACE, NEUTRAL, RREST, L_LOW,
   ASL, HS, SIGNS, LEXM, GLOSS, SKIP, MULTI, JOYW, signOf, compile, qFrom, qRot, slerp, coef };

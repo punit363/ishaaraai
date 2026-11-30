@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  buildTimeline,
-  knownSigns,
-  naturalDuration,
-  unitsFor,
-} from "./timeline";
+import { knownSigns, naturalDuration, unitsFor } from "./lexicon";
+import { buildTimeline } from "./timeline";
 import { HN } from "./rig";
 import { resolveSign } from "./lexicon";
 
@@ -46,7 +42,7 @@ describe("ASL avatar timeline and vocabulary", () => {
     expect(resolveSign("RAAT")).toBe("NIGHT");
   });
 
-  it("falls back to fingerspelling for unknown names and outputs finite poses", () => {
+  it("rejects legacy and mixed tracks completely and holds neutral", () => {
     const tl = buildTimeline([
       { gloss: "FS:RAMESH", start: 0.2, duration: 1.4 },
       { gloss: "FEVER", start: 1.7, duration: 0.8 },
@@ -54,10 +50,16 @@ describe("ASL avatar timeline and vocabulary", () => {
     const out = new Array<number>(HN * 2).fill(0);
     tl.poseAt(0.5, out);
     expect(out.every(Number.isFinite)).toBe(true);
-    expect(tl.glossAt(1.8)).toBe("FEVER");
-    expect(tl.glossAt(0.5)).toBe("FS:RAMESH");
+    expect(tl.glossAt(1.8)).toBeUndefined();
+    expect(tl.glossAt(0.5)).toBeUndefined();
     expect(tl.glossAt(5.0)).toBeUndefined();
-    expect(tl.end).toBeGreaterThan(2.5);
+    expect(tl.end).toBe(0);
+    expect(
+      buildTimeline([
+        { gloss: "ISL:GREET", start: 0, duration: 1 },
+        { gloss: "ASL:HELLO", start: 1, duration: 1 },
+      ]).end,
+    ).toBe(0);
   });
 
   it("handles empty timeline and digits cleanly", () => {

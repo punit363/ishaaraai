@@ -1,7 +1,7 @@
 import { prepareHindi } from "./hindi";
 import { GLOSS, signOf } from "../avatar/rig";
 import { registerSignLexicon } from "../avatar/lexicon";
-import { knownSigns, naturalDuration } from "../avatar/timeline";
+import { knownSigns, naturalDuration } from "../avatar/lexicon";
 import type { GlossToken, TranslationResult } from "./schema";
 
 registerSignLexicon();

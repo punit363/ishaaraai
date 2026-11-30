@@ -1,0 +1,849 @@
+{
+  "phrase/hello": {
+    "revision": "81ba5236",
+    "status": "reference checked",
+    "source": "https://www.youtube.com/watch?v=5vHmvYA8Z6Q",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "correct"
+  },
+  "GREET": {
+    "revision": "b96cbe34",
+    "status": "reference checked",
+    "source": "https://www.youtube.com/watch?v=oK0JcoPqnuY",
+    "variant": "ISLRTC “namaste”, linked performance. Region unspecified.",
+    "note": "User confirmed the greeting sign is correct during the Hello review."
+  },
+  "SELF": {
+    "revision": "fc025021",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=1f6OchgCQrE",
+    "variant": "ISLRTC “I, me”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "YOU": {
+    "revision": "42f45a13",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=QE4UkDB3MyE",
+    "variant": "ISLRTC “you”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "NAME": {
+    "revision": "35408307",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=ZlECIvK4NRU",
+    "variant": "ISLRTC “name (sign 1)”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "WHAT": {
+    "revision": "558eebb0",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Zk_8W3_6jo4",
+    "variant": "ISLRTC “what”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "WATER": {
+    "revision": "fa25ba63",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=SlORjr0kUM4",
+    "variant": "ISLRTC “water”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "WANT": {
+    "revision": "c922f4df",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Zux-Hazhhqo",
+    "variant": "ISLRTC “want, desire, wish for”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "NEG": {
+    "revision": "819dc846",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=BEEOC2ZXhsg",
+    "variant": "ISLRTC “no, not”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "TEA": {
+    "revision": "d3f63dd2",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=l7GQ-fR-DsA",
+    "variant": "ISLRTC “tea”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "FOOD": {
+    "revision": "2f13ff49",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=IVY4EYIVHMI",
+    "variant": "ISLRTC “food”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "MILK": {
+    "revision": "65996d9a",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=guKx7gevhGo",
+    "variant": "ISLRTC “milk”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "BOOK": {
+    "revision": "bb29ca25",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=iCZL3lk119A",
+    "variant": "ISLRTC “book”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "PEN": {
+    "revision": "425891f",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=yk1x10hOd1M",
+    "variant": "ISLRTC “pen (sign 1)”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "THANKS": {
+    "revision": "939ad4ff",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Yz4vZ5ALDfw",
+    "variant": "ISLRTC “thank you (sign 1)”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "YES": {
+    "revision": "c8aad2f1",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=LAT-u9Ww5ZU",
+    "variant": "ISLRTC “yes (sign 1)”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "STOP": {
+    "revision": "8ce16e53",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=FHwjyQeLNuY",
+    "variant": "ISLRTC “stop (sign 1)”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "BYE": {
+    "revision": "26920181",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=O6YJgD20e2g",
+    "variant": "ISLRTC “bye, goodbye”, linked performance. Region unspecified.",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-A": {
+    "revision": "758b00ea",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-B": {
+    "revision": "cf4f5e73",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-C": {
+    "revision": "b9b599df",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-D": {
+    "revision": "3d291c4a",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-E": {
+    "revision": "c2fe3734",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-F": {
+    "revision": "51ad0c84",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-G": {
+    "revision": "1f4eb07",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-H": {
+    "revision": "753ef1b9",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-I": {
+    "revision": "2ab305df",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-J": {
+    "revision": "7a2bcfa3",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-K": {
+    "revision": "6628df55",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-L": {
+    "revision": "989f667e",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-M": {
+    "revision": "bd446f4d",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-N": {
+    "revision": "871e99a1",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-O": {
+    "revision": "49e245aa",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-P": {
+    "revision": "f1c0937e",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-Q": {
+    "revision": "38995d3d",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-R": {
+    "revision": "b0a8dd3f",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-S": {
+    "revision": "77a45496",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-T": {
+    "revision": "ac32e102",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-U": {
+    "revision": "bb40b826",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-V": {
+    "revision": "6766ad72",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-W": {
+    "revision": "26e313a1",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-X": {
+    "revision": "aba6ed05",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-Y": {
+    "revision": "5e8d73c8",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "LETTER-Z": {
+    "revision": "22a6ff55",
+    "status": "user verified sign",
+    "source": "https://cdnbbsr.s3waas.gov.in/s3f7e2b2b75b04175610e5a00c1e221ebb/uploads/2025/06/202506021220778202.pdf",
+    "variant": "ISLRTC English alphabet chart",
+    "note": "Owner confirmed verification of all current signs in chat."
+  },
+  "phrase/my-name": {
+    "revision": "73d386fc",
+    "status": "phrase review skipped",
+    "source": "https://www.youtube.com/watch?v=mc_NxVJlhi8",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/your-name": {
+    "revision": "b5206e1d",
+    "status": "phrase review skipped",
+    "source": "https://www.youtube.com/watch?v=04qLwQo-2MM",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/want-WATER": {
+    "revision": "ef24d479",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/decline-WATER": {
+    "revision": "1642a905",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/offer-WATER": {
+    "revision": "356a476c",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/mention-WATER": {
+    "revision": "5a18ea1d",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/want-TEA": {
+    "revision": "a1fd47b5",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/decline-TEA": {
+    "revision": "4e184cc3",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/offer-TEA": {
+    "revision": "fceaaa3a",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/mention-TEA": {
+    "revision": "b2929cc1",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/want-FOOD": {
+    "revision": "bf791f22",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/decline-FOOD": {
+    "revision": "34467a18",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/offer-FOOD": {
+    "revision": "e9d3331d",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/mention-FOOD": {
+    "revision": "5b12b3e",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/want-MILK": {
+    "revision": "b32beff",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/decline-MILK": {
+    "revision": "d2b247a9",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/offer-MILK": {
+    "revision": "828e8312",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/mention-MILK": {
+    "revision": "5369027",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/want-BOOK": {
+    "revision": "6735cc7a",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/decline-BOOK": {
+    "revision": "dcb39eee",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/offer-BOOK": {
+    "revision": "15b6e6b1",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/mention-BOOK": {
+    "revision": "d1161060",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/want-PEN": {
+    "revision": "b3e10ba4",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/decline-PEN": {
+    "revision": "ba78f89e",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/offer-PEN": {
+    "revision": "181d070f",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/mention-PEN": {
+    "revision": "2be715ec",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/thank-you": {
+    "revision": "1433a7a4",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/yes": {
+    "revision": "fbbedc4f",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/no": {
+    "revision": "41987ef7",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/stop": {
+    "revision": "684d19fc",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/bye": {
+    "revision": "9a4d952a",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/want-term": {
+    "revision": "88a7e701",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/decline-term": {
+    "revision": "656493ec",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "phrase/offer-term": {
+    "revision": "2a16b462",
+    "status": "phrase review skipped",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Owner requested skipping individual reviews and enabling the current phrase set."
+  },
+  "KEY": {
+    "revision": "8aeaabe",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=LeroNx_sYRU",
+    "variant": "ISLRTC “key (physical key)”, linked performance. Region unspecified.",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/mention-KEY": {
+    "revision": "6d597214",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/want-KEY": {
+    "revision": "cd46e66c",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/decline-KEY": {
+    "revision": "546e7285",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/offer-KEY": {
+    "revision": "f7087309",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "UMBRELLA": {
+    "revision": "82dc07b",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=1xTATM3v8k4",
+    "variant": "ISLRTC “umbrella (sign 1)”, linked performance. Region unspecified.",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/mention-UMBRELLA": {
+    "revision": "a884a6bf",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/want-UMBRELLA": {
+    "revision": "7568a5fd",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/decline-UMBRELLA": {
+    "revision": "75fe0d25",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/offer-UMBRELLA": {
+    "revision": "cdac7932",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "SPOON": {
+    "revision": "7b7a0f48",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=xNjvVLsrfbc",
+    "variant": "ISLRTC “spoon (sign 1)”, linked performance. Region unspecified.",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/mention-SPOON": {
+    "revision": "b4ac9860",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/want-SPOON": {
+    "revision": "31d3a914",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/decline-SPOON": {
+    "revision": "5c327169",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "phrase/offer-SPOON": {
+    "revision": "65cd6e19",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed sequence using the listed ISLRTC variants",
+    "note": "Project owner confirmed the key, umbrella and spoon batch together in chat."
+  },
+  "GOOD": {
+    "revision": "204b9846",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=aQEJlg8RhXQ",
+    "variant": "ISLRTC “good (sign 1)”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "MORNING": {
+    "revision": "351eb6c7",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=L37McuHckSI",
+    "variant": "ISLRTC “good morning, proposed morning component”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "FEVER": {
+    "revision": "64af0f15",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=xQIXN-eQZ7I",
+    "variant": "ISLRTC “fever”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "PAIN": {
+    "revision": "d791d1a7",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=BaXoF_r5D4w",
+    "variant": "ISLRTC “pain (sign 1)”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "SINCE": {
+    "revision": "6988d2a4",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=SG-B3o7bMAc",
+    "variant": "ISLRTC “since”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "WHEN": {
+    "revision": "d286b944",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=mPZ37Qlg4B8",
+    "variant": "ISLRTC “when (for days), proposed onset question use”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "OKAY": {
+    "revision": "50f5c611",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=mdghSfzgn_w",
+    "variant": "ISLRTC “okay (sign 1)”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "PLEASE": {
+    "revision": "d264f26",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=vMbLDoCayk8",
+    "variant": "ISLRTC “please (sign 1)”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "GO": {
+    "revision": "7bee8238",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=CMmQ1rh-5hQ",
+    "variant": "ISLRTC “go”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "ROOM": {
+    "revision": "41356ae6",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=i11LzPy5OPQ",
+    "variant": "ISLRTC “room”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "NUMBER": {
+    "revision": "4ea38728",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=oa1h4fdd6wk",
+    "variant": "ISLRTC “number”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "THREE": {
+    "revision": "a915a35b",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Sh3P9rHIKOM",
+    "variant": "ISLRTC “3, three”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "DOCTOR": {
+    "revision": "90a45b56",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Igfn-ktdtoY",
+    "variant": "ISLRTC “doctor”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "MEET": {
+    "revision": "301c78cc",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=G7v5KIJAMYY",
+    "variant": "ISLRTC “meet”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "AFTER": {
+    "revision": "aa4e4d81",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=fQcXVe8_ZLw",
+    "variant": "ISLRTC “after”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "MEDICINE": {
+    "revision": "13d63700",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=lFyE0xYWW7I",
+    "variant": "ISLRTC “drug (sign 1), proposed medicinal use”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "SHOP": {
+    "revision": "a4eccd2e",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=iwNBFzTrAjk",
+    "variant": "ISLRTC “shop”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "TAKE": {
+    "revision": "2abe5251",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=WTZ8fCnM90g",
+    "variant": "ISLRTC “take”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "TOMORROW": {
+    "revision": "7e42ec9a",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=0DYb-qL1t0A",
+    "variant": "ISLRTC “tomorrow”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "EMPTY": {
+    "revision": "16d634e9",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=dNZ0oK9jvZs",
+    "variant": "ISLRTC “none, nothing, empty”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "STOMACH": {
+    "revision": "e9561df5",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=XhiIueAytF4",
+    "variant": "ISLRTC “stomach”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "COME": {
+    "revision": "98413912",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=zobbHZq0U4w",
+    "variant": "ISLRTC “come (sign 1)”, linked performance. Region unspecified.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "phrase/demo-greeting": {
+    "revision": "6dd4c8b3",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed demo interpretation using linked ISLRTC variants. Requires sequence review.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "phrase/demo-symptoms": {
+    "revision": "ea4645d9",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed demo interpretation using linked ISLRTC variants. Requires sequence review.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "phrase/demo-fever-onset": {
+    "revision": "cd43b107",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed demo interpretation using linked ISLRTC variants. Requires sequence review.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "phrase/demo-room-three": {
+    "revision": "d925f8d3",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed demo interpretation using linked ISLRTC variants. Requires sequence review.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "phrase/demo-pharmacy": {
+    "revision": "9a6be519",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed demo interpretation using linked ISLRTC variants. Requires sequence review.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  },
+  "phrase/demo-fasting": {
+    "revision": "ab877cb9",
+    "status": "user verified phrase",
+    "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
+    "variant": "Proposed demo interpretation using linked ISLRTC variants. Requires sequence review.",
+    "note": "Project owner approved the 22 new signs and all six receptionist demo interpretations together in chat on 2026-11-30, following the reference preview."
+  }
+}

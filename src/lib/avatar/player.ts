@@ -1,3 +1,4 @@
+import { eligibleForPlayback } from "../isl/catalog";
 import type { GlossToken } from "../translation/schema";
 import { avatarIndex } from "./avatars";
 import { CAM, FACE, HN, HAND_SCALE, PALM_LENGTH_SCALE, add, bound, buildHand, coef, cross, norm, sub } from "./rig";
@@ -41,6 +42,7 @@ export interface AvatarPlayer {
 }
 
 export interface AvatarPlayerOptions {
+  reviewDrafts?: boolean;
   /** Which painted avatar to draw: a supported renderer ID from `AVATARS`. Defaults to Sara. */
   avatar?: number;
   /** Renderer mode: "auto" uses HiDPI WebGL2 with 2D fallback; "2d" forces the crisp vector 2D renderer. */
@@ -53,7 +55,7 @@ const SEEK_JUMP = 0.6;
 
 const VS = `#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
-const UNIFORMS = ["uAv", "uRes", "uTime", "uFace", "uExpr", "uCam", "uCR", "uCU", "uCF", "uSeg", "uBnd", "uHR", "uHP", "uArm", "uTL"] as const;
+const UNIFORMS = ["uAv", "uRes", "uTime", "uFace", "uExpr", "uGesture", "uCam", "uCR", "uCU", "uCF", "uSeg", "uBnd", "uHR", "uHP", "uArm", "uTL"] as const;
 
 interface Hand {
   X: number[];
@@ -212,6 +214,7 @@ function render2dAvatar(
   sim: number,
   joy: number,
   eyeOpen: number,
+  expression: {brow:number; shift:number; lean:number},
   cam: number[],
   R: number[],
   Uv: number[],
@@ -235,8 +238,11 @@ function render2dAvatar(
     };
   };
 
-  const fp = (dx: number, dy: number): ProjectedPoint =>
-    project(vAdd(FACE_ORIGIN, vAdd(vMul(R, dx), vMul(Uv, dy))));
+  const fp = (dx: number, dy: number): ProjectedPoint => {
+    // Anchor the lower torso and let the head lead the shoulders.
+    const headWeight = Math.min(1,Math.max(0,(dy+24)/18));
+    return project(vAdd(FACE_ORIGIN,vAdd(vMul(R,dx+expression.shift*headWeight),vMul(Uv,dy+expression.lean*headWeight))));
+  };
 
   // Background
   const bg = ctx.createLinearGradient(0, 0, 0, height);
@@ -421,7 +427,7 @@ function render2dAvatar(
   // Eyes & brows (driven by eyeOpen + joy)
   for (const sx of [-1, 1]) {
     const ec = fp(sx * 2.9, 1.2);
-    const brow = fp(sx * 2.9, 3.6 + 0.35 * joy);
+    const brow = fp(sx * 2.9, 3.6 + 0.35 * joy + expression.brow * 0.75);
     ctx.strokeStyle = pal.hair;
     ctx.lineWidth = Math.max(1.2, s * 0.32);
     ctx.lineCap = "round";
@@ -607,6 +613,7 @@ const noopPlayer: AvatarPlayer = {
 /** Mounts a procedural WebGL2 (or animated 2D canvas fallback) signing avatar player inside `container`. */
 export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOptions = {}): AvatarPlayer {
   const avatar = avatarIndex(opts.avatar);
+  const reducedMotion=typeof window!=="undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.createElement("canvas");
   canvas.style.cssText = "display:block;width:100%;height:100%";
   container.append(canvas);
@@ -680,13 +687,14 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
     delays.forEach((d, k) => tl.poseAt(t - d, targets[k]!));
   };
 
+  let controlled = false;
   let timeline = buildTimeline([]);
   let mediaT = 0;
   let lastTick: number | undefined;
   let prevClock = 0;
   let snap = true;
   let playing = true;
-  let life = 1; // idle sway + camera drift; fades out while paused so the hands hold still
+  let life = reducedMotion ? 0 : 1; // idle sway + camera drift; fades out while paused so the hands hold still
   let sim = 0;
   let scale = 1;
   let visible = true;
@@ -746,7 +754,7 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
       prevClock = clock;
       snap = false;
     }
-    const ns = Math.ceil(dt / (1 / 240));
+    const ns = controlled ? 0 : Math.ceil(dt / (1 / 240));
     for (let k = 0; k < ns; k++) {
       const h = dt / ns;
       sim += h;
@@ -761,8 +769,16 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
         V[i]! += (h * (x + k3 * xd - Y[i]! - k1 * V[i]!)) / k2s;
       }
     }
+    if (controlled) {
+      // Absolute media-time sampling keeps contact, pause and frame inspection identical at every speed.
+      tl.poseAt(clock,targets[0]!);
+      Y.set(targets[0]!);
+      V.fill(0);
+      sim=clock;
+      life=0;
+    }
     prevClock = clock;
-    life += ((playing ? 1 : 0) - life) * Math.min(1, dt * 3);
+    if (!controlled) life += ((playing && !reducedMotion ? 1 : 0) - life) * Math.min(1, dt * 3);
 
     const P = Array.from(Y);
     for (let hi = 0; hi < 2; hi++) {
@@ -784,8 +800,9 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
 
     const H = [buildHand(P.slice(0, HN), 1), buildHand(P.slice(HN), -1)].map(bound) as Hand[];
     const blink = (sim % 3.7) / 0.13;
-    const eyeOpen = blink >= 1 ? 1 : Math.abs(blink * 2 - 1);
+    const eyeOpen = reducedMotion || blink >= 1 ? 1 : Math.abs(blink * 2 - 1);
     const joy = tl.joyAt(clock);
+    const expression=tl.expressionAt(clock);
 
     if (gl && U) {
       H.forEach((h, hi) => {
@@ -800,8 +817,9 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
       gl.uniform2f(U.uRes, canvas.width, canvas.height);
       gl.uniform1f(U.uTime, sim);
       gl.uniform1f(U.uAv, avatar);
-      gl.uniform3fv(U.uFace, FACE as Float32List);
-      gl.uniform3fv(U.uExpr, [joy, eyeOpen, 0]);
+      gl.uniform3fv(U.uFace,FACE as Float32List);
+      gl.uniform2f(U.uGesture,expression.shift,expression.lean);
+      gl.uniform3fv(U.uExpr, [joy, eyeOpen, expression.brow]);
       gl.uniform3fv(U.uCam, cam);
       gl.uniform3fv(U.uCR, R);
       gl.uniform3fv(U.uCU, Uv);
@@ -822,6 +840,7 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
         sim,
         joy,
         eyeOpen,
+        expression,
         toVec3(cam),
         toVec3(R),
         toVec3(Uv),
@@ -836,7 +855,10 @@ export function createAvatarPlayer(container: HTMLElement, opts: AvatarPlayerOpt
   return {
     load(signs) {
       if (destroyed) return;
-      timeline = buildTimeline(signs);
+      const drafts = process.env.NODE_ENV === "development" && opts.reviewDrafts===true;
+      const allowed=signs.every(t=>t.gloss.startsWith("ISL:") && (drafts || eligibleForPlayback(t.gloss.slice(4))));
+      controlled = allowed && signs.length > 0;
+      timeline = buildTimeline(allowed ? signs : []);
       // A new track (including the empty resting track) is a continuous handoff,
       // not a seek. Keep the spring positions/velocities instead of snapping.
       lastTick = mediaT = prevClock = 0;

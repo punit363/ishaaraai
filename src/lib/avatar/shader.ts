@@ -8,6 +8,7 @@ precision highp float;
 out vec4 O;
 uniform vec2 uRes; uniform float uTime;
 uniform vec3 uCam, uCR, uCU, uCF;
+uniform vec2 uGesture;
 uniform vec3 uFace, uExpr;   // figure centre (world, camera-facing plane); expression: x = joy (smile), y = eye openness
 uniform float uAv;          // avatar: 0 deco portrait, 1 hanfu, 2 crimson hijab
 uniform vec4 uSeg[60];     // 2 hands x 5 fingers x 3 segs x (a,ra)(b,rb)
@@ -256,7 +257,7 @@ vec3 face(vec2 p,vec3 col){
     col=mix(col,SKD,.35*step(abs(ex),1.)*ink(abs(m.y-yl),.012));                               // lower lid
     float d=min(abs(ex)<1.?abs(m.y-yu):1e5,cap2(m,vec2(1.3,yu+.02),vec2(1.95,.5*uExpr.y+.1),.06,.01));   // upper lid liner + wing
     col=mix(col,vec3(.2,.11,.2),.9*ink(d,.025+.05*smoothstep(-1.35,1.35,m.x)));
-    vec2 b=m-vec2(.2,3.+.3*sm);
+    vec2 b=m-vec2(.2,3.+.3*sm+.75*uExpr.z);
     col=mix(col,vec3(.3,.18,.3),.8*ink(curve(b,vec2(0),1.8,-.13),.02+.04*smoothstep(1.8,-1.,b.x)));   // thin arched brows
   }
   float nt=clamp((1.2-p.y)/3.9,0.,1.);                                                   // graphic nose shadow + tip
@@ -327,7 +328,7 @@ vec3 face2(vec2 p,vec3 col){
     col=mix(col,ec,step(abs(ex),1.)*smoothstep(0.,.04,min(yu-m.y,m.y-yl)));
     float d=min(abs(ex)<1.?abs(m.y-yu):1e5,cap2(m,vec2(1.25,yu+.02),vec2(1.75,.42*uExpr.y+.08),.05,.01));
     col=mix(col,vec3(.16,.13,.18),.9*ink(d,.025+.04*smoothstep(-1.3,1.3,m.x)));
-    vec2 b=m-vec2(.1,2.6+.2*sm);
+    vec2 b=m-vec2(.1,2.6+.2*sm+.75*uExpr.z);
     col=mix(col,vec3(.25,.21,.26),.75*ink(curve(b,vec2(0),1.6,-.1),.02+.03*smoothstep(1.6,-1.,b.x)));
   }
   col=mix(col,vec3(.82,.64,.62),.18*exp(-(p.x-.7)*(p.x-.7)/.15)*smoothstep(1.,-.5,p.y)*smoothstep(-3.,-1.5,p.y));
@@ -381,7 +382,7 @@ vec3 face3(vec2 p,vec3 col){
     col=mix(col,vec3(.35,.2,.18),.4*step(abs(ex),1.)*ink(abs(m.y-yl),.012));
     float d=min(abs(ex)<1.?abs(m.y-yu):1e5,cap2(m,vec2(1.32,yu+.03),vec2(2.3,.36*uExpr.y+.6),.08,.01));
     col=mix(col,vec3(.05,.03,.04),.95*ink(d,.03+.06*smoothstep(-1.3,1.3,m.x)));                // bold liner + long wing
-    float bd=min(cap2(m,vec2(-2.,1.45),vec2(-.2,2.1),.22,.17),cap2(m,vec2(-.2,2.1),vec2(1.5,1.7),.17,.04));
+    vec2 brow=m-vec2(0.,.75*uExpr.z); float bd=min(cap2(brow,vec2(-2.,1.45),vec2(-.2,2.1),.22,.17),cap2(brow,vec2(-.2,2.1),vec2(1.5,1.7),.17,.04));
     col=mix(col,vec3(.09,.06,.06),.92*(1.-smoothstep(0.,.08,bd)));                             // strong brows
   }
   float nt=clamp((1.4-p.y)/4.,0.,1.);                                                            // nose: graphic shadow + tip
@@ -400,7 +401,7 @@ void main(){
   vec3 ro=uCam, rd=normalize(uv.x*uCR+uv.y*uCU+3.2*uCF);
   vec3 col=vec3(.166)*(1.-.05*dot(uv,uv));
   { float tf=dot(uFace-ro,uCF)/dot(rd,uCF); vec3 fp=ro+rd*tf-uFace;               // face sits under the hands
-    vec2 fq=vec2(dot(fp,uCR),dot(fp,uCU)); col=uAv<.5?face(fq,col):uAv<1.5?face2(fq,col):face3(fq,col); }
+    vec2 fq=vec2(dot(fp,uCR),dot(fp,uCU)); fq-=uGesture*clamp((fq.y+24.)/18.,0.,1.); col=uAv<.5?face(fq,col):uAv<1.5?face2(fq,col):face3(fq,col); }
 
   float t=5., md=1e5, mt=0., pd=1e5, fd=1e5, ft=0.; bool hit=false;
   for(int i=0;i<128;i++){

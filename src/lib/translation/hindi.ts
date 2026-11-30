@@ -265,7 +265,7 @@ const MATRAS: Record<string, string> = {
 };
 
 /** Approximate ASCII spelling for unknown Hindi names/words; this is not English translation. */
-function romanize(word: string): string | undefined {
+export function romanize(word: string): string | undefined {
   const chars = [...word.normalize("NFC")];
   let result = "";
   let finalImplicitVowel = false;
