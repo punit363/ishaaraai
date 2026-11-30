@@ -1,22 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AudioLines,
   Check,
-  ArrowUpRight,
   Code2,
   Hand,
   HandHeart,
   Mic,
   Play,
   Plus,
-  Sparkles,
   Type,
 } from "lucide-react";
 import { LandingDemo } from "./LandingDemo";
-import { HeroGreeting } from "./HeroGreeting";
+import { LandingHero } from "./LandingHero";
 
 const FAQS = [
   {
@@ -41,14 +39,6 @@ const FAQS = [
   },
 ];
 
-const HERO_LETTERS: Record<number, string> = {
-  11: "A",
-
-  16: "S",
-  17: "H",
-  22: "R",
-  23: "A",
-};
 const WAVE_HEIGHTS = [
   13, 24, 38, 55, 74, 51, 34, 20, 32, 48, 65, 45, 28, 16, 9,
 ];
@@ -71,9 +61,6 @@ function Waveform({ animated = false }: { animated?: boolean }) {
 
 export function LandingPage() {
   const [demoRequest, setDemoRequest] = useState({ phrase: "", key: 0 });
-  const [language, setLanguage] = useState("English");
-  const [greeting, setGreeting] = useState("Namaste");
-  const updateGreeting = useCallback((value: string) => setGreeting(value), []);
   const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -117,135 +104,7 @@ export function LandingPage() {
         Skip to content
       </a>
       <main id="main-content">
-        <section className="lp-hero" aria-labelledby="hero-title">
-          <div className="hero-mosaic" aria-hidden="true">
-            {Array.from({ length: 24 }, (_, i) => (
-              <div
-                className={`hero-tile tile-${i} ${[4, 5, 19].includes(i) ? "tile-peach" : ""}`}
-                key={i}
-              >
-                {HERO_LETTERS[i] && (
-                  <span className="hero-letter">{HERO_LETTERS[i]}</span>
-                )}
-                {i === 3 && <Waveform />}
-                {i === 20 && (
-                  <Sparkles className="hero-spark" strokeWidth={1} />
-                )}
-              </div>
-            ))}
-          </div>
-          <Link
-            href="/"
-            className="hero-brand lp-wordmark"
-            aria-label="Ishaara AI home"
-          >
-            <AudioLines size={25} aria-hidden="true" /> ishaara<span>ai</span>
-          </Link>
-          <nav className="hero-nav" aria-label="Main navigation">
-            <Link href="/studio">
-              Open studio <ArrowUpRight size={18} />
-            </Link>
-            <a href="#how-it-works">How it works</a>
-            <a href="#questions">Good questions</a>
-          </nav>
-          <div className="hero-copy">
-            <h1 id="hero-title">
-              <span>A voice</span>
-              <span>you can</span>
-              <span>see.</span>
-            </h1>
-            <p>
-              Turn speech into an
-              <br />
-              expressive signing avatar.
-            </p>
-            <Link href="/studio" className="lp-button lp-button-dark">
-              Find your first sign <Hand size={18} aria-hidden="true" />
-            </Link>
-            <a className="hero-watch" href="#try-it">
-              <Play size={13} fill="currentColor" aria-hidden="true" /> Or give
-              it a little try
-            </a>
-          </div>
-          <div className="hero-character">
-            <HeroGreeting onGreeting={updateGreeting} />
-          </div>
-          <button
-            className="hero-friend"
-            type="button"
-            onClick={() => tryPhrase("Hello friend")}
-            aria-label="Try the phrase hello friend"
-          >
-            <HandHeart strokeWidth={1.3} aria-hidden="true" />
-            <span>FRIEND</span>
-            <span className="tile-play">
-              <Play size={12} fill="currentColor" />
-            </span>
-          </button>
-          <button
-            className="hero-language"
-            type="button"
-            aria-label={`Language: ${language}. Switch to ${language === "English" ? "Hindi" : language === "Hindi" ? "Hinglish" : "English"}`}
-            onClick={() =>
-              setLanguage(
-                language === "English"
-                  ? "Hindi"
-                  : language === "Hindi"
-                    ? "Hinglish"
-                    : "English",
-              )
-            }
-          >
-            <ArrowUpRight
-              className="language-arrow"
-              size={22}
-              aria-hidden="true"
-            />
-            <span className="language-flip" key={language}>
-              <span className="language-eyebrow">Your language</span>
-              <strong>{language === "Hindi" ? "हिन्दी" : language}</strong>
-              <span className="language-description">
-                {language === "Hindi"
-                  ? "एक नया नज़रिया।"
-                  : language === "Hinglish"
-                    ? "Apni baat, apne andaaz mein."
-                    : "A new way to be understood."}
-              </span>
-            </span>
-          </button>
-          <button
-            className="floating-sign sign-hello"
-            type="button"
-            onClick={() =>
-              tryPhrase(
-                greeting === "Namaste"
-                  ? "नमस्ते"
-                  : greeting === "Wassup"
-                    ? "What is up"
-                    : "Hello",
-              )
-            }
-            aria-label={`Try the greeting ${greeting}`}
-          >
-            <Hand strokeWidth={1.25} aria-hidden="true" />
-            <span>{greeting.toUpperCase()}</span>
-            <span className="floating-play">
-              <Play size={13} fill="currentColor" />
-            </span>
-          </button>
-          <button
-            className="floating-sign sign-i"
-            type="button"
-            onClick={() => tryPhrase("I love you")}
-            aria-label="Try signing I love you"
-          >
-            <span>I</span>
-          </button>
-          <div className="hero-bottom-note">
-            <span>Made for a little more connection.</span>
-            <span>Sound on. Eyes open.</span>
-          </div>
-        </section>
+        <LandingHero onTryPhrase={tryPhrase} />
 
         <section className="lp-intro lp-reveal" id="the-idea">
           <span className="lp-kicker">Different ways. Same feeling.</span>
