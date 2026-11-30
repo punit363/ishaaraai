@@ -11,6 +11,9 @@ import {
   Trash2,
 } from "lucide-react";
 import { ThemedSelect } from "./ThemedSelect";
+import { SpellingEditor } from "./SpellingEditor";
+import { eligibleForPlayback, targets } from "@/lib/isl/catalog";
+import { signedCaptions } from "@/lib/isl/translate";
 import { AvatarStage } from "./AvatarStage";
 import {
   currentItem,
@@ -23,10 +26,17 @@ import {
 } from "@/lib/translation/schema";
 import { useVoiceInput } from "@/lib/voice/useVoiceInput";
 
+const hasPlayableSign = Object.keys(targets).some(
+  (id) =>
+    !id.startsWith("phrase/") &&
+    !id.startsWith("LETTER-") &&
+    eligibleForPlayback(id),
+);
+
 const SOURCE_LABELS = {
   groq: "Cloud",
   gemini: "Cloud",
-  "local-fallback": "Local rules",
+  "local-fallback": "Word by word",
 };
 
 export function SigningWorkspace() {
@@ -35,6 +45,7 @@ export function SigningWorkspace() {
   const [progress, setProgress] = useState<{
     id: string;
     value: number;
+    paused: boolean;
   } | null>(null);
   const [cloudAvailable, setCloudAvailable] = useState<boolean | null>(null);
   const [cloudAudio, setCloudAudio] = useState(false);
@@ -137,13 +148,16 @@ export function SigningWorkspace() {
   });
   const finish = useCallback(
     (id: string) => {
-      if (id === replayId) setReplayId(null);
-      else dispatch({ type: "finish", id });
+      if (id === replayId) {
+        dispatch({ type: "replayed", id });
+        setReplayId(null);
+      } else dispatch({ type: "finish", id });
     },
     [replayId],
   );
   const updateProgress = useCallback(
-    (id: string, value: number) => setProgress({ id, value }),
+    (id: string, value: number, paused: boolean) =>
+      setProgress({ id, value, paused }),
     [],
   );
 
@@ -158,7 +172,7 @@ export function SigningWorkspace() {
 
   const replay = (item: QueueItem) => {
     if (!item.result?.gloss.length || active || pending) return;
-    setProgress({ id: item.id, value: 0 });
+    setProgress({ id: item.id, value: 0, paused: false });
     setReplayId(item.id);
   };
 
@@ -171,7 +185,7 @@ export function SigningWorkspace() {
             Ishaara<sup>ai</sup> Studio
           </span>
         </Link>
-        <span className="header-context">Voice to ISL</span>
+        <span className="header-context">Experimental ISL</span>
         <button className="quiet-button clear-button" onClick={clear}>
           <Trash2 size={15} aria-hidden="true" /> Clear session
         </button>
@@ -195,7 +209,9 @@ export function SigningWorkspace() {
               <div className="panel-heading">
                 <div>
                   <h2 id="composer-title">Speak or type</h2>
-                  <p>English, हिन्दी, Hinglish & more · ISL output</p>
+                  <p>
+                    Experimental ISL · Signs recognized words in input order.
+                  </p>
                 </div>
               </div>
               <div className="capture-settings">
@@ -311,8 +327,9 @@ export function SigningWorkspace() {
                 <div className="history-empty">
                   <p>Your conversation starts here.</p>
                   <span>
-                    Each transcript plays in order. Keep speaking while the
-                    avatar signs.
+                    {hasPlayableSign
+                      ? "Each transcript plays in order. Keep speaking while the avatar signs."
+                      : "The ISL signs are awaiting a reference check. You can still transcribe speech and inspect spellings."}
                   </span>
                 </div>
               ) : (
@@ -326,7 +343,9 @@ export function SigningWorkspace() {
                     const fill =
                       isActive && progress?.id === item.id ? progress.value : 0;
                     const status = isActive
-                      ? "Signing"
+                      ? progress?.id === item.id && progress.paused
+                        ? "Paused"
+                        : "Signing"
                       : item.status === "processing"
                         ? "Processing"
                         : item.status === "ready"
@@ -335,9 +354,11 @@ export function SigningWorkspace() {
                             ? item.result?.gloss.length
                               ? "Signed"
                               : "Not signed"
-                            : item.status === "failed"
-                              ? "Failed"
-                              : "Skipped";
+                            : item.status === "edited"
+                              ? "Spelling updated"
+                              : item.status === "failed"
+                                ? "Failed"
+                                : "Skipped";
                     return (
                       <li
                         key={item.id}
@@ -367,13 +388,26 @@ export function SigningWorkspace() {
                                 ? "Audio recording"
                                 : "Transcribing audio…")}
                           </p>
-                          {item.result &&
-                            item.result.unsupportedText.length > 0 && (
+                          {item.result && (
+                            <>
                               <p className="unsigned-text">
-                                Not signed ·{" "}
-                                {item.result.unsupportedText.join(" · ")}
+                                {item.result.gloss.length
+                                  ? "Signing sequence · " +
+                                    signedCaptions(item.result)
+                                  : "No supported sequence available."}
                               </p>
-                            )}
+                              <SpellingEditor
+                                result={item.result}
+                                onApply={(result) =>
+                                  dispatch({
+                                    type: "revise",
+                                    id: item.id,
+                                    result,
+                                  })
+                                }
+                              />
+                            </>
+                          )}
                           {item.error && (
                             <p className="inline-error" role="alert">
                               {item.error}
@@ -389,7 +423,8 @@ export function SigningWorkspace() {
                               <RotateCcw size={14} aria-hidden="true" /> Retry
                             </button>
                           )}
-                          {(item.status === "completed" ||
+                          {(item.status === "edited" ||
+                            item.status === "completed" ||
                             item.status === "skipped") &&
                             Boolean(item.result?.gloss.length) && (
                               <button
@@ -403,7 +438,7 @@ export function SigningWorkspace() {
                                 }
                               >
                                 <RotateCcw size={14} aria-hidden="true" />{" "}
-                                Replay
+                                {item.status === "edited" ? "Play" : "Replay"}
                               </button>
                             )}
                           {isActive && (

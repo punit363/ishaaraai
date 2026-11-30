@@ -404,3 +404,23 @@ body:has(.studio-theme) {
   .studio-theme .sign-caption .field-label { margin: 0; }
   .studio-theme .sign-caption p { font-size: 18px; }
 }
+
+.avatar-controls { flex-wrap: wrap; }
+.spelling-editor {font-size:.83rem;line-height:1.4;}
+.spelling-editor {grid-column:1/-1;}
+.spelling-editor summary {cursor:pointer;}
+.spelling-editor form {display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;padding:.4rem 0;}
+.spelling-editor input {background:#fff9f3;color:#48291c;border:1px solid #d5ab90;border-radius:.45rem;padding:.35rem;max-width:10rem;}
+@media(max-width:760px) {
+  .studio-theme .avatar-controls {gap:.4rem;align-items:center;}
+  .studio-theme .avatar-controls .field-label {font-size:.7rem;}
+  .studio-theme .avatar-controls button {min-height:30px;padding:.25rem .45rem;}
+}
+.sign-caption {display:flex;align-items:center;justify-content:space-between;gap:.65rem;}
+.current-caption {min-width:0;overflow-wrap:anywhere;}
+.stage-transport {display:flex;align-items:center;flex-shrink:0;gap:.6rem;}
+@media(max-width:760px) {
+  .current-caption {display:flex;align-items:center;gap:.5rem;}
+  .studio-theme .stage-transport button {padding:.15rem .3rem;min-height:32px;}
+  .studio-theme .avatar-controls {justify-content:space-between;}
+}

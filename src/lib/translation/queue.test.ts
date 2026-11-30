@@ -71,20 +71,24 @@ describe("translation playback queue", () => {
     expect(queueReducer(state, { type: "finish", id: "first" })).toEqual(state);
   });
 
-  it("replays and retries append as new items without interrupting", () => {
-    let state = [item("first", "ready"), item("failed", "failed")];
-    state = queueReducer(state, { type: "enqueue", item: item("retry") });
+  it("updates the replayed row in place while preserving FIFO order", () => {
+    const original = item("first", "ready");
+    let state = queueReducer([original], { type: "finish", id: "first" });
+    state = queueReducer(state, {
+      type: "revise",
+      id: "first",
+      result: original.result!,
+    });
+    expect(state[0]?.status).toBe("edited");
+    expect(currentItem(state)).toBeUndefined();
     state = queueReducer(state, {
       type: "enqueue",
-      item: item("replay", "ready"),
+      item: item("second", "ready"),
     });
-    expect(state.map((entry) => entry.id)).toEqual([
-      "first",
-      "failed",
-      "retry",
-      "replay",
-    ]);
-    expect(currentItem(state)?.id).toBe("first");
+    state = queueReducer(state, { type: "replayed", id: "first" });
+    expect(state.map((i) => i.id)).toEqual(["first", "second"]);
+    expect(state[0]?.status).toBe("completed");
+    expect(currentItem(state)?.id).toBe("second");
   });
 
   it("empty sign tracks do not stall later items", () => {
