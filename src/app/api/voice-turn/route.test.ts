@@ -17,6 +17,7 @@ describe("voice to ISL vocabulary API", () => {
   beforeEach(() => {
     vi.stubEnv("GROQ_API_KEY", "");
     vi.stubEnv("GEMINI_API_KEY", "");
+    vi.stubEnv("OPENAI_API_KEY", "");
   });
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -24,9 +25,15 @@ describe("voice to ISL vocabulary API", () => {
     vi.restoreAllMocks();
   });
   it("reports cloud availability without exposing keys", async () => {
-    expect(await GET().json()).toEqual({ cloudAudioAvailable: false });
+    expect(await GET().json()).toEqual({
+      cloudAudioAvailable: false,
+      glossPlanningAvailable: false,
+    });
     vi.stubEnv("GROQ_API_KEY", "secret");
-    expect(await GET().json()).toEqual({ cloudAudioAvailable: true });
+    expect(await GET().json()).toEqual({
+      cloudAudioAvailable: true,
+      glossPlanningAvailable: false,
+    });
   });
   it("maps text locally even when cloud providers are configured", async () => {
     vi.stubEnv("GROQ_API_KEY", "secret");

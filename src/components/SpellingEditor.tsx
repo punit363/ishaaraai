@@ -2,6 +2,7 @@
 import { spellingCaption } from "@/lib/isl/catalog";
 import { useState } from "react";
 import { translateISL, type SpellingEdits } from "@/lib/isl/translate";
+import { compileISLPlan } from "@/lib/isl/plan";
 import type { TranslationResult } from "@/lib/translation/schema";
 
 export function SpellingEditor({
@@ -26,7 +27,11 @@ export function SpellingEditor({
               e.preventDefault();
               const next = { ...applied, [s.index]: value };
               setApplied(next);
-              onApply(translateISL(result.transcript, next));
+              onApply(
+                result.plan
+                  ? compileISLPlan(result.transcript, result.plan, next)
+                  : translateISL(result.transcript, next),
+              );
             }}
           >
             <label>

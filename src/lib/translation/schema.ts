@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { ISLCueSchema, ISLPlanSchema } from "../isl/plan-schema";
 
 export const GlossTokenSchema = z.object({
   gloss: z.string().min(1),
   caption: z.string().optional(),
-  cue: z.enum(["plain", "greet", "wh", "polar", "negative"]).optional(),
+  cue: ISLCueSchema.optional(),
   start: z.number().nonnegative(),
   duration: z.number().positive(),
 });
@@ -30,6 +31,8 @@ export const TranslationResultSchema = z.object({
       }),
     )
     .optional(),
-  source: z.enum(["groq", "gemini", "local-fallback"]),
+  source: z.enum(["groq", "gemini", "local-fallback", "openai"]),
+  plan: ISLPlanSchema.optional(),
+  plannerFallback: z.enum(["unavailable", "invalid-output"]).optional(),
 });
 export type TranslationResult = z.infer<typeof TranslationResultSchema>;

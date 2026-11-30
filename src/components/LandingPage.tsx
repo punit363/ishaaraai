@@ -26,11 +26,11 @@ const greetingQuestionReady =
 const FAQS = [
   {
     q: "Which sign language does Ishaara use?",
-    a: "Ishaara is an experimental Indian Sign Language prototype. The studio plays recognized words in input order using user-verified ISL signs. The transcript shows the exact signing sequence.",
+    a: "Ishaara is an experimental Indian Sign Language prototype. When OpenAI is configured, it plans sentence meanings using the available ISL motions. Local word lookup remains available as a fallback. The transcript shows the exact signing sequence.",
   },
   {
     q: "Can I speak in Hindi or Hinglish?",
-    a: "The studio offers English and Hindi browser speech, text and OS dictation. Cloud audio can detect spoken languages automatically when configured. Local translation matches English, Hindi and Hinglish words to the available ISL vocabulary. You can edit the Roman spelling of a name in the studio.",
+    a: "The studio offers English and Hindi browser speech, text and OS dictation. Cloud audio can detect spoken languages automatically when configured. AI planning handles English, Hindi and Hinglish sentence meanings using the available vocabulary. You can edit the Roman spelling of a name in the studio.",
   },
   {
     q: "Do I need to sign up or install anything?",
@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "What happens to my voice and transcripts?",
-    a: "The studio’s queue and transcript history stay in memory until you clear the session or refresh. If cloud processing is configured, audio is sent to the configured transcription provider. The resulting words are matched locally to the ISL vocabulary.",
+    a: "The studio’s queue and transcript history stay in memory until you clear the session or refresh. Cloud audio goes to the configured transcription provider. When OpenAI planning is configured, transcript text is also sent to OpenAI. Without an OpenAI key, text is matched locally to the ISL vocabulary.",
   },
   {
     q: "Can this replace a sign language interpreter?",

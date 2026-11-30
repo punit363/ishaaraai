@@ -183,7 +183,14 @@ export function LandingDemo({
               <button
                 type="button"
                 onClick={() => {
-                  void play(result.transcript);
+                  setProgress(0);
+                  setItem({
+                    id: String(++sequence.current),
+                    input: { transcript: result.transcript },
+                    transcript: result.transcript,
+                    result,
+                    status: "ready",
+                  });
                 }}
                 aria-label="Replay this phrase"
               >
@@ -202,9 +209,10 @@ export function LandingDemo({
             <span style={{ transform: `scaleX(${progress})` }} />
           </div>
           <p>
+            {result?.plannerFallback ? "AI unavailable · Word lookup · " : ""}
             {result
               ? signedCaptions(result)
-              : "Experimental ISL · User-verified signs"}
+              : "Experimental ISL · Reference-linked motions"}
           </p>
         </div>
       </div>

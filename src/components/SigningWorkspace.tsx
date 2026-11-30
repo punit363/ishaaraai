@@ -37,6 +37,7 @@ const SOURCE_LABELS = {
   groq: "Cloud",
   gemini: "Cloud",
   "local-fallback": "Word by word",
+  openai: "AI gloss",
 };
 
 export function SigningWorkspace() {
@@ -48,6 +49,7 @@ export function SigningWorkspace() {
     paused: boolean;
   } | null>(null);
   const [cloudAvailable, setCloudAvailable] = useState<boolean | null>(null);
+  const [glossPlanning, setGlossPlanning] = useState(false);
   const [cloudAudio, setCloudAudio] = useState(false);
   const [language, setLanguage] = useState("en-IN");
   const nextId = useRef(0);
@@ -66,10 +68,12 @@ export function SigningWorkspace() {
         if (!response.ok) throw new Error("Unavailable");
         const data = (await response.json()) as {
           cloudAudioAvailable?: boolean;
+          glossPlanningAvailable?: boolean;
         };
         if (!controller.signal.aborted) {
           const available = data.cloudAudioAvailable === true;
           setCloudAvailable(available);
+          setGlossPlanning(data.glossPlanningAvailable === true);
           setCloudAudio(available);
         }
       })
@@ -210,7 +214,9 @@ export function SigningWorkspace() {
                 <div>
                   <h2 id="composer-title">Speak or type</h2>
                   <p>
-                    Experimental ISL · Signs recognized words in input order.
+                    {glossPlanning
+                      ? "Experimental ISL · AI sentence-to-gloss planning."
+                      : "Experimental ISL · Signs recognized words in input order."}
                   </p>
                 </div>
               </div>
@@ -388,6 +394,9 @@ export function SigningWorkspace() {
                               {status}
                               {item.result
                                 ? ` · ${SOURCE_LABELS[item.result.source]}`
+                                : ""}
+                              {item.result?.plannerFallback
+                                ? " · AI unavailable"
                                 : ""}
                             </span>
                             {isActive && <span>{Math.round(fill * 100)}%</span>}

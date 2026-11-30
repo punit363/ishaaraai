@@ -1,5 +1,6 @@
 import { translateISL } from "@/lib/isl/translate";
 import { TranslationInputSchema } from "@/lib/translation/schema";
+import { InvalidGlossPlan, planWithOpenAI } from "@/lib/translation/openai";
 
 const GROQ_STT_URL = "https://api.groq.com/openai/v1/audio/transcriptions";
 const GEMINI_FLASH_URL =
@@ -93,6 +94,7 @@ async function transcribeWithGemini(
 
 export function GET(): Response {
   return Response.json({
+    glossPlanningAvailable: Boolean(nonEmpty(process.env.OPENAI_API_KEY)),
     cloudAudioAvailable: Boolean(
       nonEmpty(process.env.GROQ_API_KEY) ??
       nonEmpty(process.env.GEMINI_API_KEY),
@@ -162,6 +164,32 @@ export async function POST(req: Request): Promise<Response> {
         },
         { status: 502 },
       );
+  }
+  if (transcript.length > 6000)
+    return Response.json(
+      { error: "Transcript exceeds 6000 characters." },
+      { status: 400 },
+    );
+  if (req.signal.aborted) return new Response(null, { status: 499 });
+  const openaiKey = nonEmpty(process.env.OPENAI_API_KEY);
+  if (openaiKey) {
+    try {
+      const result = await planWithOpenAI(
+        transcript,
+        openaiKey,
+        req.signal,
+        nonEmpty(process.env.OPENAI_GLOSS_MODEL),
+      );
+      if (req.signal.aborted) return new Response(null, { status: 499 });
+      return Response.json(result);
+    } catch (error) {
+      if (req.signal.aborted) return new Response(null, { status: 499 });
+      return Response.json({
+        ...translateISL(transcript),
+        plannerFallback:
+          error instanceof InvalidGlossPlan ? "invalid-output" : "unavailable",
+      });
+    }
   }
   return Response.json(translateISL(transcript));
 }
