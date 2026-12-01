@@ -1,6 +1,6 @@
 # ISL conversation vocabulary
 
-The playable catalog contains 211 lexical entries and 26 letters. This batch adds 168 lexical entries; HOW and its greeting interpretation are also enabled. All entries in the tables below have **enabled without review** decisions, authorized by the project owner on 2026-12-01. This is an experimental vocabulary expansion with original simplified avatar motion studies. It has not received a human reference check or linguistic validation. Earlier decisions are preserved.
+The playable catalog contains 331 lexical entries and 26 letters. The original batch added 168 lexical entries; a later Company entry adds one more. The healthcare expansion adds another 119 entries, documented separately in [Healthcare vocabulary](isl-healthcare.md), plus 27 proposed compositions of existing signs. The owner reported verification of the healthcare batch on 2026-12-01; those 119 lexical decisions are recorded as **user verified sign**, separately from the conversation-table entries below. HOW and its greeting interpretation are also enabled. All entries in the tables below have **enabled without review** decisions, authorized by the project owner on 2026-12-01. This is an experimental vocabulary expansion with original simplified avatar motion studies. It has not received a human reference check or linguistic validation. Earlier decisions are preserved.
 
 ## Source and motion records
 
@@ -9,7 +9,7 @@ The playable catalog contains 211 lexical entries and 26 letters. This batch add
 - Playback decision, source, variant, note and animation revision: [decisions.json](../src/lib/isl/decisions.json), checked against [catalog.ts](../src/lib/isl/catalog.ts).
 - Earlier signs, alphabet references and interpretations: [ISL review](isl-review.md).
 
-Reference distribution: ISLRTC 153, RKMVERI 14, WinVinaya 1. The exact dictionary title is retained as the chosen performance/variant. Regional origin is unspecified for this batch. Sources include meaning explanations, explicitly labelled in the variant; those require particular care when assessing articulation. Reference footage stays on the publisher’s site, with reuse permissions unresolved for every new entry. Only reference links and original motion data ship.
+Conversation-table reference distribution (excluding healthcare): ISLRTC 154, RKMVERI 14, WinVinaya 1. The exact dictionary title is retained as the chosen performance/variant. Regional origin is unspecified for this batch. Sources include meaning explanations, explicitly labelled in the variant; those require particular care when assessing articulation. Reference footage stays on the publisher’s site, with reuse permissions unresolved for every new entry. Only reference links and original motion data ship.
 
 ## Try these inputs
 
@@ -35,7 +35,7 @@ These examples exercise the expanded word mapper across subjects rather than add
 
 ## Current limits and the AI boundary
 
-Word lookup preserves input order outside the curated demo interpretations. This is not a general-purpose ISL sentence translator: function words, tense, gender, classifier constructions, spatial agreement, polysemy and appropriate nonmanual scope remain unresolved. The rig supports simplified handshapes, so the new motions need further articulation checks. There is no claim that 211 entries cover most natural conversations. The [OpenAI planner](openai-isl.md) now proposes meaning-based sequences using only current, playable gloss IDs. Its structural and limited semantic checks do not establish linguistic correctness. The local word mapper remains available as fallback.
+Word lookup preserves input order outside the curated demo interpretations. This is not a general-purpose ISL sentence translator: function words, tense, gender, classifier constructions, spatial agreement, polysemy and appropriate nonmanual scope remain unresolved. The rig supports simplified handshapes, so the new motions need further articulation checks. There is no claim that 331 entries cover most natural conversations. The [OpenAI planner](openai-isl.md) now proposes meaning-based sequences using only current, playable gloss IDs. Its structural and limited semantic checks do not establish linguistic correctness. The local word mapper remains available as fallback.
 
 Multiword aliases use the longest match without crossing punctuation/name boundaries. The English auxiliary “do” before a pronoun or “not” does not become TWO; Hindi दो / standalone “do” still maps to TWO. “mein” / में maps to INSIDE; “main” / मैं maps to SELF. Standalone कल remains ambiguous and unsupported. RIGHT denotes direction, CORRECT denotes correctness, and CAN uses the “Able, can” source instead of the container entry. The configured AI planner is instructed to resolve these senses from context; the listed word-lookup rules describe the local fallback.
 
@@ -48,7 +48,7 @@ Numerals 0–10 have individual entries, including the earlier THREE. Longer uns
 | `WHO` | Who · who · whom · kaun · koun · कौन · किसने | [ISLRTC](https://www.youtube.com/watch?v=O8jMsqDMiRE) · ISLRTC “Who, whom”, selected performance. Regional origin unspecified. |
 | `WHERE` | Where · where · kahan · kahaan · kidhar · कहाँ · कहां · किधर | [ISLRTC](https://www.youtube.com/watch?v=8wgrPnyzpMw) · ISLRTC “Where”, selected performance. Regional origin unspecified. |
 | `WHY` | Why · why · kyun · kyon · क्यों | [ISLRTC](https://www.youtube.com/watch?v=m4fQZijBvjo) · ISLRTC “Why (sign 1)”, selected performance. Regional origin unspecified. |
-| `WHICH` | Which · which · kaunsa · kaunsi · कौन सा · कौन सी | [ISLRTC](https://www.youtube.com/watch?v=H0G_jCcuCWU) · ISLRTC “Which”, selected performance. Regional origin unspecified. |
+| `WHICH` | Which · which · kaunsa · kaunsi · konsi · konsa · konse · kaunse · कौन सा · कौन सी | [ISLRTC](https://www.youtube.com/watch?v=H0G_jCcuCWU) · ISLRTC “Which”, selected performance. Regional origin unspecified. |
 | `HOW-MANY` | How many · how many · kitne · कितने · कितनी | [ISLRTC](https://www.youtube.com/watch?v=kjbYH9I5O4U) · ISLRTC “How many”, selected performance. Regional origin unspecified. |
 | `HOW-MUCH` | How much · how much · kitna · कितना | [ISLRTC](https://www.youtube.com/watch?v=3fh4S64bvM4) · ISLRTC “How much meaning”, selected performance. Regional origin unspecified. |
 
@@ -187,6 +187,7 @@ Numerals 0–10 have individual entries, including the earlier THREE. Longer uns
 
 | Gloss ID | Caption and aliases | Chosen reference / variant |
 | --- | --- | --- |
+| `COMPANY` | Company · company · companies · compani · kampani · kampni · कंपनी · कम्पनी | [ISLRTC](https://www.youtube.com/watch?v=eI4NQgjp5l0) · ISLRTC “Company”, selected performance. Regional origin unspecified. |
 | `HOME` | Home · home · house · ghar · घर | [ISLRTC](https://www.youtube.com/watch?v=U--0FZU2bDg) · ISLRTC “House, home”, selected performance. Regional origin unspecified. |
 | `OFFICE` | Office · office · daftar · दफ्तर · ऑफिस | [ISLRTC](https://www.youtube.com/watch?v=8gAE5cho4ck) · ISLRTC “Office”, selected performance. Regional origin unspecified. |
 | `HOSPITAL` | Hospital · hospital · aspatal · asptal · अस्पताल | [ISLRTC](https://www.youtube.com/watch?v=QPwNEJn87pI) · ISLRTC “Hospital”, selected performance. Regional origin unspecified. |
