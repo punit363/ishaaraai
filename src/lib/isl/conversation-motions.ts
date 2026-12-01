@@ -1,8 +1,15 @@
 // Original motion studies of the dictionary variants recorded in conversation.ts.
-// These enabled experimental studies have not received a human reference check.
+// Playback eligibility and owner verification are recorded per revision in decisions.json.
 import { h, pose, up, front, inward, down, left, right } from "./hand-poses";
+import { healthcareMotions } from "./healthcare-motions";
 
 export const conversationMotions: Record<string, number[][]> = {
+  ...healthcareMotions,
+  COMPANY: [
+    pose(h("c", -8, -16, 16, up, right), h("c", 10, 2, 16, up, left)),
+    pose(h("c", -10, -2, 16, up, right), h("c", 8, -15, 16, up, left)),
+    pose(h("c", -8, -16, 16, up, right), h("c", 10, 2, 16, up, left)),
+  ],
   WHO: [
     pose(h("cup", -7, -17, 15, front, up)),
     pose(h("spread", -6, -13, 17, front, up)),

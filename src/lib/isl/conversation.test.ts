@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { conversationSigns } from "./conversation";
+import { healthcareSigns } from "./healthcare";
 import { conversationMotions } from "./conversation-motions";
 import { decisions, eligibleForPlayback, targets } from "./catalog";
 import { signedCaptions, translateISL } from "./translate";
@@ -18,8 +19,13 @@ describe("expanded conversational ISL library", () => {
       expect(new URL(entry.reference).protocol).toBe("https:");
       expect(entry.publisher).toMatch(/^(ISLRTC|RKMVERI|WinVinaya)$/);
       expect(entry.variant).toContain("Regional origin unspecified");
-      expect(decisions[id]?.status).toBe("enabled without review");
-      expect(decisions[id]?.note).toContain("no human reference-check");
+      if (Object.hasOwn(healthcareSigns, id)) {
+        expect(decisions[id]?.status).toBe("user verified sign");
+        expect(decisions[id]?.note).toContain("Owner reported");
+      } else {
+        expect(decisions[id]?.status).toBe("enabled without review");
+        expect(decisions[id]?.note).toContain("no human reference-check");
+      }
     }
   });
 
@@ -71,6 +77,10 @@ describe("expanded conversational ISL library", () => {
   });
 
   it.each([
+    [
+      "konsi company mein kaam krte ho?",
+      ["WHICH", "COMPANY", "INSIDE", "WORK"],
+    ],
     ["Please help me", ["PLEASE", "HELP", "SELF"]],
     ["मुझे मदद चाहिए", ["SELF", "HELP", "WANT"]],
     ["aap meri madad kijiye", ["YOU", "SELF", "HELP"]],

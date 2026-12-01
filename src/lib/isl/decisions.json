@@ -2035,5 +2035,845 @@
     "source": "https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/",
     "variant": "Proposed demo interpretation using linked ISLRTC variants. Requires sequence review.",
     "note": "Enabled at the project owner’s explicit request on 2026-12-01 to expand the playable library without awaiting approval. Original experimental motion study; no human reference-check or linguistic validation is claimed. Reference media reuse permission is unresolved; only a link is stored."
+  },
+  "COMPANY": {
+    "revision": "6e3425e4",
+    "status": "enabled without review",
+    "source": "https://www.youtube.com/watch?v=eI4NQgjp5l0",
+    "variant": "ISLRTC “Company”, selected performance. Regional origin unspecified.",
+    "note": "Enabled under the owner’s 2026-12-01 authorization to expand the basic conversation library without awaiting approval. Original experimental Company motion study linked to the ISLRTC performance; no human reference-check or linguistic validation is claimed. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "NURSE": {
+    "revision": "35b1bb74",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=IBYqJ-C2FsA",
+    "variant": "ISLRTC “Nurse (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SURGEON": {
+    "revision": "de57dfd4",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=IijA65GKXKc",
+    "variant": "ISLRTC “Surgeon (sign 2)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DENTIST": {
+    "revision": "4392ac4",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=f3G5CkpxwU0",
+    "variant": "ISLRTC “Dentist”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "PHARMACIST": {
+    "revision": "1357ea58",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=k-WaxvAgxrU",
+    "variant": "ISLRTC “Pharmacist”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "INTERPRETER": {
+    "revision": "c8b51853",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=IctKxBrrjJI",
+    "variant": "ISLRTC “Interpret, interpreter”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "THERAPIST": {
+    "revision": "b7d2762b",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=hE7vldqpDGk",
+    "variant": "ISLRTC “Therapist”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "APPOINTMENT": {
+    "revision": "41f24a2f",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=c4HojUA2FGE",
+    "variant": "ISLRTC “Appointment (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "PRESCRIPTION": {
+    "revision": "70f4dd2d",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=nT_QwhsDXR0",
+    "variant": "ISLRTC “Prescription (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "QUEUE": {
+    "revision": "1312694f",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=4mzBkoNvj34",
+    "variant": "ISLRTC “Queue”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "BILL": {
+    "revision": "2ca0e0ee",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=TPdAyuJYQtE",
+    "variant": "ISLRTC “Bill (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "RECEIPT": {
+    "revision": "1f2cadfd",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=0PwKF0pTwpg",
+    "variant": "ISLRTC “Receipt”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "REPORT": {
+    "revision": "8d358a9a",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=CasOkkSNwmA",
+    "variant": "ISLRTC “Report”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DOCUMENT": {
+    "revision": "74e6b572",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=pNiWeRZM59o",
+    "variant": "ISLRTC “Document”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "INSURANCE": {
+    "revision": "64b68796",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=wFVLswbyZOc",
+    "variant": "ISLRTC “Insurance”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "WARD": {
+    "revision": "36cec69b",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=3KqRPRIn4Ww",
+    "variant": "ISLRTC “Ward”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "CLINIC": {
+    "revision": "361dd395",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=D20jrJs_BNQ",
+    "variant": "RKMVERI “Clinic”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "LAB": {
+    "revision": "fe7d7be0",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=2HZkAQx4QXg",
+    "variant": "RKMVERI “Laboratary”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "AMBULANCE": {
+    "revision": "2147d713",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=RQEHiQQ25bY",
+    "variant": "RKMVERI “Ambulance”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "EMERGENCY": {
+    "revision": "3899e54",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=hnwJMWsU8tg",
+    "variant": "ISLRTC “Emergency”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "ACCIDENT": {
+    "revision": "5e4a5e16",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Ykv_2L4-7RY",
+    "variant": "ISLRTC “Accident”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "COUGH": {
+    "revision": "5955b154",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=w163zAc0RYM",
+    "variant": "ISLRTC “Cough”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "COMMON-COLD": {
+    "revision": "fb95a3b6",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=UoONuBxuPLg",
+    "variant": "RKMVERI “Cold”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "HEADACHE": {
+    "revision": "5947515d",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=u3ob1cSy0fk",
+    "variant": "ISLRTC “Headache”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "VOMIT": {
+    "revision": "73f1f72e",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=NMnARovUYLw",
+    "variant": "RKMVERI “Vomit”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DIZZY": {
+    "revision": "c587bc8d",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Mr30rM7vf4Q",
+    "variant": "ISLRTC “Dizzy”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "FAINT": {
+    "revision": "615ae6ee",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=eHn7-E8j3II",
+    "variant": "ISLRTC “Faint, pass out, lose consciousness”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SWELLING": {
+    "revision": "3715a4c7",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=GEhDb55rdFc",
+    "variant": "ISLRTC “Swelling”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "ALLERGY": {
+    "revision": "fe5c65a1",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=q_HxcWofEZU",
+    "variant": "ISLRTC “Allergy”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "WEAK": {
+    "revision": "b333b7de",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=KtYQWbd8c2c",
+    "variant": "ISLRTC “Weak (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DIARRHEA": {
+    "revision": "a0f2dd77",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=XWwz6oS8uz8",
+    "variant": "ISLRTC “Diarrhea”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "CONSTIPATION": {
+    "revision": "491fb43c",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=5xu0SuMmNYs",
+    "variant": "ISLRTC “Constipation”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SNEEZE": {
+    "revision": "cb82bf33",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=ATKh95NOBbY",
+    "variant": "ISLRTC “Sneeze”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SWEAT": {
+    "revision": "5316af74",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=YYMy75KpmJk",
+    "variant": "ISLRTC “Sweat”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SYMPTOM": {
+    "revision": "c13cfc0d",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=X7ztn5I1EIc",
+    "variant": "ISLRTC “Symptom”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "INJURY": {
+    "revision": "e462428e",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=xSAoWBeLvfo",
+    "variant": "ISLRTC “Injury”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DEHYDRATION": {
+    "revision": "32b665be",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Ph_mrqzaFY0",
+    "variant": "ISLRTC “Dehydration”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "BREATHE": {
+    "revision": "b5077d5f",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=2praG1zS_-c",
+    "variant": "RKMVERI “Breathe”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "CHEST": {
+    "revision": "e677ec4c",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=ddanfdSlKGA",
+    "variant": "RKMVERI “Chest”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "HEART": {
+    "revision": "920cb214",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=BlLdXC8n5Ao",
+    "variant": "ISLRTC “Heart”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "HEAD": {
+    "revision": "3e070156",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=nD1AtvfpjBo",
+    "variant": "ISLRTC “Head”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "EYE": {
+    "revision": "9648e6e5",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=w0Z2yfGcCW8",
+    "variant": "ISLRTC “Eye”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "EAR": {
+    "revision": "37424986",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=3jg1TpRzkGs",
+    "variant": "ISLRTC “Ear”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "NOSE": {
+    "revision": "e08d674e",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=dnZlTBG5Taw",
+    "variant": "ISLRTC “Nose”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "MOUTH": {
+    "revision": "2b1a055a",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=oYwBPKBX2kE",
+    "variant": "ISLRTC “Mouth”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "TOOTH": {
+    "revision": "6f31ebf5",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=BJPt1ZgaZ9g",
+    "variant": "ISLRTC “Tooth”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "THROAT": {
+    "revision": "a8f69e11",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Bc5uO2zRNJA",
+    "variant": "ISLRTC “Throat”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "NECK": {
+    "revision": "499c5ada",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=EQwPLL2v2bU",
+    "variant": "ISLRTC “Neck (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SHOULDER": {
+    "revision": "b9ef1670",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=9s0V6jNblj8",
+    "variant": "ISLRTC “Shoulder”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "ARM": {
+    "revision": "f058308a",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=c6-NB5Yrrdo",
+    "variant": "ISLRTC “Arm”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "ELBOW": {
+    "revision": "26c617f6",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=1pTz3GSNi6w",
+    "variant": "RKMVERI “Elbow”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "HAND": {
+    "revision": "b854ba31",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=GhYMzZZMMJw",
+    "variant": "RKMVERI “Hand”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SKIN": {
+    "revision": "5eeb61ed",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=V2dauMpeZ1c",
+    "variant": "ISLRTC “Skin”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "BONE": {
+    "revision": "a4e5d84e",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=jLr6GA-anhg",
+    "variant": "ISLRTC “Bone”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "BLOOD": {
+    "revision": "4023fc7d",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=_z-Ry3er2_k",
+    "variant": "ISLRTC “Blood”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "URINE": {
+    "revision": "2e4dca0d",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=muZYTR0Snk4",
+    "variant": "ISLRTC “Urine”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "KIDNEY": {
+    "revision": "55475b55",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=AFI9CRiFC5s",
+    "variant": "ISLRTC “Kidney”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "LIVER": {
+    "revision": "2b329ec3",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=ExfVE2XfMis",
+    "variant": "ISLRTC “Liver”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "LUNG": {
+    "revision": "8d0108b5",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=-E4GWSv9Wt0",
+    "variant": "ISLRTC “Lung”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "BRAIN": {
+    "revision": "9cb7df4e",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=G7LqVtoayeo",
+    "variant": "ISLRTC “Brain”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DIABETES": {
+    "revision": "9ac24dca",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=hfmljrmlZ6k",
+    "variant": "ISLRTC “Diabetes (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "ASTHMA": {
+    "revision": "8dea35de",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=wKzWwmm8bgE",
+    "variant": "ISLRTC “Asthma”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "CANCER": {
+    "revision": "b3405e2b",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=FhLhoQ5l9iY",
+    "variant": "ISLRTC “Cancer”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "INFECTION": {
+    "revision": "a22dc451",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=50Age2AKB6g",
+    "variant": "ISLRTC “Infection”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "WOUND": {
+    "revision": "d0b4e653",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=bZtx6IdpY40",
+    "variant": "ISLRTC “Wound”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "BURN": {
+    "revision": "77b41e8",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=KoMeOserJ2M",
+    "variant": "ISLRTC “Burn”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "PREGNANCY": {
+    "revision": "79b10f84",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=DHn3yAr0DqI",
+    "variant": "ISLRTC “Pregnancy”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "MENSTRUATION": {
+    "revision": "ddfc9130",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=4ILXbXTUUp4",
+    "variant": "ISLRTC “Menstruation, menses, menstrual cycle, periods”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DENGUE": {
+    "revision": "91e44bcb",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=oH5IJ53C4Nk",
+    "variant": "ISLRTC “Dengue”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "TUBERCULOSIS": {
+    "revision": "9e74909d",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=mt-YaWX0jVs",
+    "variant": "ISLRTC “Tuberculosis”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "JAUNDICE": {
+    "revision": "d580636",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=SJxqZH9B3zw",
+    "variant": "ISLRTC “Jaundice”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "FLU": {
+    "revision": "e4344464",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=_P4bfLS4TnU",
+    "variant": "ISLRTC “Influenza flu”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "CHRONIC-ILLNESS": {
+    "revision": "bb599dd7",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=uHMNUWk8UAM",
+    "variant": "ISLRTC “Chronic illness”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "INJECTION": {
+    "revision": "d4c2a237",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=kVdAvzdWoO8",
+    "variant": "ISLRTC “Injection”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "TABLET": {
+    "revision": "3787183e",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=kJc7lHoG_kk",
+    "variant": "ISLRTC “Tablet”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SYRUP": {
+    "revision": "cd2bd81e",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Kb7-MXZSVX0",
+    "variant": "ISLRTC “Syrup”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "BANDAGE": {
+    "revision": "36cc1daa",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=VVWDCpJzgWw",
+    "variant": "ISLRTC “Bandage”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DRESSING": {
+    "revision": "9f52a96f",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=_r_z0G_jOmc",
+    "variant": "ISLRTC “Dressing”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "ANTISEPTIC": {
+    "revision": "5abfe1e2",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=nZeBIGxgMGs",
+    "variant": "ISLRTC “Antiseptic”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "VACCINE": {
+    "revision": "df6f3be7",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=hwZ8qJXN0bs",
+    "variant": "ISLRTC “Vaccine”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "VACCINATION": {
+    "revision": "56a332d3",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=av2EdOGH_JA",
+    "variant": "ISLRTC “Vaccination”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "THERMOMETER": {
+    "revision": "f26299c3",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=uuzch67c-xE",
+    "variant": "ISLRTC “Thermometer (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "TEMPERATURE": {
+    "revision": "ee753e6a",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=TJeHXGVDCms",
+    "variant": "ISLRTC “Temperature”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "BLOOD-PRESSURE": {
+    "revision": "af63607",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Gulb5Hhq5Qg",
+    "variant": "ISLRTC “Blood pressure”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "MASK": {
+    "revision": "83a11f77",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=EOuHmH463jw",
+    "variant": "ISLRTC “Mask”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "STETHOSCOPE": {
+    "revision": "c940da25",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=W2QntLcj2K0",
+    "variant": "ISLRTC “Stethoscope”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SAMPLE": {
+    "revision": "b23b003f",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=v_Tlxkgwzug",
+    "variant": "ISLRTC “Sample”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "PULSE": {
+    "revision": "35479d15",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=l_ua5q91-gw",
+    "variant": "ISLRTC “Pulse”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "X-RAY": {
+    "revision": "285fdbce",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=MIal50cVwM0",
+    "variant": "RKMVERI “X-ray”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "WASH-HANDS": {
+    "revision": "7aae67d8",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Ygj0IRouWKg",
+    "variant": "ISLRTC “Wash (hands)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SOAP": {
+    "revision": "b0eb8e0d",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=hurQiZ-f8WI",
+    "variant": "ISLRTC “Soap”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "REST": {
+    "revision": "31255f5",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=toUWm42fWKk",
+    "variant": "ISLRTC “Rest”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "EXERCISE": {
+    "revision": "ada3b076",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=Mqa0sDOMArQ",
+    "variant": "ISLRTC “Exercise”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SWALLOW-FOOD": {
+    "revision": "8504dc7f",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=30OIyeGhcQM",
+    "variant": "ISLRTC “Swallow (food)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SWALLOW-LIQUID": {
+    "revision": "d66b1300",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=xEp-ufgrq-g",
+    "variant": "ISLRTC “Swallow (liquids)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "CHEW": {
+    "revision": "1343fc5e",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=ogf_2vM171U",
+    "variant": "ISLRTC “Chew”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "CONTINUE": {
+    "revision": "d1afa9fc",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=tnQmQCzJKfI",
+    "variant": "ISLRTC “Continue, carry on”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DANGER": {
+    "revision": "acbb8bb9",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=YFrtVUeFoe4",
+    "variant": "ISLRTC “Danger, hazard, peril”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "GLOVES": {
+    "revision": "1d49d3d1",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=E4hL5jUFwCk",
+    "variant": "ISLRTC “Gloves (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "WEAR": {
+    "revision": "b2fcb6ec",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=qoU45G2WmsE",
+    "variant": "ISLRTC “Wear”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "CHECK": {
+    "revision": "95d5ac2e",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=eOo4wgUNWXg",
+    "variant": "ISLRTC “Check, look at, scrutinize”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "CONSENT": {
+    "revision": "60020196",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=QtR5-M2w3RQ",
+    "variant": "ISLRTC “Agree, concur, consent”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "CHANGE": {
+    "revision": "c66dea83",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=NGfUhD-kG1M",
+    "variant": "ISLRTC “Change”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "RETURN": {
+    "revision": "f84c4f21",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=eqziG6VXoEg",
+    "variant": "ISLRTC “Return”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DAILY": {
+    "revision": "cff90647",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=4onhprzwUMw",
+    "variant": "ISLRTC “Daily, everyday”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "ADDRESS": {
+    "revision": "5d255af2",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=fFrKd1qI9ZM",
+    "variant": "ISLRTC “Address (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DATE": {
+    "revision": "d26cc29f",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=sSvBHFI6AOk",
+    "variant": "ISLRTC “Date (when)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "SIGNATURE": {
+    "revision": "4e6b52af",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=1NqEYBhtmZE",
+    "variant": "ISLRTC “Signature, sign”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "HEALTH": {
+    "revision": "68e420f5",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=L4hUGjBoHhM",
+    "variant": "ISLRTC “Health”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "DIET": {
+    "revision": "258967b7",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=aF7X0ClwZVg",
+    "variant": "ISLRTC “Diet (sign 1)”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "HYGIENE": {
+    "revision": "263643d5",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=1T-rlcPbebo",
+    "variant": "ISLRTC “Hygiene sign 1”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "WHEELCHAIR": {
+    "revision": "726a4dbc",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=xzdhAz1xO1g",
+    "variant": "ISLRTC “Wheel chair”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "STRETCHER": {
+    "revision": "3f2daaf3",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=SSPeZdeWDg0",
+    "variant": "ISLRTC “Stretcher”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "FIRST-AID": {
+    "revision": "e358e0b4",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=U3il9YoBvyw",
+    "variant": "ISLRTC “First aid”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "AFRAID": {
+    "revision": "e3b963f6",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=1wTikbR4vsE",
+    "variant": "ISLRTC “Afraid, scared”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "ANXIOUS": {
+    "revision": "50b07569",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=VBM4ss11k-k",
+    "variant": "ISLRTC “Anxious”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "IMPROVE": {
+    "revision": "ac2d9b27",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=QgYKWHx9Pis",
+    "variant": "ISLRTC “Improve”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "WEIGHT": {
+    "revision": "29151f6a",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=yILMZMP70c0",
+    "variant": "RKMVERI “Weight”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "HEIGHT": {
+    "revision": "72cc017e",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=M2-VL8wZK6M",
+    "variant": "ISLRTC “Height sign 1”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
+  },
+  "BED-REST": {
+    "revision": "c7661583",
+    "status": "user verified sign",
+    "source": "https://www.youtube.com/watch?v=rw8hYbppJmg",
+    "variant": "ISLRTC “Bed rest”, selected performance. Regional origin unspecified.",
+    "note": "Owner reported “i have verified these” in chat on 2026-12-01 for the healthcare expansion. This records owner verification of this exact animation revision, not independent professional, linguistic or clinical validation. The original motion study was informed by reference stills. Reference footage reuse permission remains unresolved; only a link is stored."
   }
 }

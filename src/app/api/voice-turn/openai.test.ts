@@ -114,6 +114,57 @@ describe("OpenAI sentence-to-ISL route", () => {
     );
   });
 
+  it("plans healthcare meanings using the expanded allowlist and preserves medicine negation", async () => {
+    const transcript = "खाने से पहले दवा नहीं";
+    const ids = ["FOOD", "BEFORE", "MEDICINE", "NEG"];
+    const network = vi.fn().mockResolvedValue(
+      Response.json(
+        output({
+          clauses: [
+            {
+              text: transcript,
+              cue: "negative",
+              units: ids.map((gloss) => ({ gloss, text: null })),
+            },
+          ],
+        }),
+      ),
+    );
+    vi.stubGlobal("fetch", network);
+    const result = TranslationResultSchema.parse(
+      await (await POST(input(transcript))).json(),
+    );
+    expect(result.source).toBe("openai");
+    expect(result.gloss.map((token) => token.gloss.slice(4))).toEqual(ids);
+    const prompt = providerBody(network.mock.calls).input[0]!.content;
+    expect(prompt).toContain("ALLERGY = Allergy");
+    expect(prompt).toContain("BLOOD-PRESSURE = Blood pressure");
+    expect(prompt).toContain("Blood test = BLOOD CHECK");
+    expect(prompt).toContain(
+      "COMMON-COLD means the illness; COLD is temperature",
+    );
+    expect(prompt).toContain("never diagnose");
+    expect(prompt).toContain("entire affected instruction as $UNKNOWN");
+  });
+
+  it("retains healthcare compositions when the provider is unavailable", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response(null, { status: 503 })),
+    );
+    const result = TranslationResultSchema.parse(
+      await (await POST(input("मुझे खून की जांच चाहिए"))).json(),
+    );
+    expect(result.source).toBe("local-fallback");
+    expect(result.plannerFallback).toBe("unavailable");
+    expect(result.gloss.map((token) => token.gloss.slice(4))).toEqual([
+      "SELF",
+      "BLOOD",
+      "CHECK",
+      "WANT",
+    ]);
+  });
+
   it.each([401, 429, 500])(
     "uses clearly labelled local playback after provider HTTP %i",
     async (status) => {
@@ -139,6 +190,15 @@ describe("OpenAI sentence-to-ISL route", () => {
   );
 
   it.each([
+    output({
+      clauses: [
+        {
+          text: "I want water",
+          cue: "plain",
+          units: [{ gloss: "WATER", text: "water" }],
+        },
+      ],
+    }),
     output({
       clauses: [
         { ...plan.clauses[0], units: [{ gloss: "ASL:HELLO", text: null }] },

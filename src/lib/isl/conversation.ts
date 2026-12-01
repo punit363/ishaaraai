@@ -1,5 +1,7 @@
 // Stable ISL gloss IDs and multilingual aliases for the conversation library.
 // References identify the selected variant. Original motion data lives in conversation-motions.ts.
+import { healthcareSigns } from "./healthcare";
+
 export interface ConversationSign {
   caption: string;
   category: string;
@@ -9,6 +11,24 @@ export interface ConversationSign {
   variant: string;
 }
 export const conversationSigns: Record<string, ConversationSign> = {
+  ...healthcareSigns,
+  COMPANY: {
+    caption: "Company",
+    category: "Places",
+    aliases: [
+      "company",
+      "companies",
+      "compani",
+      "kampani",
+      "kampni",
+      "कंपनी",
+      "कम्पनी",
+    ],
+    reference: "https://www.youtube.com/watch?v=eI4NQgjp5l0",
+    publisher: "ISLRTC",
+    variant:
+      "ISLRTC “Company”, selected performance. Regional origin unspecified.",
+  },
   WHO: {
     caption: "Who",
     category: "Questions",
@@ -39,7 +59,17 @@ export const conversationSigns: Record<string, ConversationSign> = {
   WHICH: {
     caption: "Which",
     category: "Questions",
-    aliases: ["which", "kaunsa", "kaunsi", "कौन सा", "कौन सी"],
+    aliases: [
+      "which",
+      "kaunsa",
+      "kaunsi",
+      "konsi",
+      "konsa",
+      "konse",
+      "kaunse",
+      "कौन सा",
+      "कौन सी",
+    ],
     reference: "https://www.youtube.com/watch?v=H0G_jCcuCWU",
     publisher: "ISLRTC",
     variant:

@@ -3,6 +3,7 @@ import { L_LOW, sp } from "../avatar/rig";
 
 type Vec = [number, number, number];
 type Shape =
+  | "c"
   | "flat"
   | "spread"
   | "index"
@@ -26,6 +27,7 @@ const straight = [0, 3, 3, 2],
   bent = [0, 70, 80, 45],
   curved = [0, 30, 35, 22];
 const extended: Record<Shape, number[][]> = {
+  c: Array.from({ length: 4 }, () => [0, 35, 50, 25]),
   flat: [straight, straight, straight, straight],
   spread: [
     [-13, 2, 2, 2],
@@ -70,6 +72,7 @@ function handPose(
   const [i, m, r, k] = extended[shape];
   const t = [
     "angle",
+    "c",
     "thumb",
     "u",
     "spread",

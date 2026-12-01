@@ -8,6 +8,25 @@ export const ISLCueSchema = z.enum([
   "negative",
 ]);
 // $NAME spells automatically; $UNKNOWN requires the existing explicit spelling option.
+const spellingGlosses = ["$NAME", "$UNKNOWN"] as const;
+const unitSchema = z.union([
+  z
+    .object({
+      gloss: z
+        .string()
+        .min(1)
+        .max(80)
+        .refine((id) => !spellingGlosses.some((reserved) => id === reserved)),
+      text: z.null(),
+    })
+    .strict(),
+  z
+    .object({
+      gloss: z.enum(spellingGlosses),
+      text: z.string().trim().min(1).max(6000),
+    })
+    .strict(),
+]);
 export const ISLPlanSchema = z
   .object({
     clauses: z
@@ -16,17 +35,7 @@ export const ISLPlanSchema = z
           .object({
             text: z.string().trim().min(1).max(6000),
             cue: ISLCueSchema,
-            units: z
-              .array(
-                z
-                  .object({
-                    gloss: z.string().min(1).max(80),
-                    text: z.string().trim().min(1).max(6000).nullable(),
-                  })
-                  .strict(),
-              )
-              .min(1)
-              .max(128),
+            units: z.array(unitSchema).min(1).max(128),
           })
           .strict(),
       )
@@ -63,16 +72,26 @@ export function planFormat(ids: string[]) {
                 minItems: 1,
                 maxItems: 128,
                 items: {
-                  type: "object",
-                  additionalProperties: false,
-                  required: ["gloss", "text"],
-                  properties: {
-                    gloss: {
-                      type: "string",
-                      enum: [...ids, "$NAME", "$UNKNOWN"],
+                  anyOf: [
+                    {
+                      type: "object",
+                      additionalProperties: false,
+                      required: ["gloss", "text"],
+                      properties: {
+                        gloss: { type: "string", enum: ids },
+                        text: { type: "null" },
+                      },
                     },
-                    text: { type: ["string", "null"] },
-                  },
+                    {
+                      type: "object",
+                      additionalProperties: false,
+                      required: ["gloss", "text"],
+                      properties: {
+                        gloss: { type: "string", enum: [...spellingGlosses] },
+                        text: { type: "string", minLength: 1, maxLength: 6000 },
+                      },
+                    },
+                  ],
                 },
               },
             },

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { compileISLPlan, playableVocabulary } from "./plan";
 import { decisions, targets } from "./catalog";
 import { signedCaptions } from "./translate";
-import { planFormat, type ISLPlan } from "./plan-schema";
+import { ISLPlanSchema, planFormat, type ISLPlan } from "./plan-schema";
 
 function plan(
   text: string,
@@ -19,6 +19,30 @@ const ids = (result: ReturnType<typeof compileISLPlan>) =>
   result.gloss.map((token) => token.gloss.slice(4));
 
 describe("validated ISL sentence plans", () => {
+  it("rejects the mixed lexical/spelling payload returned for the Hinglish car question at the schema boundary", () => {
+    const observed = {
+      clauses: [
+        {
+          text: "kya aapke pas car h?",
+          cue: "wh",
+          units: [
+            { gloss: "YOU", text: null },
+            { gloss: "HAVE", text: null },
+            { gloss: "CAR", text: "car" },
+            { gloss: "WHAT", text: null },
+          ],
+        },
+      ],
+    };
+    expect(ISLPlanSchema.safeParse(observed).success).toBe(false);
+    const valid = plan("kya aapke pas car h?", ["YOU", "CAR", "HAVE"], "polar");
+    expect(ISLPlanSchema.safeParse(valid).success).toBe(true);
+    expect(
+      compileISLPlan("kya aapke pas car h?", valid).gloss.every(
+        (token) => token.cue === "polar",
+      ),
+    ).toBe(true);
+  });
   it("compiles meaning order rather than input word order with locally owned timing", () => {
     const result = compileISLPlan(
       "I want water",
@@ -106,8 +130,12 @@ describe("validated ISL sentence plans", () => {
     const fabricated = plan("My name is Sara", []);
     fabricated.clauses[0]!.units = [{ gloss: "$NAME", text: "Alex" }];
     expect(() => compileISLPlan("My name is Sara", fabricated)).toThrow();
-    fabricated.clauses[0]!.units = [{ gloss: "NAME", text: "Sara" }];
-    expect(() => compileISLPlan("My name is Sara", fabricated)).toThrow();
+    const nonNullLexical = {
+      clauses: [
+        { ...fabricated.clauses[0], units: [{ gloss: "NAME", text: "Sara" }] },
+      ],
+    };
+    expect(() => compileISLPlan("My name is Sara", nonNullLexical)).toThrow();
     const reordered = {
       clauses: [
         plan("Water", ["WATER"]).clauses[0]!,
@@ -189,7 +217,7 @@ describe("validated ISL sentence plans", () => {
 
   it("advertises only currently playable lexical IDs in the strict provider schema", () => {
     const vocab = playableVocabulary();
-    expect(vocab.length).toBe(211);
+    expect(vocab.length).toBe(331);
     expect(
       vocab.every(
         ({ id }) => !id.startsWith("LETTER-") && !id.startsWith("phrase/"),
@@ -201,11 +229,14 @@ describe("validated ISL sentence plans", () => {
     ]);
     const format = planFormat(vocab.map(({ id }) => id));
     expect(format.strict).toBe(true);
-    const allowed =
-      format.schema.properties.clauses.items.properties.units.items.properties
-        .gloss.enum;
+    const branches =
+      format.schema.properties.clauses.items.properties.units.items.anyOf;
+    const allowed = branches[0]!.properties.gloss.enum;
     expect(allowed).toContain("WATER");
-    expect(allowed).toContain("$NAME");
+    expect(allowed).not.toContain("$NAME");
     expect(allowed).not.toContain("LETTER-A");
+    expect(branches[0]!.properties.text).toEqual({ type: "null" });
+    expect(branches[1]!.properties.gloss.enum).toEqual(["$NAME", "$UNKNOWN"]);
+    expect(branches[1]!.properties.text.type).toBe("string");
   });
 });

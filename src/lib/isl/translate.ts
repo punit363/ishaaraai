@@ -9,6 +9,7 @@ import {
 } from "./catalog";
 import { demoVocabulary, findReceptionDemo } from "./demo";
 import { conversationSigns } from "./conversation";
+import { healthcareExpressions } from "./healthcare-expressions";
 import { romanize } from "../translation/hindi";
 import type { TranslationResult } from "../translation/schema";
 
@@ -16,7 +17,7 @@ const normalize = (text: string) =>
   text.normalize("NFC").toLowerCase().replace(/[’‘]/g, "'");
 
 // Reuse the dictionary aliases for standalone nouns, greetings and responses.
-const vocabulary = new Map<string, string>();
+const vocabulary = new Map<string, string | string[]>();
 for (const [id, sign] of Object.entries(conversationSigns)) {
   for (const alias of sign.aliases) vocabulary.set(normalize(alias), id);
 }
@@ -80,11 +81,17 @@ for (const [sign, words] of Object.entries({
   for (const word of words) vocabulary.set(word, sign);
 }
 
+for (const expression of healthcareExpressions) {
+  for (const alias of expression.aliases)
+    vocabulary.set(normalize(alias), expression.signs);
+}
+
 interface Word {
   text: string;
   sign?: string;
   name?: boolean;
   digits?: string[];
+  sequence?: string[];
 }
 const maxAliasWords = Math.max(
   ...Array.from(vocabulary.keys(), (alias) => alias.split(" ").length),
@@ -151,7 +158,9 @@ function wordsIn(transcript: string): Word[] {
         const text = sentence.slice(token.index, last.index + last[0].length);
         const sign = vocabulary.get(normalize(text).replace(/\s+/g, " "));
         if (!sign) continue;
-        words.push({ text, sign });
+        words.push(
+          Array.isArray(sign) ? { text, sequence: sign } : { text, sign },
+        );
         i += size - 1;
         matched = true;
         break;
@@ -207,52 +216,58 @@ export function translateISL(
     return result;
   }
   let cursor = 0;
-  wordsIn(transcript).forEach(({ text, sign, name, digits }, index) => {
-    const latin = edits[index] ?? suggestedSpelling(text);
-    const spelling = (!sign && !digits) || name;
-    if (spelling) {
-      result.spellings!.push({
-        index,
-        original: text,
-        latin,
-        kind: name ? "name" : "term",
-      });
-    }
-    const ids = spelling ? withLetters(["$SPELL"], latin) : (digits ?? [sign!]);
-    const allowedSpelling = !!name || Object.hasOwn(edits, index);
-    if (
-      !ids.length ||
-      (spelling &&
-        (!allowedSpelling ||
-          latin.length > 64 ||
-          !/^[A-Z]+(?: [A-Z]+)*$/.test(latin))) ||
-      ids.some((id) => !eligibleForPlayback(id, approvals))
-    ) {
-      result.unsupportedText.push(text);
-      return;
-    }
-    const cue =
-      sign === "NEG"
-        ? "negative"
-        : [
-              "WHO",
-              "WHAT",
-              "WHERE",
-              "WHY",
-              "WHEN",
-              "WHICH",
-              "HOW",
-              "HOW-MANY",
-              "HOW-MUCH",
-            ].includes(sign ?? "")
-          ? "wh"
-          : ["GREET", "THANKS", "BYE", "WELCOME"].includes(sign ?? "")
-            ? "greet"
-            : "plain";
-    const track = trackFor(ids, cue, spelling ? latin : "");
-    result.gloss.push(...track.map((t) => ({ ...t, start: t.start + cursor })));
-    cursor += track.reduce((sum, t) => sum + t.duration, 0) + 0.18;
-  });
+  wordsIn(transcript).forEach(
+    ({ text, sign, name, digits, sequence }, index) => {
+      const latin = edits[index] ?? suggestedSpelling(text);
+      const spelling = (!sign && !digits && !sequence) || name;
+      if (spelling) {
+        result.spellings!.push({
+          index,
+          original: text,
+          latin,
+          kind: name ? "name" : "term",
+        });
+      }
+      const ids = spelling
+        ? withLetters(["$SPELL"], latin)
+        : (digits ?? sequence ?? [sign!]);
+      const allowedSpelling = !!name || Object.hasOwn(edits, index);
+      if (
+        !ids.length ||
+        (spelling &&
+          (!allowedSpelling ||
+            latin.length > 64 ||
+            !/^[A-Z]+(?: [A-Z]+)*$/.test(latin))) ||
+        ids.some((id) => !eligibleForPlayback(id, approvals))
+      ) {
+        result.unsupportedText.push(text);
+        return;
+      }
+      const cue =
+        sign === "NEG"
+          ? "negative"
+          : [
+                "WHO",
+                "WHAT",
+                "WHERE",
+                "WHY",
+                "WHEN",
+                "WHICH",
+                "HOW",
+                "HOW-MANY",
+                "HOW-MUCH",
+              ].includes(sign ?? "")
+            ? "wh"
+            : ["GREET", "THANKS", "BYE", "WELCOME"].includes(sign ?? "")
+              ? "greet"
+              : "plain";
+      const track = trackFor(ids, cue, spelling ? latin : "");
+      result.gloss.push(
+        ...track.map((t) => ({ ...t, start: t.start + cursor })),
+      );
+      cursor += track.reduce((sum, t) => sum + t.duration, 0) + 0.18;
+    },
+  );
   return result;
 }
 export function signedCaptions(result: TranslationResult) {
