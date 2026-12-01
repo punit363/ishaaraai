@@ -209,7 +209,11 @@ export function LandingDemo({
             <span style={{ transform: `scaleX(${progress})` }} />
           </div>
           <p>
-            {result?.plannerFallback ? "AI unavailable · Word lookup · " : ""}
+            {result?.plannerFallback
+              ? result.plannerFallback === "invalid-output"
+                ? "AI response rejected · Word lookup · "
+                : "AI unavailable · Word lookup · "
+              : ""}
             {result
               ? signedCaptions(result)
               : "Experimental ISL · Reference-linked motions"}

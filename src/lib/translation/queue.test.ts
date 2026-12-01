@@ -21,6 +21,34 @@ const item = (
 });
 
 describe("translation playback queue", () => {
+  it("retries a failed or fallback translation in its existing history row", () => {
+    const fallback = {
+      ...item("first", "ready"),
+      status: "completed" as const,
+    };
+    const state = queueReducer([fallback], { type: "retry", id: "first" });
+    expect(state).toHaveLength(1);
+    expect(state[0]).toMatchObject({ id: "first", status: "processing" });
+    expect(state[0]?.result).toBeUndefined();
+    expect(state[0]?.error).toBeUndefined();
+    const resolved = queueReducer(state, {
+      type: "resolve",
+      id: "first",
+      result: fallback.result!,
+    });
+    expect(resolved).toHaveLength(1);
+    expect(currentItem(resolved)?.id).toBe("first");
+  });
+
+  it("does not retry completed rows while another submission is pending or playing", () => {
+    const done = { ...item("first", "ready"), status: "completed" as const };
+    for (const status of ["processing", "ready"] as const) {
+      const state = [done, item("second", status)];
+      expect(queueReducer(state, { type: "retry", id: "first" })).toEqual(
+        state,
+      );
+    }
+  });
   it("holds later ready results behind earlier processing submissions", () => {
     let state = queueReducer([], { type: "enqueue", item: item("first") });
     state = queueReducer(state, {

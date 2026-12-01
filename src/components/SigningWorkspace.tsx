@@ -88,50 +88,56 @@ export function SigningWorkspace() {
     };
   }, []);
 
-  const submit = useCallback(async (input: TranslationInput) => {
-    const id = String(++nextId.current);
-    const controller = new AbortController();
-    requests.current.set(id, controller);
-    dispatch({
-      type: "enqueue",
-      item: {
-        id,
-        input,
-        transcript: input.transcript ?? "",
-        status: "processing",
-      },
-    });
-    try {
-      const response = await fetch("/api/voice-turn", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(input),
-        signal: AbortSignal.any([
-          controller.signal,
-          AbortSignal.timeout(50_000),
-        ]),
-      });
-      const json = (await response.json()) as unknown;
-      if (!response.ok) {
-        const error = json as { error?: string };
-        throw new Error(error.error ?? "Translation failed. Please retry.");
-      }
-      const result = TranslationResultSchema.parse(json);
-      if (!controller.signal.aborted) dispatch({ type: "resolve", id, result });
-    } catch (error) {
-      if (!controller.signal.aborted)
+  const submit = useCallback(
+    async (input: TranslationInput, retryId?: string) => {
+      const id = retryId ?? String(++nextId.current);
+      const controller = new AbortController();
+      requests.current.set(id, controller);
+      if (retryId) dispatch({ type: "retry", id });
+      else
         dispatch({
-          type: "fail",
-          id,
-          error:
-            error instanceof Error && error.name !== "ZodError"
-              ? error.message
-              : "Could not process this translation. Please retry.",
+          type: "enqueue",
+          item: {
+            id,
+            input,
+            transcript: input.transcript ?? "",
+            status: "processing",
+          },
         });
-    } finally {
-      requests.current.delete(id);
-    }
-  }, []);
+      try {
+        const response = await fetch("/api/voice-turn", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(input),
+          signal: AbortSignal.any([
+            controller.signal,
+            AbortSignal.timeout(50_000),
+          ]),
+        });
+        const json = (await response.json()) as unknown;
+        if (!response.ok) {
+          const error = json as { error?: string };
+          throw new Error(error.error ?? "Translation failed. Please retry.");
+        }
+        const result = TranslationResultSchema.parse(json);
+        if (!controller.signal.aborted)
+          dispatch({ type: "resolve", id, result });
+      } catch (error) {
+        if (!controller.signal.aborted)
+          dispatch({
+            type: "fail",
+            id,
+            error:
+              error instanceof Error && error.name !== "ZodError"
+                ? error.message
+                : "Could not process this translation. Please retry.",
+          });
+      } finally {
+        requests.current.delete(id);
+      }
+    },
+    [],
+  );
 
   const onTranscript = useCallback(
     (transcript: string) => {
@@ -368,13 +374,23 @@ export function SigningWorkspace() {
                           ? "Queued"
                           : item.status === "completed"
                             ? item.result?.gloss.length
-                              ? "Signed"
+                              ? item.result.unsupportedText.length
+                                ? "Partly signed"
+                                : "Signed"
                               : "Not signed"
                             : item.status === "edited"
                               ? "Spelling updated"
                               : item.status === "failed"
                                 ? "Failed"
                                 : "Skipped";
+                    const settled = ["completed", "edited", "skipped"].includes(
+                      item.status,
+                    );
+                    const retryable =
+                      item.status === "failed" ||
+                      (settled && Boolean(item.result?.plannerFallback));
+                    const replayable =
+                      settled && Boolean(item.result?.gloss.length);
                     return (
                       <li
                         key={item.id}
@@ -396,7 +412,10 @@ export function SigningWorkspace() {
                                 ? ` · ${SOURCE_LABELS[item.result.source]}`
                                 : ""}
                               {item.result?.plannerFallback
-                                ? " · AI unavailable"
+                                ? item.result.plannerFallback ===
+                                  "invalid-output"
+                                  ? " · AI response rejected"
+                                  : " · AI unavailable"
                                 : ""}
                             </span>
                             {isActive && <span>{Math.round(fill * 100)}%</span>}
@@ -432,34 +451,44 @@ export function SigningWorkspace() {
                               {item.error}
                             </p>
                           )}
-                          {item.status === "failed" && (
-                            <button
-                              className="row-action"
-                              onClick={() => {
-                                void submit(item.input);
-                              }}
-                            >
-                              <RotateCcw size={14} aria-hidden="true" /> Retry
-                            </button>
+                          {(retryable || replayable) && (
+                            <div className="row-actions">
+                              {retryable && (
+                                <button
+                                  className="row-action"
+                                  disabled={Boolean(active) || pending > 0}
+                                  onClick={() => {
+                                    void submit(
+                                      item.transcript
+                                        ? { transcript: item.transcript }
+                                        : item.input,
+                                      item.id,
+                                    );
+                                  }}
+                                >
+                                  <RotateCcw size={14} aria-hidden="true" />{" "}
+                                  {item.result?.plannerFallback
+                                    ? "Retry AI"
+                                    : "Retry"}
+                                </button>
+                              )}
+                              {replayable && (
+                                <button
+                                  className="row-action"
+                                  onClick={() => replay(item)}
+                                  disabled={Boolean(active) || pending > 0}
+                                  title={
+                                    active || pending
+                                      ? "Available when playback finishes"
+                                      : undefined
+                                  }
+                                >
+                                  <RotateCcw size={14} aria-hidden="true" />{" "}
+                                  {item.status === "edited" ? "Play" : "Replay"}
+                                </button>
+                              )}
+                            </div>
                           )}
-                          {(item.status === "edited" ||
-                            item.status === "completed" ||
-                            item.status === "skipped") &&
-                            Boolean(item.result?.gloss.length) && (
-                              <button
-                                className="row-action"
-                                onClick={() => replay(item)}
-                                disabled={Boolean(active) || pending > 0}
-                                title={
-                                  active || pending
-                                    ? "Available when playback finishes"
-                                    : undefined
-                                }
-                              >
-                                <RotateCcw size={14} aria-hidden="true" />{" "}
-                                {item.status === "edited" ? "Play" : "Replay"}
-                              </button>
-                            )}
                           {isActive && (
                             <div
                               role="progressbar"

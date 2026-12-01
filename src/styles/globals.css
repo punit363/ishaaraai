@@ -358,7 +358,7 @@ select {
   column-gap: 12px;
   padding: 14px 12px;
 }
-.transcript-content > :not(.row-action) {
+.transcript-content > :not(.row-action):not(.row-actions) {
   grid-column: 1;
 }
 .transcript-meta {
@@ -390,6 +390,13 @@ select {
   font-size: 12px;
   min-height: 44px;
   margin-top: 0;
+}
+.row-actions {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
 }
 .row-action:hover:enabled {
   color: var(--accent);

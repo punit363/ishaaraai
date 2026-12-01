@@ -16,6 +16,7 @@ type QueueEvent =
   | { type: "revise"; id: string; result: TranslationResult }
   | { type: "resolve"; id: string; result: TranslationResult }
   | { type: "fail"; id: string; error: string }
+  | { type: "retry"; id: string }
   | { type: "finish" | "skip"; id: string }
   | { type: "clear" };
 
@@ -31,6 +32,19 @@ export function queueReducer(
   items: QueueItem[],
   event: QueueEvent,
 ): QueueItem[] {
+  if (event.type === "retry") {
+    if (
+      items.some(
+        (item) => item.status === "processing" || item.status === "ready",
+      )
+    )
+      return items;
+    return items.map((item) =>
+      item.id === event.id
+        ? { ...item, status: "processing", result: undefined, error: undefined }
+        : item,
+    );
+  }
   if (event.type === "replayed")
     return items.map((item) =>
       item.id === event.id && item.result
